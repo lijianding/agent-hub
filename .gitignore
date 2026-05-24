@@ -7,3 +7,6 @@
 agent-browser/.git
 TradingAgents/.git
 mcporter/.git
+
+# Local backups created before flattening nested repositories
+.git-backups-*/
