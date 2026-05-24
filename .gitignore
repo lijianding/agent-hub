@@ -1,0 +1,9 @@
+.DS_Store
+
+# Local editor/runtime metadata
+.continue/
+
+# Nested git metadata from vendored subprojects
+agent-browser/.git
+TradingAgents/.git
+mcporter/.git

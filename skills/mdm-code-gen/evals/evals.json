@@ -1,0 +1,160 @@
+{
+  "skill_name": "mdm-code-gen",
+  "skill_path": "/Users/cxp/workspace/custom-skill/mdm-code-gen",
+  "evals": [
+    {
+      "id": 1,
+      "name": "simple-crud-endpoint",
+      "prompt": "帮我写一个查询科室列表的中台接口，入参支持科室ID列表（可选）和科室名称关键字（可选），返回科室基本信息，支持分页",
+      "expected_output": "生成中台 Endpoint、DTO、Service、Repository 等完整代码，符合 22 条禁止事项",
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "DTO 入参只包含 ids 和 keyword，无多余字段",
+          "type": "contains",
+          "expected": "private List<Long> ids; private String keyword;"
+        },
+        {
+          "id": "A2",
+          "description": "RPC 接口使用 @WinPostMapping",
+          "type": "contains",
+          "expected": "@WinPostMapping"
+        },
+        {
+          "id": "A3",
+          "description": "Service 层无 HQL/SQL",
+          "type": "not_contains",
+          "expected": "StringBuilder hql"
+        },
+        {
+          "id": "A4",
+          "description": "RepositoryImpl 使用动态拼接",
+          "type": "contains",
+          "expected": "CollectionUtils.isNotEmpty"
+        },
+        {
+          "id": "A5",
+          "description": "Endpoint 有 @Validated",
+          "type": "contains",
+          "expected": "@Validated"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "field-sync-dto",
+      "prompt": "给 EmployeeQueryInputDTO 新增一个 status 字段（Integer 类型，可选），用于按状态筛选员工",
+      "expected_output": "修改 DTO 文件，新增 status 字段并同步更新 equals/hashCode/toString",
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "新增 status 字段",
+          "type": "contains",
+          "expected": "private Integer status;"
+        },
+        {
+          "id": "A2",
+          "description": "equals 方法包含 status",
+          "type": "contains",
+          "expected": "Objects.equals(status"
+        },
+        {
+          "id": "A3",
+          "description": "hashCode 方法包含 status",
+          "type": "contains",
+          "expected": "status"
+        },
+        {
+          "id": "A4",
+          "description": "toString 方法包含 status",
+          "type": "contains",
+          "expected": "status="
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "batch-operation",
+      "prompt": "写一个批量删除科室的接口，入参是科室 ID 列表（最多 500 个），支持逻辑删除",
+      "expected_output": "生成批量删除接口，入参有 @Size 限制，使用 @Transactional",
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "入参有 @Size 限制",
+          "type": "contains",
+          "expected": "@Size(max = 500"
+        },
+        {
+          "id": "A2",
+          "description": "Service 写操作有 @Transactional",
+          "type": "contains",
+          "expected": "@Transactional(rollbackFor = Exception.class)"
+        },
+        {
+          "id": "A3",
+          "description": "集合入参有过滤",
+          "type": "contains",
+          "expected": "MdmCollectionUtils.filterNullAndDistinct"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "complex-query",
+      "prompt": "写一个查询员工任职记录的接口，支持按员工ID列表（可选）、部门ID（可选）、任职状态（可选）筛选，需要关联查询员工表获取员工姓名",
+      "expected_output": "使用 RepositoryImpl + HQL JOIN 实现复杂查询",
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "使用 RepositoryImpl 而非 Service 层 HQL",
+          "type": "file_pattern",
+          "expected": "*JpaRepoImpl.java"
+        },
+        {
+          "id": "A2",
+          "description": "使用 RepositoryUtils.createQueryForMap",
+          "type": "contains",
+          "expected": "RepositoryUtils.createQueryForMap"
+        },
+        {
+          "id": "A3",
+          "description": "动态拼接条件使用 CollectionUtils.isNotEmpty",
+          "type": "contains",
+          "expected": "CollectionUtils.isNotEmpty"
+        },
+        {
+          "id": "A4",
+          "description": "使用 BeanMapperUtils 转换",
+          "type": "contains",
+          "expected": "BeanMapperUtils.mapToList"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "frontend-controller",
+      "prompt": "写一个前台员工查询接口，不需要分页，返回员工列表供下拉选择使用",
+      "expected_output": "生成前台 Controller、MasService，返回 WinMvcResponse",
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "返回 WinMvcResponse",
+          "type": "contains",
+          "expected": "WinMvcResponse"
+        },
+        {
+          "id": "A2",
+          "description": "路径前缀使用 V1_BASE_APP_CONTEXT",
+          "type": "contains",
+          "expected": "V1_BASE_APP_CONTEXT"
+        },
+        {
+          "id": "A3",
+          "description": "tags 包含前台",
+          "type": "contains",
+          "expected": "基础配置-前台"
+        }
+      ]
+    }
+  ]
+}

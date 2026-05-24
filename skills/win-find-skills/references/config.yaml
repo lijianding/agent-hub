@@ -1,0 +1,26 @@
+# TFS 仓库配置
+repository:
+  url: "http://tfs2018-web.winning.com.cn:8080/tfs/WINNING-6.0/_git/WinAi-Skills"
+  branch: "master"
+  cache_dir: "~/.cache/WinAi-Skills"
+
+# 目标目录配置（项目级安装）
+targets:
+  project:
+    path: "./.claude/skills/"  # 当前项目目录下的 .claude/skills/
+    mode: "copy"               # 复制模式
+
+# 跨平台配置
+platform:
+  windows:
+    symlink_fallback: "copy"    # Windows 符号链接失败后使用复制
+    netrc_path: "_netrc"
+  unix:
+    symlink_fallback: "error"   # Unix 下符号链接失败时报错
+    netrc_path: ".netrc"
+
+# 安装默认行为
+install:
+  overwrite:
+    symlink: "auto"        # 符号链接直接更新
+    copy: "prompt"         # 副本提示确认

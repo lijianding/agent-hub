@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinAi Skills - 技能仓库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 蓝色系主色调 */
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-lighter: #eff6ff;
+            --primary-fade: rgba(59, 130, 246, 0.1);
+
+            /* 状态色 */
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+
+            /* 文字色 */
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+
+            /* 背景色 */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --bg-input: #f1f5f9;
+
+            /* 边框色 */
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --border-medium: #cbd5e1;
+
+            /* 阴影 */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+            /* 圆角 */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header 样式 */
+        .header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .upload-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .upload-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 搜索框样式 */
+        .search-box {
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            background: var(--bg-input);
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 3px var(--primary-fade);
+        }
+
+        .search-box::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") center/contain no-repeat;
+            pointer-events: none;
+        }
+
+        .search-input:focus ~ .search-icon,
+        .search-input:not(:placeholder-shown) ~ .search-icon {
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        /* 统计信息样式 */
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--bg-hover);
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+            animation: fadeInUp 0.3s ease-out backwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.05s; }
+        .stat-item:nth-child(2) { animation-delay: 0.1s; }
+        .stat-item:nth-child(3) { animation-delay: 0.15s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-item:hover {
+            transform: translateY(-1px);
+            background: #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* 标签过滤器样式 */
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .tag-filter {
+            padding: 6px 14px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .tag-filter:hover {
+            background: var(--primary-lighter);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tag-filter.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* 技能网格样式 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+            gap: 20px;
+        }
+
+        /* 技能卡片样式 */
+        .skill-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.3s ease-out backwards;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.05s; }
+        .skill-card:nth-child(2) { animation-delay: 0.1s; }
+        .skill-card:nth-child(3) { animation-delay: 0.15s; }
+        .skill-card:nth-child(4) { animation-delay: 0.2s; }
+        .skill-card:nth-child(5) { animation-delay: 0.25s; }
+        .skill-card:nth-child(6) { animation-delay: 0.3s; }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            background: var(--border);
+            transition: background 0.2s ease;
+        }
+
+        .skill-card.installed::before {
+            background: var(--success);
+        }
+
+        .skill-card.not-installed::before {
+            background: var(--warning);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-medium);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .skill-name-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .skill-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        /* 安装状态 - 独立一行 */
+        .install-status-row {
+            margin-bottom: 10px;
+        }
+
+        .install-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: var(--success-bg);
+            color: var(--success);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .install-badge.not-installed {
+            background: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        .install-badge svg {
+            width: 10px;
+            height: 10px;
+        }
+
+        .skill-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .skill-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            padding: 4px 10px;
+            background: var(--primary-lighter);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-card:hover .skill-tag {
+            background: var(--primary);
+            color: white;
+        }
+
+        .skill-footer {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-path {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+
+        .download-skill-btn {
+            padding: 6px 12px;
+            background: var(--primary-lighter);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            color: var(--primary);
+        }
+
+        .download-skill-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .download-skill-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Modal 样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal.active .modal-content {
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: var(--bg-hover);
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 3px;
+        }
+
+        .modal-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            z-index: 10;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--bg-hover);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 24px 28px;
+        }
+
+        .modal-section {
+            margin-bottom: 24px;
+        }
+
+        .modal-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section h3::before {
+            content: '';
+            width: 3px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .modal-code {
+            background: var(--bg-hover);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            border: 1px solid var(--border);
+        }
+
+        .modal-readme {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-readme h1,
+        .modal-readme h2,
+        .modal-readme h3 {
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .modal-readme code {
+            background: var(--primary-lighter);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: var(--primary);
+        }
+
+        .modal-readme pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .modal-readme pre code {
+            background: transparent;
+            color: inherit;
+        }
+
+        /* 状态提示 */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .status-badge.installed {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .status-badge.not-installed {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .install-location {
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--bg-hover);
+            border-radius: var(--radius-sm);
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Loading 样式 */
+        .loading {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* No Results 样式 */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 30px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+        }
+
+        .no-results svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        /* Toast 样式 */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 20px;
+            background: #1e293b;
+            color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            font-size: 0.9rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left: 3px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 3px solid var(--danger);
+        }
+
+        /* 按钮样式 */
+        .upload-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 上传表单样式 */
+        .upload-mode-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 12px 16px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            flex: 1;
+            min-width: 180px;
+            transition: all 0.2s ease;
+        }
+
+        .upload-mode-option:hover {
+            background: var(--primary-lighter);
+            border-color: var(--primary);
+        }
+
+        .upload-mode-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-medium);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-hover);
+        }
+
+        .drop-zone:hover {
+            border-color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .drop-zone svg {
+            width: 48px;
+            height: 48px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        /* 上传提示弹窗样式 */
+        .upload-tip-content {
+            padding: 8px 0;
+        }
+
+        .upload-tip-section {
+            margin-bottom: 24px;
+        }
+
+        .upload-tip-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .upload-tip-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upload-tip-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+
+        .upload-tip-code .comment {
+            color: #64748b;
+        }
+
+        .upload-tip-code .command {
+            color: #60a5fa;
+        }
+
+        .upload-tip-note {
+            background: var(--primary-lighter);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--primary);
+            margin-top: 12px;
+        }
+
+        .upload-tip-note p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .upload-tip-note strong {
+            color: var(--primary);
+        }
+
+        /* ==================== 上传功能样式 ==================== */
+
+        /* 上传模式选择器 */
+        .upload-mode-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .upload-mode-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 12px 16px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            flex: 1;
+            transition: all 0.2s ease;
+        }
+
+        .upload-mode-option:hover {
+            background: var(--primary-lighter);
+            border-color: var(--primary);
+        }
+
+        .upload-mode-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        /* 拖放区域 */
+        .drop-zone {
+            border: 2px dashed var(--border-medium);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-hover);
+        }
+
+        .drop-zone:hover {
+            border-color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--primary);
+            background: var(--primary-lighter);
+            transform: scale(1.02);
+        }
+
+        .drop-zone svg {
+            width: 48px;
+            height: 48px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        /* 校验结果样式 */
+        .validation-error, .validation-warning, .validation-success {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+        }
+
+        .validation-error {
+            background: var(--danger-bg);
+            border-left: 3px solid var(--danger);
+        }
+
+        .validation-warning {
+            background: var(--warning-bg);
+            border-left: 3px solid var(--warning);
+        }
+
+        .validation-success {
+            background: var(--success-bg);
+            border-left: 3px solid var(--success);
+        }
+
+        .validation-error svg, .validation-warning svg, .validation-success svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .validation-error svg {
+            color: var(--danger);
+        }
+
+        .validation-warning svg {
+            color: var(--warning);
+        }
+
+        .validation-success svg {
+            color: var(--success);
+        }
+
+        /* 上传结果样式 */
+        .upload-success, .upload-error {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+        }
+
+        .upload-success {
+            background: var(--success-bg);
+        }
+
+        .upload-error {
+            background: var(--danger-bg);
+        }
+
+        .pr-tip {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        /* 上传操作按钮 */
+        .upload-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 20px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .upload-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-item {
+                flex: 1;
+                min-width: calc(50% - 5px);
+                padding: 10px 14px;
+            }
+
+            .stat-value {
+                font-size: 1.2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .skill-card {
+                padding: 16px;
+            }
+
+            .modal-content {
+                border-radius: var(--radius-md);
+                max-height: 95vh;
+            }
+
+            .modal-header,
+            .modal-body {
+                padding: 16px 20px;
+            }
+
+            .toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-item {
+                min-width: 100%;
+            }
+
+            .tag-filter {
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="header-title">
+                    <h1>WinAi Skills</h1>
+                    <p class="subtitle">全公司共享的 WinCoder 技能仓库</p>
+                </div>
+                <div class="header-actions">
+                    <button class="upload-btn" onclick="openUploadModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        开发者上传
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索技能名称或描述...">
+            </div>
+
+            <div class="filters" id="tagFilters"></div>
+
+            <div class="stats" id="stats"></div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>加载技能中...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="skillModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">技能详情</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>上传技能到仓库</h2>
+                <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- 上传模式选择 -->
+                <div class="upload-mode-selector">
+                    <label class="upload-mode-option">
+                        <input type="radio" name="uploadMode" value="file" checked onchange="handleModeChange()">
+                        <span>上传 SKILL.md 文件</span>
+                    </label>
+                    <label class="upload-mode-option">
+                        <input type="radio" name="uploadMode" value="folder" onchange="handleModeChange()">
+                        <span>上传整个技能文件夹</span>
+                    </label>
+                </div>
+
+                <!-- 上传区域 -->
+                <div class="drop-zone" id="dropZone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p id="dropText">拖放 SKILL.md 文件到此处，或点击选择</p>
+                    <input type="file" id="fileInput" accept=".md" style="display: none">
+                    <input type="file" id="folderInput" webkitdirectory multiple style="display: none">
+                </div>
+
+                <!-- 校验结果 -->
+                <div id="validationResult" style="display: none; margin-top: 16px;">
+                    <div id="validationContent"></div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="upload-actions">
+                    <button class="btn btn-secondary" onclick="closeUploadModal()">取消</button>
+                    <button class="btn btn-primary" id="uploadBtn" onclick="performUpload()" disabled>
+                        上传到仓库
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allSkills = [];
+        let allTags = [];
+        let activeTag = '';
+        let searchQuery = '';
+
+        // ==================== 技能上传相关变量 ====================
+        let uploadMode = 'file';
+        let selectedFile = null;
+        let selectedFiles = [];
+        let validatedSkillInfo = null;
+
+        // 获取所有技能
+        async function fetchSkills() {
+            try {
+                const response = await fetch('/api/skills');
+                const data = await response.json();
+                allSkills = data.skills;
+                allTags = data.tags;
+                renderSkills();
+                renderTags();
+                fetchStats();
+            } catch (error) {
+                console.error('Failed to fetch skills:', error);
+                document.getElementById('skillsGrid').innerHTML = `
+                    <div class="no-results">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <p style="font-size: 1rem;">加载失败</p>
+                        <p style="font-size: 0.85rem; margin-top: 6px;">请确保后端服务正在运行</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 获取统计信息
+        async function fetchStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                renderStats(data);
+            } catch (error) {
+                console.error('Failed to fetch stats:', error);
+            }
+        }
+
+        // 渲染技能卡片
+        function renderSkills() {
+            const grid = document.getElementById('skillsGrid');
+            let filtered = allSkills;
+
+            if (searchQuery) {
+                filtered = filtered.filter(skill =>
+                    skill.name.toLowerCase().includes(searchQuery) ||
+                    skill.description.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            if (activeTag) {
+                filtered = filtered.filter(skill => skill.tags.includes(activeTag));
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <p style="font-size: 1rem;">未找到匹配的技能</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((skill, index) => `
+                <div class="skill-card ${skill.installed ? 'installed' : 'not-installed'}" onclick="showSkillDetail('${skill.path}', event)" style="animation-delay: ${index * 0.05}s">
+                    <div class="skill-header">
+                        <div class="skill-name-wrapper">
+                            <div class="skill-name">${skill.name}</div>
+                        </div>
+                        <div class="skill-icon">${skill.name.charAt(0).toUpperCase()}</div>
+                    </div>
+                    <div class="install-status-row">
+                        ${skill.installed ? `
+                            <div class="install-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                已安装
+                            </div>
+                        ` : `
+                            <div class="install-badge not-installed">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                未安装
+                            </div>
+                        `}
+                    </div>
+                    <div class="skill-description">${skill.description}</div>
+                    <div class="skill-tags">
+                        ${skill.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="skill-footer">
+                        <div class="skill-path">${skill.path}</div>
+                        ${skill.installed ? `
+                            <button class="download-skill-btn" style="background: var(--success-bg); color: var(--success); cursor: default;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                已安装
+                            </button>
+                        ` : `
+                            <button class="download-skill-btn" onclick="installSkill('${skill.path}', '${skill.name}', event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                安装
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染标签过滤器
+        function renderTags() {
+            const container = document.getElementById('tagFilters');
+            container.innerHTML = `
+                <button class="tag-filter ${activeTag === '' ? 'active' : ''}" onclick="filterByTag('')">
+                    全部
+                </button>
+                ${allTags.map(tag => `
+                    <button class="tag-filter ${activeTag === tag ? 'active' : ''}" onclick="filterByTag('${tag}')">
+                        ${tag}
+                    </button>
+                `).join('')}
+            `;
+        }
+
+        // 渲染统计信息
+        function renderStats(data) {
+            const container = document.getElementById('stats');
+            container.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${data.total_skills || 0}</div>
+                    <div class="stat-label">个技能</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.installed_skills || 0}</div>
+                    <div class="stat-label">已安装</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.total_tags || 0}</div>
+                    <div class="stat-label">个标签</div>
+                </div>
+            `;
+        }
+
+        // 标签过滤
+        function filterByTag(tag) {
+            activeTag = tag;
+            renderTags();
+            renderSkills();
+        }
+
+        // 搜索
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase();
+            renderSkills();
+        });
+
+        // 下载单个技能
+        async function downloadSkill(path, event) {
+            event.stopPropagation();
+            showToast('正在打包下载...', 'success');
+            try {
+                const response = await fetch(`/api/download/skill/${path}`);
+                if (!response.ok) throw new Error('Download failed');
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const skillName = path.split('/').pop();
+                a.download = `${skillName}.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                showToast('下载成功！', 'success');
+            } catch (error) {
+                console.error('Download failed:', error);
+                showToast('下载失败，请重试', 'error');
+            }
+        }
+
+        // 安装技能到项目
+        async function installSkill(path, skillName, event) {
+            event.stopPropagation();
+            showToast(`正在安装 ${skillName}...`, 'success');
+            try {
+                const response = await fetch(`/api/install/skill/${path}`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast(`✓ ${skillName} 安装成功！`, 'success');
+                    // 刷新技能列表以更新安装状态
+                    fetchSkills();
+                } else {
+                    showToast(`安装失败: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                console.error('Install failed:', error);
+                showToast('安装失败，请重试', 'error');
+            }
+        }
+
+        // 显示 Toast 提示
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 显示技能详情
+        async function showSkillDetail(path, event) {
+            const modal = document.getElementById('skillModal');
+            const modalBody = document.getElementById('modalBody');
+            const modalTitle = document.getElementById('modalTitle');
+
+            modalBody.innerHTML = '<div class="loading"><div class="spinner"></div><p>加载中...</p></div>';
+            modal.classList.add('active');
+
+            try {
+                const response = await fetch(`/api/skills/${path}`);
+                const skill = await response.json();
+
+                modalTitle.textContent = skill.name;
+
+                modalBody.innerHTML = `
+                    ${skill.install_location ? `
+                        <div class="install-location">
+                            <strong>安装位置:</strong><br>
+                            ${skill.install_location.join('<br>')}
+                        </div>
+                    ` : ''}
+
+                    <div class="modal-section">
+                        <h3>描述</h3>
+                        <p class="modal-description">${skill.description}</p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>标签</h3>
+                        <div class="skill-tags">
+                            ${skill.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>路径</h3>
+                        <div class="modal-code">${skill.path}</div>
+                    </div>
+
+                    ${skill.readme ? `
+                        <div class="modal-section">
+                            <h3>README</h3>
+                            <div class="modal-readme">${renderMarkdown(skill.readme)}</div>
+                        </div>
+                    ` : ''}
+
+                    <div class="modal-section">
+                        <h3>SKILL.md 内容</h3>
+                        <div class="modal-code"><pre>${escapeHtml(skill.full_content)}</pre></div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Failed to fetch skill detail:', error);
+                modalBody.innerHTML = '<p>加载失败</p>';
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('skillModal').classList.remove('active');
+        }
+
+        // 点击背景关闭
+        document.getElementById('skillModal').addEventListener('click', (e) => {
+            if (e.target.id === 'skillModal') {
+                closeModal();
+            }
+        });
+
+        // ESC 关闭
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeUploadModal();
+            }
+        });
+
+        // 简单的 Markdown 渲染
+        function renderMarkdown(text) {
+            return text
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+        }
+
+        // HTML 转义
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==================== 技能上传相关功能 ====================
+
+        // 打开上传提示弹窗
+        function openUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.add('active');
+        }
+
+        // ==================== 技能上传相关函数 ====================
+
+        // 切换上传模式
+        function handleModeChange() {
+            const selected = document.querySelector('input[name="uploadMode"]:checked').value;
+            uploadMode = selected;
+            const dropText = document.getElementById('dropText');
+
+            if (uploadMode === 'file') {
+                dropText.textContent = '拖放 SKILL.md 文件到此处，或点击选择';
+            } else {
+                dropText.textContent = '拖放技能文件夹到此处，或点击选择';
+            }
+
+            // 重置上传状态
+            resetUpload();
+        }
+
+        // 重置上传状态
+        function resetUpload() {
+            selectedFile = null;
+            selectedFiles = [];
+            validatedSkillInfo = null;
+
+            document.getElementById('validationResult').style.display = 'none';
+            document.getElementById('validationContent').innerHTML = '';
+            document.getElementById('uploadBtn').disabled = true;
+
+            // 清空文件输入
+            document.getElementById('fileInput').value = '';
+            document.getElementById('folderInput').value = '';
+        }
+
+        // 点击上传区域
+        document.getElementById('dropZone').addEventListener('click', () => {
+            if (uploadMode === 'file') {
+                document.getElementById('fileInput').click();
+            } else {
+                document.getElementById('folderInput').click();
+            }
+        });
+
+        // 单文件选择处理
+        document.getElementById('fileInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            selectedFile = file;
+            await validateAndShowResult(file);
+        });
+
+        // 文件夹选择处理
+        document.getElementById('folderInput').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+
+            // 查找 SKILL.md
+            const skillMd = files.find(f => f.name === 'SKILL.md');
+            if (!skillMd) {
+                showValidationError('文件夹中必须包含 SKILL.md 文件');
+                return;
+            }
+
+            selectedFile = skillMd;
+            selectedFiles = files;
+            await validateAndShowResult(skillMd);
+        });
+
+        // 拖放支持
+        const dropZone = document.getElementById('dropZone');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+
+            if (uploadMode === 'file') {
+                const file = e.dataTransfer.files[0];
+                if (!file) return;
+
+                selectedFile = file;
+                await validateAndShowResult(file);
+            } else {
+                const items = e.dataTransfer.items;
+                const files = [];
+
+                for (let i = 0; i < items.length; i++) {
+                    const item = items[i].webkitGetAsEntry();
+                    if (item) {
+                        await traverseFileTree(item, files);
+                    }
+                }
+
+                if (files.length === 0) return;
+
+                const skillMd = files.find(f => f.name === 'SKILL.md');
+                if (!skillMd) {
+                    showValidationError('文件夹中必须包含 SKILL.md 文件');
+                    return;
+                }
+
+                selectedFile = skillMd;
+                selectedFiles = files;
+                await validateAndShowResult(skillMd);
+            }
+        });
+
+        // 遍历文件树（用于文件夹拖放）
+        function traverseFileTree(item, files) {
+            return new Promise((resolve) => {
+                if (item.isFile) {
+                    item.file((file) => {
+                        files.push(file);
+                        resolve();
+                    });
+                } else if (item.isDirectory) {
+                    const dirReader = item.createReader();
+                    dirReader.readEntries((entries) => {
+                        const promises = entries.map(entry => traverseFileTree(entry, files));
+                        Promise.all(promises).then(resolve);
+                    });
+                }
+            });
+        }
+
+        // 校验并显示结果
+        async function validateAndShowResult(file) {
+            const container = document.getElementById('validationResult');
+            const content = document.getElementById('validationContent');
+
+            container.style.display = 'block';
+            content.innerHTML = '<div class="loading"><div class="spinner"></div><p>校验中...</p></div>';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const response = await fetch('/api/upload/validate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                showValidationResult(result);
+            } catch (error) {
+                showValidationError('网络错误：' + error.message);
+            }
+        }
+
+        // 显示校验结果
+        function showValidationResult(result) {
+            const container = document.getElementById('validationResult');
+            const content = document.getElementById('validationContent');
+            const uploadBtn = document.getElementById('uploadBtn');
+
+            container.style.display = 'block';
+
+            if (!result.is_valid) {
+                // 校验失败
+                content.innerHTML = `
+                    <div class="validation-error">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        <div>
+                            <strong>校验失败</strong>
+                            <p>${result.error_message || '未知错误'}</p>
+                        </div>
+                    </div>
+                `;
+                uploadBtn.disabled = true;
+                validatedSkillInfo = null;
+            } else if (result.already_exists) {
+                // 已存在警告
+                content.innerHTML = `
+                    <div class="validation-warning">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <div>
+                            <strong>技能已存在</strong>
+                            <p>名为 "${result.skill_info.name}" 的技能已存在于仓库中</p>
+                        </div>
+                    </div>
+                `;
+                uploadBtn.disabled = true;
+                validatedSkillInfo = null;
+            } else {
+                // 校验成功
+                validatedSkillInfo = result.skill_info;
+                content.innerHTML = `
+                    <div class="validation-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <div>
+                            <strong>校验通过</strong>
+                            <p>技能名称：${result.skill_info.name}</p>
+                            <p>描述：${result.skill_info.description}</p>
+                            <p>标签：${result.skill_info.tags.join(', ')}</p>
+                        </div>
+                    </div>
+                `;
+                uploadBtn.disabled = false;
+            }
+        }
+
+        // 显示校验错误
+        function showValidationError(message) {
+            const container = document.getElementById('validationResult');
+            const content = document.getElementById('validationContent');
+            const uploadBtn = document.getElementById('uploadBtn');
+
+            container.style.display = 'block';
+            content.innerHTML = `
+                <div class="validation-error">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <div>
+                        <strong>校验失败</strong>
+                        <p>${message}</p>
+                    </div>
+                </div>
+            `;
+            uploadBtn.disabled = true;
+            validatedSkillInfo = null;
+        }
+
+        // 执行上传
+        async function performUpload() {
+            if (!validatedSkillInfo) {
+                showToast('请先选择并校验技能文件', 'error');
+                return;
+            }
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = '上传中...';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+                formData.append('skill_name', validatedSkillInfo.name);
+                formData.append('is_folder', uploadMode === 'folder');
+
+                if (uploadMode === 'folder' && selectedFiles.length > 0) {
+                    selectedFiles.forEach(f => {
+                        if (f.name !== 'SKILL.md') {
+                            formData.append('files', f);
+                        }
+                    });
+                }
+
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.result && data.result.success) {
+                    showUploadSuccess(data.result);
+                } else {
+                    showUploadError(data.result?.message || data.error || '上传失败');
+                }
+            } catch (error) {
+                showUploadError('网络错误：' + error.message);
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = '上传到仓库';
+            }
+        }
+
+        // 显示上传成功
+        function showUploadSuccess(result) {
+            showToast('✓ 上传成功！', 'success');
+
+            const content = document.getElementById('validationContent');
+            content.innerHTML = `
+                <div class="upload-success">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <div>
+                        <strong>上传成功！</strong>
+                        <p>技能 "${result.name}" 已上传到仓库</p>
+                        <p>分支：${result.branch}</p>
+                        <p class="pr-tip">请前往 TFS/Git 创建 Pull Request 合并功能分支</p>
+                    </div>
+                </div>
+            `;
+
+            // 3秒后关闭模态框并刷新列表
+            setTimeout(() => {
+                closeUploadModal();
+                fetchSkills();
+            }, 3000);
+        }
+
+        // 显示上传失败
+        function showUploadError(message) {
+            showToast('✗ 上传失败', 'error');
+
+            const content = document.getElementById('validationContent');
+            content.innerHTML = `
+                <div class="upload-error">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <div>
+                        <strong>上传失败</strong>
+                        <p>${message}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 关闭上传提示弹窗
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            resetUpload(); // 添加重置逻辑
+        }
+
+        // 初始化
+        fetchSkills();
+    </script>
+</body>
+</html>

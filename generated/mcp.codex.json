@@ -1,0 +1,131 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/mac",
+        "/Users/mac/Documents",
+        "/Users/mac/Downloads",
+        "/Users/mac/WinCode"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--user-data-dir",
+        "/Users/mac/agent-hub/browser/profiles/codex",
+        "--output-dir",
+        "/Users/mac/agent-hub/browser/output/codex"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "wincode-open-websearch": {
+      "type": "stdio",
+      "command": "/Applications/WinCode.app/Contents/Resources/node/bin/node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/open-websearch/node_modules/open-websearch/build/index.js"
+      ],
+      "env": {
+        "ALLOWED_SEARCH_ENGINES": "bing,baidu,csdn,juejin",
+        "DEFAULT_SEARCH_ENGINE": "bing",
+        "MODE": "stdio"
+      }
+    },
+    "wincode-tfs2018": {
+      "type": "stdio",
+      "command": "/Applications/WinCode.app/Contents/Resources/node/bin/node",
+      "args": [
+        "/Users/mac/Documents/Codex/2026-05-12/wincode-app-mcp-codex/wincode-tfs-mcp-patched/mcp-server.js"
+      ],
+      "env": {
+        "TFS_DEFAULT_COLLECTION": "WN_HIS",
+        "TFS_PAT": "ggf3rjtpy3xidtzbyqsebrmwvrvliyvtmzq76yvr7i72qa2b63za"
+      }
+    },
+    "wincode-event-detail": {
+      "url": "https://weberp.winning.com.cn/mcp-http/mcp",
+      "bearer_token_env_var": "WINCODE_MCP_EVENT_DETAIL_TOKEN"
+    },
+    "wincode-filesystem": {
+      "type": "stdio",
+      "command": "/Applications/WinCode.app/Contents/Resources/node/bin/node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/filesystem/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "/Users/mac/Documents/Codex/2026-05-12/wincode-app-mcp-codex"
+      ]
+    },
+    "wincode-workpaper-info": {
+      "url": "https://weberp.winning.com.cn/mcp-http/mcp",
+      "bearer_token_env_var": "WINCODE_MCP_EVENT_DETAIL_TOKEN",
+      "enabled": false
+    },
+    "tfs2018": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/tfs-mcp-builtin/mcp-server.js"
+      ],
+      "env": {
+        "TFS_PAT": "4hafffvo4dxzzglvphrtp5bugxny3txzwgdfzwzalgj6m7u52quq",
+        "TFS_DEFAULT_COLLECTION": "WN_HIS"
+      }
+    },
+    "open-websearch": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/open-websearch/node_modules/open-websearch/build/index.js"
+      ],
+      "env": {
+        "MODE": "stdio",
+        "DEFAULT_SEARCH_ENGINE": "bing",
+        "ALLOWED_SEARCH_ENGINES": "bing,baidu,csdn,juejin"
+      }
+    },
+    "node_repl": {
+      "args": [],
+      "command": "/Applications/Codex.app/Contents/Resources/node_repl",
+      "startup_timeout_sec": 120,
+      "env": {
+        "BROWSER_USE_AVAILABLE_BACKENDS": "chrome,iab",
+        "BROWSER_USE_MARKETPLACE_NAME": "openai-bundled",
+        "CODEX_CLI_PATH": "/Applications/Codex.app/Contents/Resources/codex",
+        "CODEX_HOME": "/Users/mac/.codex",
+        "NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS": "1000",
+        "NODE_REPL_NODE_MODULE_DIRS": "",
+        "NODE_REPL_NODE_PATH": "/Applications/Codex.app/Contents/Resources/node",
+        "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S": "167fdf579477181fba1773c1efb067b00c5a64fe85dafb50a2001bde198dc739",
+        "NODE_REPL_TRUSTED_CODE_PATHS": "/Users/mac/.codex",
+        "NODE_REPL_UNTRUSTED_ENV_ALLOWLIST": "BROWSER_USE_MARKETPLACE_NAME"
+      }
+    },
+    "wincode-chrome-devtools": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/chrome-devtools/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js"
+      ]
+    },
+    "wincode-online-docs-reader": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Users/mac/agent-hub/mcp/wincode/online-docs-reader/mcp-server.js"
+      ],
+      "env": {
+        "ONLINE_DOCS_DOWNLOAD_DIR": "/Users/mac/agent-hub/browser/output/codex/online-docs"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"d:\\\\workspace\\\\SKILLS\\\\skills\\\\std-req-eval\\\\std-req-eval 操作指南.html\")",
+      "Bash(node tools/upload-eval-to-tfs.mjs)",
+      "Bash(find \"C:/Users/51768/.claude\" -name \"*.json\" -exec grep -l \"mcpServers\" {} ;)",
+      "Bash(node -e \":*)",
+      "Bash(git checkout -- skills/std-req-eval/SKILL.md)"
+    ]
+  }
+}

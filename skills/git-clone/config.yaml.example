@@ -1,0 +1,45 @@
+# Git Clone 技能配置文件
+# 位置: ~/.cache/skills/git-clone/config.yaml
+
+# Git 凭据配置
+git:
+  # TFS 用户名（邮箱前缀）
+  username: "your-username"
+
+  # 密码配置（二选一）
+  # 方式1: 明文密码（直接配置，方便使用）
+  password: "your-password"
+
+  # 方式2: 加密密码（更安全，使用 base64 编码）
+  # 可通过命令生成: python3 -c "import base64; print(base64.b64encode(('your-password' + 'git-clone-skill-salt').encode()).decode())"
+  # password_encrypted: "加密后的字符串"
+
+# 存储配置
+storage:
+  # 仓库存储目录（所有克隆的仓库都会存放在这里）
+  # 支持相对路径（相对于当前工作目录）或绝对路径
+  # 示例:
+  #   - "storage/repos"          # 相对路径（默认值）
+  #   - "/data/git-repos"        # 绝对路径（Linux）
+  #   - "D:/git-repos"           # 绝对路径（Windows）
+  #   - "~/repos"                # 用户目录（~ 会被展开）
+  repos_dir: "storage/repos"
+
+# 配置说明：
+#
+# 1. 认证方式优先级：
+#    - 命令行参数 --username/--password（最高优先级）
+#    - 环境变量 GIT_CLONE_USERNAME/GIT_CLONE_PASSWORD
+#    - 配置文件中的 git.username 和 git.password
+#
+# 2. 存储目录优先级：
+#    - 命令行参数 --storage-dir
+#    - 环境变量 GIT_CLONE_REPOS_DIR
+#    - 配置文件中的 storage.repos_dir
+#    - 默认值: storage/repos
+#
+# 3. 仓库存储结构：
+#    storage/repos/
+#    └── <仓库名>/
+#        └── <分支>/
+#            └── [代码文件]

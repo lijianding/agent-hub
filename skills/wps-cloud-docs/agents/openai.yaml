@@ -1,0 +1,3 @@
+display_name: WPS Cloud Docs
+short_description: Read, write, and monitor WPS/KDocs cloud documents through online APIs only.
+default_prompt: Connect to this WPS/KDocs document through official APIs or an online integration, inspect the available API credentials and metadata, and make the requested minimal update safely.

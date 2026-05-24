@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>工作日报 - {{DATE}}</title>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#8B5CF6',
+            accent: '#F59E0B',
+            dark: '#0F172A',
+            card: '#1E293B',
+            glass: 'rgba(30, 41, 59, 0.8)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glow-text { text-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+    .glow-emerald { text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+    .glow-blue { text-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+    .glow-amber { text-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+    .glow-rose { text-shadow: 0 0 15px rgba(244, 63, 94, 0.4); }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    @media print {
+      .sidebar { display: none !important; }
+      .main-content { margin-left: 0 !important; }
+      body { background: white !important; }
+      .glass-card { background: white !important; border: 1px solid #ccc !important; }
+      .text-white, .text-slate-300, .text-slate-400 { color: #333 !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark min-h-screen text-white">
+  <div class="flex">
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar fixed left-0 top-0 h-full w-56 bg-card/80 backdrop-blur-xl border-r border-white/10 z-50">
+      <div class="p-4">
+        <div class="mb-6">
+          <h2 class="text-lg font-bold text-white glow-text">日报导航</h2>
+          <p class="text-xs text-slate-400 mt-1">{{DATE}}</p>
+        </div>
+        <nav class="space-y-2">
+          <button onclick="scrollToSection('overview')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-primary/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-primary/50">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">今日概览</span>
+          </button>
+          <button onclick="scrollToSection('projects')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-secondary/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-secondary/50">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">按项目汇总</span>
+          </button>
+          <button onclick="scrollToSection('completed')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-emerald-500/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-emerald-500/50">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">已完成</span>
+          </button>
+          <button onclick="scrollToSection('in_progress')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-blue-500/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-blue-500/50">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">进行中</span>
+          </button>
+          <button onclick="scrollToSection('pending')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-amber-500/50">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">待跟进</span>
+          </button>
+          <button onclick="scrollToSection('blocked')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-rose-500/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-rose-500/50">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">阻塞/延期</span>
+          </button>
+          <button onclick="scrollToSection('key_tasks')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-primary/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-primary/50">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">重点任务</span>
+          </button>
+          <button onclick="scrollToSection('risks')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-rose-500/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-rose-500/50">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">问题与风险</span>
+          </button>
+          <button onclick="scrollToSection('tomorrow')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-secondary/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-secondary/50">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">明日计划</span>
+          </button>
+          <button onclick="scrollToSection('summary')" class="nav-btn group w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-primary/20 transition-all duration-300 cursor-pointer border border-white/10 hover:border-primary/50">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span class="text-slate-300 group-hover:text-white font-medium text-sm">总结</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="main-content ml-56 flex-1 px-8 py-8">
+      <!-- 页面头部 -->
+      <header class="mb-8 fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-white glow-text">工作日报</h1>
+            <p class="text-slate-400 mt-2">日期：{{DATE}}</p>
+          </div>
+          <div class="glass-card px-6 py-4 rounded-xl bg-card/60 backdrop-blur-xl border border-white/10">
+            <div class="text-slate-400 text-sm">汇报人</div>
+            <div class="text-white font-semibold mt-1">{{REPORTER}}</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 一、今日概览 -->
+      <section id="overview" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-primary glow-text"></span>
+          一、今日概览
+        </h2>
+        <div class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10">
+          <div class="grid grid-cols-5 gap-4 mb-4">
+            <div class="stat-card relative overflow-hidden bg-white/5 rounded-xl p-4 border border-white/5">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+              <div class="relative">
+                <div class="text-3xl font-bold text-white glow-text">{{TOTAL}}</div>
+                <div class="text-slate-400 text-xs mt-1">总任务数</div>
+              </div>
+            </div>
+            <div class="stat-card relative overflow-hidden bg-white/5 rounded-xl p-4 border border-emerald-500/20">
+              <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent"></div>
+              <div class="relative">
+                <div class="text-3xl font-bold text-emerald-400 glow-emerald">{{COMPLETED}}</div>
+                <div class="text-slate-400 text-xs mt-1">已完成</div>
+              </div>
+            </div>
+            <div class="stat-card relative overflow-hidden bg-white/5 rounded-xl p-4 border border-blue-500/20">
+              <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent"></div>
+              <div class="relative">
+                <div class="text-3xl font-bold text-blue-400 glow-blue">{{IN_PROGRESS}}</div>
+                <div class="text-slate-400 text-xs mt-1">进行中</div>
+              </div>
+            </div>
+            <div class="stat-card relative overflow-hidden bg-white/5 rounded-xl p-4 border border-amber-500/20">
+              <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent"></div>
+              <div class="relative">
+                <div class="text-3xl font-bold text-amber-400 glow-amber">{{PENDING}}</div>
+                <div class="text-slate-400 text-xs mt-1">待跟进</div>
+              </div>
+            </div>
+            <div class="stat-card relative overflow-hidden bg-white/5 rounded-xl p-4 border border-rose-500/20">
+              <div class="absolute inset-0 bg-gradient-to-br from-rose-500/10 to-transparent"></div>
+              <div class="relative">
+                <div class="text-3xl font-bold text-rose-400 glow-rose">{{BLOCKED}}</div>
+                <div class="text-slate-400 text-xs mt-1">阻塞/延期</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm">{{OVERVIEW_SUMMARY}}</p>
+        </div>
+      </section>
+
+      <!-- 二、按项目汇总 -->
+      <section id="projects" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-secondary"></span>
+          二、按项目汇总
+        </h2>
+        <div class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-white/10">
+                <th class="text-left text-slate-400 py-3 px-2">项目</th>
+                <th class="text-center text-slate-400 py-3 px-2">总数</th>
+                <th class="text-center text-emerald-400 py-3 px-2">已完成</th>
+                <th class="text-center text-blue-400 py-3 px-2">进行中</th>
+                <th class="text-center text-amber-400 py-3 px-2">待跟进</th>
+                <th class="text-center text-rose-400 py-3 px-2">阻塞</th>
+                <th class="text-left text-slate-400 py-3 px-2">主要事项</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{PROJECT_ROWS}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 三、今日任务完成情况 -->
+      <section id="completed" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          三、今日任务完成情况
+        </h2>
+
+        <!-- 已完成 -->
+        <div class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-emerald-500/20 mb-4">
+          <h3 class="text-lg font-semibold text-emerald-400 mb-3">已完成</h3>
+          <div class="space-y-3">
+            {{COMPLETED_TASKS}}
+          </div>
+        </div>
+
+        <!-- 进行中 -->
+        <div id="in_progress" class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-blue-500/20 mb-4">
+          <h3 class="text-lg font-semibold text-blue-400 mb-3">进行中</h3>
+          <div class="space-y-3">
+            {{IN_PROGRESS_TASKS}}
+          </div>
+        </div>
+
+        <!-- 待跟进 -->
+        <div id="pending" class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-amber-500/20 mb-4">
+          <h3 class="text-lg font-semibold text-amber-400 mb-3">待跟进</h3>
+          <div class="space-y-3">
+            {{PENDING_TASKS}}
+          </div>
+        </div>
+
+        <!-- 阻塞/延期 -->
+        <div id="blocked" class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-rose-500/20">
+          <h3 class="text-lg font-semibold text-rose-400 mb-3">阻塞/延期</h3>
+          <div class="space-y-3">
+            {{BLOCKED_TASKS}}
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、重点任务 -->
+      <section id="key_tasks" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-accent"></span>
+          四、重点任务
+        </h2>
+        <div class="space-y-4">
+          {{KEY_TASKS}}
+        </div>
+      </section>
+
+      <!-- 五、问题与风险 -->
+      <section id="risks" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+          五、问题与风险
+        </h2>
+        <div class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border-l-4 border-rose-500/50 border border-white/10">
+          {{RISKS}}
+        </div>
+      </section>
+
+      <!-- 六、明日计划 -->
+      <section id="tomorrow" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-secondary"></span>
+          六、明日计划
+        </h2>
+        <div class="glass-card bg-card/60 backdrop-blur-xl rounded-2xl p-6 border border-secondary/30 border border-white/10">
+          <ul class="space-y-2">
+            {{TOMORROW_PLANS}}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 七、总结 -->
+      <section id="summary" class="mb-8 fade-in">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-primary"></span>
+          七、总结
+        </h2>
+        <div class="glass-card bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+          <p class="text-slate-300 leading-relaxed">{{SUMMARY}}</p>
+        </div>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="text-center text-slate-500 text-sm py-4">
+        由 daily-report-generator 技能生成 | 汇报人：{{REPORTER}}
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // 高亮当前导航按钮
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('nav-active');
+        });
+        event.currentTarget.classList.add('nav-active');
+      }
+    }
+
+    // 添加渐入动画
+    document.querySelectorAll('.fade-in').forEach((el, index) => {
+      el.style.animationDelay = `${index * 0.1}s`;
+    });
+  </script>
+</body>
+</html>

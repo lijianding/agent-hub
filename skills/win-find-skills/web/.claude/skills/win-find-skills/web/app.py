@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""WinAi Skills Web 服务"""
+
+import os
+import sys
+import json
+import re
+import shutil
+import zipfile
+import io
+import subprocess
+import logging
+from pathlib import Path
+from datetime import datetime
+from flask import Flask, jsonify, request, send_from_directory, send_file
+from flask_cors import CORS
+
+# 配置日志
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+app = Flask(__name__, static_folder='static', static_url_path='')
+CORS(app)
+
+# 配置
+CACHE_DIR = Path.home() / '.cache' / 'WinAi-Skills'
+SKILLS_DIR = CACHE_DIR / 'skills'
+LOCAL_SKILLS_DIR = Path.home() / '.claude' / 'skills'
+
+# 其他可能的安装位置
+OTHER_SKILLS_DIRS = [
+    Path.home() / '.cursor' / 'skills',
+    Path.home() / '.codex' / 'skills',
+]
+
+
+def parse_skill_markdown(file_path):
+    """解析 SKILL.md 文件，提取技能信息"""
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        # 解析 frontmatter (YAML 格式)
+        frontmatter_match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+        if not frontmatter_match:
+            return None
+
+        frontmatter = frontmatter_match.group(1)
+
+        # 解析字段
+        name = None
+        description = None
+        tags = []
+
+        for line in frontmatter.split('\n'):
+            if line.startswith('name:'):
+                name = line.split(':', 1)[1].strip()
+            elif line.startswith('description:'):
+                description = line.split(':', 1)[1].strip()
+            elif line.startswith('tags:'):
+                tags_str = line.split(':', 1)[1].strip()
+                # 解析数组格式 [tag1, tag2]
+                tags_match = re.search(r'\[(.*?)\]', tags_str)
+                if tags_match:
+                    tags = [t.strip().strip('"\'') for t in tags_match.group(1).split(',')]
+
+        # 读取 README.md 如果存在
+        readme_path = file_path.parent / 'README.md'
+        readme_content = ''
+        if readme_path.exists():
+            with open(readme_path, 'r', encoding='utf-8') as f:
+                readme_content = f.read()
+
+        # 使用正斜杠作为路径分隔符，兼容 JavaScript
+        path_relative = file_path.parent.relative_to(CACHE_DIR)
+        path_str = str(path_relative).replace('\\', '/')
+
+        return {
+            'name': name,
+            'description': description,
+            'tags': tags,
+            'path': path_str,
+            'readme': readme_content[:500] if readme_content else ''  # 前500字符预览
+        }
+    except Exception as e:
+        print(f"Error parsing {file_path}: {e}")
+        return None
+
+
+def check_install_status(skill_name):
+    """检查技能是否已安装到本地"""
+    if not LOCAL_SKILLS_DIR.exists():
+        return False
+
+    # 检查 ~/.claude/skills/
+    local_skill_path = LOCAL_SKILLS_DIR / skill_name
+    if local_skill_path.exists():
+        return True
+
+    # 检查其他可能的位置
+    for skills_dir in OTHER_SKILLS_DIRS:
+        if skills_dir.exists():
+            skill_path = skills_dir / skill_name
+            if skill_path.exists():
+                return True
+
+    return False
+
+
+def get_install_location(skill_name):
+    """获取技能安装位置"""
+    locations = []
+
+    if LOCAL_SKILLS_DIR.exists():
+        local_skill_path = LOCAL_SKILLS_DIR / skill_name
+        if local_skill_path.exists():
+            locations.append(str(local_skill_path))
+
+    for skills_dir in OTHER_SKILLS_DIRS:
+        if skills_dir.exists():
+            skill_path = skills_dir / skill_name
+            if skill_path.exists():
+                locations.append(str(skill_path))
+
+    return locations if locations else None
+
+
+def get_all_skills():
+    """获取所有技能（仅 master 分支）"""
+    skills = []
+
+    # 确保 git 仓库在 master 分支
+    if CACHE_DIR.exists() and (CACHE_DIR / '.git').exists():
+        try:
+            # 先切换到 master 分支
+            stdout, stderr = run_git_command(CACHE_DIR, 'checkout', 'master')
+            if stderr:
+                logger.warning(f"Switch to master branch warning: {stderr}")
+            # 重置到远程 master 分支，丢弃本地更改
+            stdout, stderr = run_git_command(CACHE_DIR, 'reset', '--hard', 'origin/master')
+            if stderr:
+                logger.warning(f"Reset to master warning: {stderr}")
+        except Exception as e:
+            logger.error(f"Failed to switch to master branch: {e}")
+
+    if not SKILLS_DIR.exists():
+        return skills
+
+    for skill_dir in SKILLS_DIR.iterdir():
+        if skill_dir.is_dir():
+            skill_md = skill_dir / 'SKILL.md'
+            if skill_md.exists():
+                skill = parse_skill_markdown(skill_md)
+                if skill:
+                    # 添加安装状态
+                    skill['installed'] = check_install_status(skill['name'])
+                    skill['install_location'] = get_install_location(skill['name'])
+                    skills.append(skill)
+
+    return skills
+
+
+@app.route('/')
+def index():
+    """返回主页"""
+    return send_from_directory('static', 'index.html')
+
+
+@app.route('/api/skills', methods=['GET'])
+def list_skills():
+    """获取所有技能列表"""
+    skills = get_all_skills()
+
+    # 支持搜索
+    search = request.args.get('search', '').lower()
+    tag_filter = request.args.get('tag', '')
+
+    filtered = []
+    for skill in skills:
+        # 搜索过滤
+        if search:
+            if (search not in skill['name'].lower() and
+                search not in skill['description'].lower()):
+                continue
+
+        # 标签过滤
+        if tag_filter:
+            if tag_filter not in skill['tags']:
+                continue
+
+        filtered.append(skill)
+
+    # 获取所有标签
+    all_tags = set()
+    for skill in skills:
+        all_tags.update(skill['tags'])
+
+    return jsonify({
+        'skills': filtered,
+        'tags': sorted(list(all_tags)),
+        'total': len(skills)
+    })
+
+
+@app.route('/api/skills/<path:skill_path>', methods=['GET'])
+def get_skill_detail(skill_path):
+    """获取技能详情"""
+    full_path = CACHE_DIR / skill_path / 'SKILL.md'
+
+    if not full_path.exists():
+        return jsonify({'error': 'Skill not found'}), 404
+
+    skill = parse_skill_markdown(full_path)
+    if not skill:
+        return jsonify({'error': 'Failed to parse skill'}), 500
+
+    # 读取完整的 SKILL.md 内容
+    with open(full_path, 'r', encoding='utf-8') as f:
+        skill['full_content'] = f.read()
+
+    # 读取 README.md
+    readme_path = full_path.parent / 'README.md'
+    if readme_path.exists():
+        with open(readme_path, 'r', encoding='utf-8') as f:
+            skill['readme'] = f.read()
+
+    return jsonify(skill)
+
+
+@app.route('/api/tags', methods=['GET'])
+def get_tags():
+    """获取所有标签"""
+    skills = get_all_skills()
+    all_tags = set()
+    for skill in skills:
+        all_tags.update(skill['tags'])
+
+    # 按类别分组标签
+    categorized = {}
+    for tag in sorted(all_tags):
+        category = tag[0].upper() if tag else 'Other'
+        if category not in categorized:
+            categorized[category] = []
+        categorized[category].append(tag)
+
+    return jsonify(categorized)
+
+
+@app.route('/api/stats', methods=['GET'])
+def get_stats():
+    """获取统计信息"""
+    skills = get_all_skills()
+
+    all_tags = {}
+    for skill in skills:
+        for tag in skill['tags']:
+            all_tags[tag] = all_tags.get(tag, 0) + 1
+
+    # 添加已安装技能统计
+    installed_count = sum(1 for s in skills if s.get('installed', False))
+
+    return jsonify({
+        'total_skills': len(skills),
+        'installed_skills': installed_count,
+        'total_tags': len(all_tags),
+        'tag_distribution': all_tags
+    })
+
+
+@app.route('/api/download/skills', methods=['GET'])
+def download_skills_package():
+    """下载整个 skills 目录为 zip 文件"""
+    if not SKILLS_DIR.exists():
+        return jsonify({'error': 'Skills directory not found'}), 404
+
+    # 创建内存中的 zip 文件
+    memory_file = io.BytesIO()
+
+    with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for root, dirs, files in os.walk(SKILLS_DIR):
+            for file in files:
+                file_path = Path(root) / file
+                arcname = file_path.relative_to(CACHE_DIR)
+                zf.write(file_path, arcname)
+
+    memory_file.seek(0)
+
+    # 生成文件名（包含时间戳）
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    filename = f'WinAi-Skills_{timestamp}.zip'
+
+    return send_file(
+        memory_file,
+        mimetype='application/zip',
+        as_attachment=True,
+        download_name=filename
+    )
+
+
+@app.route('/api/download/skill/<path:skill_path>', methods=['GET'])
+def download_single_skill(skill_path):
+    """下载单个技能为 zip 文件"""
+    skill_full_path = CACHE_DIR / skill_path
+
+    if not skill_full_path.exists():
+        return jsonify({'error': 'Skill not found'}), 404
+
+    memory_file = io.BytesIO()
+
+    with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for root, dirs, files in os.walk(skill_full_path):
+            for file in files:
+                file_path = Path(root) / file
+                arcname = file_path.relative_to(skill_full_path.parent)
+                zf.write(file_path, arcname)
+
+    memory_file.seek(0)
+
+    skill_name = skill_full_path.name
+    filename = f'{skill_name}.zip'
+
+    return send_file(
+        memory_file,
+        mimetype='application/zip',
+        as_attachment=True,
+        download_name=filename
+    )
+
+
+# ==================== 技能上传相关功能 ====================
+
+import tempfile
+
+def validate_skill_content(content):
+    """验证 SKILL.md 文件内容格式"""
+    try:
+        logger.info("=== Starting validation ===")
+        logger.info(f"Content length: {len(content)}")
+        logger.info(f"First 300 chars: {repr(content[:300])}")
+
+        # 标准化换行符（处理 Windows 的 \r\n）
+        content = content.replace('\r\n', '\n').replace('\r', '\n')
+
+        # 检查 frontmatter（支持多种格式）
+        frontmatter_patterns = [
+            r'^---\n(.*?)\n---',      # 标准
+            r'^---yaml\n(.*?)\n---',  # yaml 明确
+            r'^\n---\n(.*?)\n---',    # 带前导换行
+        ]
+
+        frontmatter = None
+        for i, pattern in enumerate(frontmatter_patterns):
+            match = re.match(pattern, content, re.DOTALL)
+            if match:
+                frontmatter = match.group(1)
+                logger.info(f"Matched pattern {i}: {pattern}")
+                logger.info(f"Frontmatter: {repr(frontmatter)}")
+                break
+
+        if frontmatter is None:
+            # 尝试更宽松的匹配
+            if '---' in content:
+                parts = content.split('---')
+                logger.info(f"Split by '---' got {len(parts)} parts")
+                if len(parts) >= 3:
+                    frontmatter = parts[1].strip()
+                    logger.info(f"Fallback frontmatter: {repr(frontmatter)}")
+                else:
+                    logger.error("Not enough --- separators")
+                    return False, None, "frontmatter 格式不正确，需要用 --- 包裹"
+            else:
+                logger.error("No --- found in content")
+                return False, None, "缺少 frontmatter (--- ... ---)"
+
+        logger.info(f"Final frontmatter: {repr(frontmatter)}")
+
+        # 解析字段 - 逐行解析
+        name = None
+        description = None
+        tags = []
+
+        for line in frontmatter.split('\n'):
+            line = line.strip()
+            if not line:
+                continue
+
+            logger.info(f"Parsing line: {repr(line)}")
+
+            # 解析 name
+            if ':' in line:
+                key, value = line.split(':', 1)
+                key = key.strip().lower()
+                value = value.strip()
+
+                logger.info(f"Key: {key}, Value: {repr(value)}")
+
+                if key == 'name':
+                    name = value.strip('"\'')
+                    logger.info(f"Found name: {name}")
+                elif key == 'description':
+                    description = value.strip('"\'')
+                    logger.info(f"Found description: {description}")
+                elif key == 'tags':
+                    # 解析数组格式 [tag1, tag2]
+                    tags_match = re.search(r'\[(.*?)\]', value)
+                    if tags_match:
+                        tags_str = tags_match.group(1)
+                        tags = [t.strip().strip('"\'') for t in tags_str.split(',') if t.strip()]
+                    logger.info(f"Found tags: {tags}")
+
+        # 必需字段检查
+        logger.info(f"Final values - name: {name}, description: {description}, tags: {tags}")
+
+        if not name:
+            logger.error(f"Missing name. Frontmatter: {repr(frontmatter)}")
+            return False, None, "缺少 name 字段。请在 SKILL.md 文件开头添加 YAML frontmatter:\n\n---\nname: your-skill-name\ndescription: 技能描述\ntags: [tag1, tag2]\n---"
+        if not description:
+            logger.error(f"Missing description. Frontmatter: {repr(frontmatter)}")
+            return False, None, "缺少 description 字段。请在 SKILL.md 文件开头添加 YAML frontmatter:\n\n---\nname: your-skill-name\ndescription: 技能描述\ntags: [tag1, tag2]\n---"
+        if not tags:
+            logger.error(f"Missing tags. Frontmatter: {repr(frontmatter)}")
+            return False, None, "缺少 tags 字段。请在 SKILL.md 文件开头添加 YAML frontmatter:\n\n---\nname: your-skill-name\ndescription: 技能描述\ntags: [tag1, tag2]\n---"
+
+        skill_info = {
+            'name': name,
+            'description': description,
+            'tags': tags
+        }
+
+        return True, skill_info, None
+
+    except Exception as e:
+        return False, None, str(e)
+
+
+def run_git_command(cwd, *args):
+    """执行 git 命令"""
+    try:
+        cmd = ['git'] + list(args)
+        logger.info(f"Running git command: {' '.join(cmd)}")
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            encoding='utf-8',
+            errors='replace'
+        )
+        logger.info(f"Git command result: returncode={result.returncode}, stdout={repr(result.stdout[:200] if result.stdout else '')}, stderr={repr(result.stderr[:200] if result.stderr else '')}")
+        if result.returncode != 0:
+            return None, result.stderr
+        return result.stdout.strip(), None
+    except subprocess.TimeoutExpired:
+        logger.error("Git command timeout")
+        return None, "Git 命令超时"
+    except Exception as e:
+        logger.error(f"Git command error: {e}")
+        return None, str(e)
+
+
+@app.route('/api/upload/validate', methods=['POST'])
+def validate_uploaded_skill():
+    """验证上传的技能文件"""
+    try:
+        logger.info("=== validate_uploaded_skill called ===")
+
+        # 检查是否有文件上传
+        if 'file' not in request.files:
+            logger.error("No file in request.files")
+            return jsonify({'error': '未上传文件'}), 400
+
+        file = request.files['file']
+        logger.info(f"File received: {file.filename}, size: {file.content_length}")
+
+        if file.filename == '':
+            logger.error("Empty filename")
+            return jsonify({'error': '未选择文件'}), 400
+
+        # 读取文件内容
+        file.seek(0)
+        raw_content = file.read()
+        logger.info(f"Raw bytes length: {len(raw_content)}")
+        logger.info(f"Raw bytes preview: {raw_content[:200]}")
+
+        content = raw_content.decode('utf-8', errors='ignore')
+        logger.info(f"Decoded content length: {len(content)}")
+
+        # 验证格式
+        is_valid, skill_info, error_msg = validate_skill_content(content)
+        logger.info(f"Validation result: valid={is_valid}, error={error_msg}")
+
+        # 检查是否已存在于云端
+        already_exists = False
+        if is_valid and skill_info and SKILLS_DIR.exists():
+            skill_name = skill_info['name']
+            existing_skill_path = SKILLS_DIR / skill_name
+            already_exists = existing_skill_path.exists()
+
+        return jsonify({
+            'is_valid': is_valid,
+            'skill_info': skill_info,
+            'error_message': error_msg,
+            'already_exists': already_exists
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/upload', methods=['POST'])
+def upload_skill():
+    """上传技能到远程仓库"""
+    try:
+        logger.info("=== upload_skill called ===")
+
+        # 检查是否有文件上传
+        if 'file' not in request.files:
+            logger.error("No file in request.files")
+            return jsonify({'error': '未上传文件'}), 400
+
+        file = request.files['file']
+        logger.info(f"File received for upload: {file.filename}")
+
+        if file.filename == '':
+            logger.error("Empty filename")
+            return jsonify({'error': '未选择文件'}), 400
+
+        # 获取技能名称
+        skill_name = request.form.get('skill_name')
+        logger.info(f"Skill name from form: {skill_name}")
+        if not skill_name:
+            return jsonify({'error': '缺少 skill_name 参数'}), 400
+
+        # 检查是否是文件夹上传
+        is_folder = request.form.get('is_folder', 'false').lower() == 'true'
+        logger.info(f"Is folder upload: {is_folder}")
+
+        if not CACHE_DIR.exists():
+            logger.error(f"Cache directory does not exist: {CACHE_DIR}")
+            return jsonify({'error': f'缓存目录不存在: {CACHE_DIR}'}), 400
+
+        # 检查是否是 git 仓库
+        git_dir = CACHE_DIR / '.git'
+        if not git_dir.exists():
+            logger.error(f"Not a git repository: {CACHE_DIR}")
+            return jsonify({'error': '缓存目录不是 git 仓库'}), 400
+
+        result = {
+            'name': skill_name,
+            'success': False,
+            'message': ''
+        }
+
+        try:
+            # 1. 创建并切换到新分支（直接添加时间戳防止重复）
+            from datetime import datetime
+            timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
+            branch_name = f'feature/{skill_name}_{timestamp}'
+            logger.info(f"Creating branch: {branch_name}")
+            stdout, stderr = run_git_command(CACHE_DIR, 'checkout', '-b', branch_name)
+
+            if stderr:
+                result['message'] = f'创建分支失败: {stderr}'
+                return jsonify(result)
+
+            # 2. 创建技能目录并保存文件
+            target_skill_path = SKILLS_DIR / skill_name
+            if target_skill_path.exists():
+                shutil.rmtree(target_skill_path)
+            target_skill_path.mkdir(parents=True, exist_ok=True)
+
+            # 保存 SKILL.md（重置文件指针后再读取）
+            file.seek(0)
+            content = file.read().decode('utf-8', errors='ignore')
+
+            # 标准化换行符
+            content = content.replace('\r\n', '\n')
+
+            skill_md_path = target_skill_path / 'SKILL.md'
+            with open(skill_md_path, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(content)
+
+            # 如果是文件夹上传，保存所有其他文件
+            if is_folder:
+                files = request.files.getlist('files')
+                logger.info(f"Processing {len(files)} files from folder upload")
+                for uploaded_file in files:
+                    if uploaded_file.filename:
+                        # 跳过 SKILL.md，已经处理过了
+                        if uploaded_file.filename == 'SKILL.md':
+                            continue
+
+                        # 获取相对路径
+                        file_path = target_skill_path / uploaded_file.filename
+
+                        # 如果是子目录文件，确保目录存在
+                        file_path.parent.mkdir(parents=True, exist_ok=True)
+
+                        # 保存文件
+                        uploaded_file.seek(0)
+                        file_content = uploaded_file.read()
+                        with open(file_path, 'wb') as f:
+                            f.write(file_content)
+
+                        logger.info(f"Saved file: {uploaded_file.filename}")
+
+            # 3. 添加文件到 git
+            stdout, stderr = run_git_command(CACHE_DIR, 'add', f'skills/{skill_name}')
+            if stderr and 'nothing to commit' not in stderr.lower():
+                result['message'] = f'Git add 失败: {stderr}'
+                return jsonify(result)
+
+            # 4. 提交
+            commit_message = f'feat: 添加 {skill_name} 技能'
+            stdout, stderr = run_git_command(CACHE_DIR, 'commit', '-m', commit_message)
+            if stderr and 'nothing to commit' not in stderr.lower():
+                result['message'] = f'Git commit 失败: {stderr}'
+                return jsonify(result)
+
+            # 5. 推送到远程
+            stdout, stderr = run_git_command(CACHE_DIR, 'push', '-u', 'origin', branch_name)
+            if stderr:
+                result['message'] = f'Git push 失败: {stderr}'
+                return jsonify(result)
+
+            result['success'] = True
+            result['message'] = '上传成功'
+            result['branch'] = branch_name
+
+        except Exception as e:
+            result['message'] = f'上传失败: {str(e)}'
+
+        return jsonify({
+            'result': result,
+            'pr_tip': '请前往 TFS/Git 创建 Pull Request 合并功能分支'
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/upload/status', methods=['GET'])
+def get_upload_status():
+    """获取上传功能状态"""
+    status = {
+        'cache_dir_exists': CACHE_DIR.exists(),
+        'is_git_repo': (CACHE_DIR / '.git').exists(),
+        'cache_dir': str(CACHE_DIR)
+    }
+
+    # 检查 git 远程配置
+    if status['is_git_repo']:
+        stdout, stderr = run_git_command(CACHE_DIR, 'remote', '-v')
+        status['git_remote'] = stdout if stdout else stderr
+
+    return jsonify(status)
+
+
+if __name__ == '__main__':
+    print(f"Skills directory: {SKILLS_DIR}")
+    print(f"Skills exists: {SKILLS_DIR.exists()}")
+
+    if SKILLS_DIR.exists():
+        skills = get_all_skills()
+        print(f"Found {len(skills)} skills")
+        for skill in skills:
+            print(f"  - {skill['name']}: {skill['description']}")
+
+    app.run(host='0.0.0.0', port=5678, debug=True)

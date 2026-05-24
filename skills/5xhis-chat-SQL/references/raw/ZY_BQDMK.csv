@@ -1,0 +1,53 @@
+﻿1000,心血管内科一病区,xxgnkybq,nttmtgua,01,富平县医院,65,0,0,,01,0,NULL,1,NULL,0,0,0,0.00,,      ,NULL
+1001,脑病医院一病区,nbyyybq ,euabgua ,01,富平县医院,60,0,0,,01,0,NULL,3,NULL,0,0,0,0.00,,      ,NULL
+1002,内三科病区,nskbq   ,mdtua   ,01,富平县医院,37,0,1,,01,0,NULL,5,NULL,0,0,0,0.00,,      ,NULL
+1003,消化内科病区,xhnkbq  ,iwmtua  ,01,富平县医院,52,0,0,,01,0,NULL,6,NULL,0,0,0,0.00,,      ,NULL
+1005,内五科病区,nwkbq   ,mgtua   ,01,富平县医院,52,0,0,,01,0,NULL,7,NULL,0,0,0,0.00,,      ,NULL
+1006,呼吸内科病区,hxnkbq  ,kkmtua  ,01,富平县医院,78,0,0,,01,0,NULL,8,NULL,0,0,0,0.00,,      ,NULL
+1007,外一科病区,wykbq   ,qgtua   ,01,富平县医院,48,0,0,,01,0,NULL,9,NULL,0,0,0,0.00,,      ,NULL
+1008,外二科病区,wekbq   ,qftua   ,01,富平县医院,48,0,0,,01,0,NULL,10,NULL,0,0,0,0.00,,      ,NULL
+1009,骨科病区,gkbq    ,mtua    ,01,富平县医院,42,0,0,,01,0,NULL,11,NULL,0,0,0,0.00,,      ,NULL
+1010,外四科病区,wskbq   ,qltua   ,01,富平县医院,0,0,0,,01,0,NULL,12,NULL,0,0,0,0.00,,      ,NULL
+1011,产科病区,ckbq    ,utua    ,01,富平县医院,41,0,0,,01,0,NULL,14,NULL,0,0,0,0.00,,      ,NULL
+1012,儿科病区,ekbq    ,qtua    ,01,富平县医院,62,0,0,,01,0,NULL,16,NULL,0,0,0,0.00,,      ,NULL
+1013,耳鼻喉科病区,ebhkbq  ,btktua  ,01,富平县医院,48,0,0,,01,0,NULL,18,NULL,0,0,0,0.00,,      ,NULL
+1015,眼科病区,ykbq    ,htua    ,01,富平县医院,22,0,0,,01,0,NULL,19,NULL,0,0,0,0.00,,      ,NULL
+1016,康复科病区,kfkbq   ,yttua   ,01,富平县医院,32,0,0,,01,0,NULL,20,NULL,0,0,0,0.00,,      ,NULL
+1018,急诊科病区,jzkbq   ,qytua   ,01,富平县医院,34,0,0,,01,0,NULL,21,NULL,0,0,0,0.00,,      ,NULL
+1019,消毒供应病区,xdgybq  ,igwyua  ,01,富平县医院,0,0,1,,01,0,NULL,22,NULL,0,0,0,0.00,,      ,NULL
+1020,脑病医院二病区,nbyyebq ,euabfua ,01,富平县医院,50,0,0,,01,0,NULL,4,NULL,0,0,0,0.00,,      ,NULL
+1021,妇科病区,fkbq    ,vtua    ,01,富平县医院,50,0,0,,01,0,NULL,15,NULL,0,0,0,0.00,,      ,NULL
+1022,血液肾病病区,xysbbq  ,tijuua  ,01,富平县医院,48,0,0,,01,0,NULL,23,NULL,0,0,0,0.00,,      ,NULL
+1023,血液透析中心,xytxzx  ,titskn  ,01,富平县医院,0,0,0,,01,0,NULL,24,NULL,0,0,0,0.00,,      ,NULL
+1024,新生儿科病区,xsekbq  ,utqtua  ,01,富平县医院,18,0,0,,01,0,NULL,17,NULL,0,0,0,0.00,,      ,NULL
+1025,泌尿外科病区,mnwkbq  ,inqtua  ,01,富平县医院,32,0,0,,01,0,NULL,13,NULL,0,0,0,0.00,,      ,NULL
+1026,心血管内科二病区,xxgnkebq,nttmtfua,01,富平县医院,65,0,0,,01,0,NULL,2,NULL,0,0,0,0.00,,      ,NULL
+1027,内三科二病区,nskebq  ,mdtfua  ,01,富平县医院,0,0,1,,01,0,NULL,27,NULL,0,0,0,0.00,,      ,NULL
+1028,内三科三病区,nsksbq  ,mdtdua  ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1030,家庭病床,jtbc    ,pyuy    ,01,富平县医院,0,0,0,,01,0,NULL,25,NULL,0,0,0,0.00,,      ,NULL
+1031,发热一病区,frybq   ,nrgua   ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1032,发热二病区,frebq   ,nrfua   ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1033,发热三病区,frsbq   ,nrdua   ,01,富平县医院,20,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1034,内三科四病区,nsksbq  ,mdtlua  ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1035,发热四病区,frsbq   ,nrlua   ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1036,留观病区,lgbq    ,qcua    ,01,富平县医院,16,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1037,神经内科病区,sjnkbq  ,pxmtua  ,01,富平县医院,0,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1038,内科综合病区,nkzhbq  ,mtxwua  ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1039,外科病区,wkbq    ,qtua    ,01,富平县医院,50,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1040,感染性疾病科病区,grxjbkbq,dinuutua,01,富平县医院,0,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1041,中医科病区,zykbq   ,katua   ,01,富平县医院,19,0,0,,01,0,NULL,26,NULL,0,0,0,0.00,,      ,NULL
+1042,麻醉科病区,mzkbq   ,ystua   ,01,富平县医院,0,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1043,重症医学科病区,zzyxkbq ,tuaitua ,01,富平县医院,8,0,0,,01,0,NULL,41,NULL,0,0,0,0.00,,      ,NULL
+1044,呼吸内科二病区,hxnkebq ,kkmtfua ,01,富平县医院,0,0,1,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1045,内分泌科病区,nfmkbq  ,mwitua  ,01,富平县医院,57,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1046,普外一科病区,pwykbq  ,uqgtua  ,01,富平县医院,50,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1047,普外二科病区,pwekbq  ,uqftua  ,01,富平县医院,48,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1048,全科医学科病区,qkyxkbq ,wtaitua ,01,富平县医院,50,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1049,妇产一科病区,fcykbq  ,vugtua  ,01,富平县医院,45,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1050,妇产二科病区,fcekbq  ,vuftua  ,01,富平县医院,42,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1051,神经内一科病区,sjnykbq ,pxmgtua ,01,富平县医院,60,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1052,神经内二科病区,sjnekbq ,pxmftua ,01,富平县医院,60,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1053,神经外科病区,sjwkbq  ,pxqtua  ,01,富平县医院,33,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1054,心血管内一科病区,xxgnykbq,nttmgtua,01,富平县医院,65,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1055,心血管内二科病区,xxgnekbq,nttmftua,01,富平县医院,65,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL
+1056,老年医学科病区,lnyxkbq ,fraitua ,01,富平县医院,30,0,0,,01,0,NULL,0,NULL,0,0,0,0.00,,      ,NULL

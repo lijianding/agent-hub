@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export AGENT_HUB_HOME="/Users/mac/agent-hub"
+export AGENT_HUB_STAMP="$(date +%Y%m%d-%H%M%S)"
+python3 "/Users/mac/agent-hub/scripts/render-agent-configs.py"
+python3 -m json.tool "/Users/mac/agent-hub/registry/mcp.manifest.json" >/dev/null
+find "/Users/mac/agent-hub/generated" -name '*.json' -print0 | while IFS= read -r -d '' f; do python3 -m json.tool "$f" >/dev/null; done
+printf '
+agent-hub-sync complete. Source of truth: /Users/mac/agent-hub/registry/mcp.manifest.json
+'

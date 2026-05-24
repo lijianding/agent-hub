@@ -1,0 +1,10 @@
+# 输出文件夹
+output/
+
+# CodeBuddy AI Assistant
+.claude/
+
+mailmap.txt
+
+# 反馈日志移除版本控制
+feedback-log.md

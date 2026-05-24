@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>实施底稿录入台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AUTO WORK PAPERS</p>
+            <h1>实施底稿录入台</h1>
+          </div>
+          <div class="status-pill" id="connectionStatus">本地服务已连接</div>
+        </header>
+
+        <nav class="workflow-steps" aria-label="导入流程">
+          <button class="workflow-step active" type="button" data-flow-step="collect">
+            <span>1</span>
+            <strong>采集材料</strong>
+            <small>上传或粘贴</small>
+          </button>
+          <button class="workflow-step" type="button" data-flow-step="review">
+            <span>2</span>
+            <strong>核对修正</strong>
+            <small>原文 + 结构化记录</small>
+          </button>
+          <button class="workflow-step" type="button" data-flow-step="target">
+            <span>3</span>
+            <strong>选择导入</strong>
+            <small>本地或云端</small>
+          </button>
+          <button class="workflow-step" type="button" data-flow-step="done">
+            <span>4</span>
+            <strong>完成</strong>
+            <small>写入结果</small>
+          </button>
+        </nav>
+
+        <section class="panel input-panel">
+          <div class="section-title">
+            <div>
+              <h2>1. 采集材料</h2>
+              <p>上传文件或粘贴内容，系统会先生成待确认记录，不会直接写入底稿。</p>
+            </div>
+            <button class="ghost-button" id="reloadMeta" type="button" title="重新读取实施底稿格式">↻</button>
+          </div>
+          <div class="action-guide">
+            <strong>推荐操作</strong>
+            <span>优先上传收集文件；零散问题可直接粘贴。图片/音频依赖 OCR 或转写能力，失败时可保留文字输入继续生成。</span>
+          </div>
+          <div id="formatChips" class="format-chips" aria-label="支持格式"></div>
+
+          <form id="previewForm" class="input-grid">
+            <label class="field wide">
+              <span>本地工作底稿 Excel</span>
+              <input name="excel_path" id="excelPath" value="/Users/mac/WinCode/.claude/skills/auto-work-papers/output/实施底稿.xlsx" />
+            </label>
+            <label class="field">
+              <span>系统/模块覆盖</span>
+              <input name="module" placeholder="例如：手麻系统" />
+            </label>
+            <label class="field">
+              <span>处理责任人</span>
+              <input name="assignee" placeholder="可选" />
+            </label>
+            <label class="field">
+              <span>提出科室</span>
+              <input name="department" placeholder="可选" />
+            </label>
+            <label class="field">
+              <span>提出人</span>
+              <input name="proposer" placeholder="可选" />
+            </label>
+            <label class="upload-card wide">
+              <input type="file" name="files" id="fileInput" multiple />
+              <span class="upload-icon">＋</span>
+              <strong>选择或拖入文件</strong>
+              <small id="fileSummary">支持 txt/md/csv/tsv/docx/xlsx/xlsm/pdf、图片和音频</small>
+            </label>
+            <label class="field wide">
+              <span>直接粘贴内容</span>
+              <textarea name="text" rows="6" placeholder="一行一个问题，或粘贴带编号的底稿收集文本"></textarea>
+            </label>
+            <div class="switch-line wide">
+              <label><input type="checkbox" name="no_optimize" /> 跳过内容优化</label>
+              <label><input type="checkbox" name="install_deps" /> 缺少 OCR/STT Python 依赖时自动安装</label>
+            </div>
+            <button class="primary-button wide" type="submit">生成待确认底稿</button>
+            <div id="inputMessage" class="input-message wide" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="panel review-panel" id="reviewPanel" hidden>
+          <div class="section-title">
+            <div>
+              <h2>2. 核对修正</h2>
+              <p id="reviewSummary">生成结果会显示在这里。</p>
+            </div>
+            <div class="review-actions">
+              <button class="ghost-button" id="addRow" type="button" title="新增一行">＋</button>
+              <button class="ghost-button" id="validateRows" type="button" title="重新校验">✓</button>
+              <button class="ghost-button danger" id="clearRows" type="button" title="清空预览">×</button>
+            </div>
+          </div>
+          <div id="reviewStats" class="summary-cards"></div>
+          <div class="source-grid">
+            <div>
+              <h3>解析原文</h3>
+              <div id="sourceTabs" class="source-tabs"></div>
+              <pre id="sourceText" class="source-text"></pre>
+            </div>
+            <div>
+              <h3>提取信息</h3>
+              <div id="validationBox" class="validation-box inline"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="recordsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side">
+        <section class="panel target-panel">
+          <h2>3. 确认后导入</h2>
+          <div class="target-state" id="targetState">请先生成待确认底稿。</div>
+          <label class="confirm-line">
+            <input type="checkbox" id="humanConfirmed" />
+            <span>我已核对系统/模块、问题描述和底稿类型</span>
+          </label>
+
+          <div class="segmented">
+            <button class="segment active" type="button" data-target="local">本地 Excel</button>
+            <button class="segment" type="button" data-target="cloud">云端共享文档</button>
+          </div>
+
+          <div class="target-card" id="localTarget">
+            <p>写入页面顶部指定的本地实施底稿 Excel，保留模板样式、下拉和筛选范围。</p>
+          </div>
+
+          <div class="target-card" id="cloudTarget" hidden>
+            <label class="field">
+              <span>云文档平台</span>
+              <select id="provider">
+                <option value="kingsoft">金山文档</option>
+                <option value="tencent">腾讯文档</option>
+              </select>
+            </label>
+            <div id="kingsoftConfig" class="cloud-config">
+              <label class="field">
+                <span>接入方式</span>
+                <select data-config="transport" id="kingsoftTransport">
+                  <option value="kdocs_cli">KDocs CLI（推荐）</option>
+                  <option value="open_api">开放平台 HTTP</option>
+                </select>
+              </label>
+              <div id="kingsoftCliConfig">
+                <label class="field"><span>cli_path</span><input data-config="cli_path" placeholder="默认自动发现 ~/.local/bin/kdocs-cli" /></label>
+                <label class="field"><span>file_id</span><input data-config="file_id" placeholder="金山云表格 file_id" /></label>
+                <label class="field"><span>sheet_id</span><input data-config="sheet_id" placeholder="可选，优先级最高" /></label>
+                <label class="field"><span>sheet_name</span><input data-config="sheet_name" placeholder="可选，按工作表名称定位" /></label>
+                <label class="field"><span>sheet_idx</span><input data-config="sheet_idx" value="0" placeholder="可选，默认首个工作表" /></label>
+                <label class="field"><span>开始行</span><input data-config="start_row" value="1" /></label>
+                <label class="field"><span>开始列</span><input data-config="start_col" value="0" /></label>
+                <label class="field"><span>读取起始行</span><input data-config="read_row_from" placeholder="默认取开始行" /></label>
+                <label class="field"><span>读取结束行</span><input data-config="read_row_to" placeholder="默认取读取起始行" /></label>
+                <label class="field"><span>读取起始列</span><input data-config="read_col_from" placeholder="默认取开始列" /></label>
+                <label class="field"><span>读取结束列</span><input data-config="read_col_to" placeholder="默认取读取起始列" /></label>
+              </div>
+              <div id="kingsoftOpenApiConfig" hidden>
+              <label class="field">
+                <span>写入模式</span>
+                <select data-config="mode">
+                  <option value="worksheet">普通表格单元格</option>
+                  <option value="ksheet_records">KSheet 记录</option>
+                </select>
+              </label>
+              <label class="field"><span>access_token</span><input data-config="access_token" type="password" /></label>
+              <label class="field"><span>file_token</span><input data-config="file_token" /></label>
+              <label class="field"><span>sheet_idx</span><input data-config="sheet_idx" value="0" /></label>
+              <label class="field"><span>sheet_id</span><input data-config="sheet_id" placeholder="KSheet 记录模式填写" /></label>
+              <label class="field"><span>开始行</span><input data-config="start_row" value="1" /></label>
+              <label class="field"><span>开始列</span><input data-config="start_col" value="0" /></label>
+              <label class="field">
+                <span>接口地址模板</span>
+                <input data-config="endpoint_template" placeholder="填入官方接口地址，支持 {file_token}/{sheet_idx}/{sheet_id}" />
+              </label>
+              <label class="field">
+                <span>读取接口地址模板</span>
+                <input data-config="read_endpoint_template" placeholder="用于读取/连通性测试，可与写入接口分开" />
+              </label>
+              </div>
+            </div>
+            <div id="tencentConfig" class="cloud-config" hidden>
+              <label class="field"><span>Access Token</span><input data-config="access_token" type="password" /></label>
+              <label class="field"><span>Client ID</span><input data-config="client_id" /></label>
+              <label class="field"><span>Open ID</span><input data-config="open_id" /></label>
+              <label class="field"><span>fileId</span><input data-config="file_id" /></label>
+              <label class="field"><span>sheetId</span><input data-config="sheet_id" /></label>
+              <label class="field"><span>开始行</span><input data-config="start_row" value="1" /></label>
+              <label class="field"><span>开始列</span><input data-config="start_col" value="0" /></label>
+              <label class="field">
+                <span>接口地址模板</span>
+                <input data-config="endpoint_template" value="https://docs.qq.com/openapi/spreadsheet/v3/files/{file_id}/batchUpdate" />
+              </label>
+              <label class="field">
+                <span>读取接口地址模板</span>
+                <input data-config="read_endpoint_template" placeholder="填入腾讯文档读取接口地址，支持 {file_id}/{sheet_id}" />
+              </label>
+            </div>
+            <label class="confirm-line compact">
+              <input type="checkbox" id="previewOnly" checked />
+              <span>仅生成请求预览，不发送到云端</span>
+            </label>
+            <button class="ghost-button full" id="readCloudButton" type="button">读取/测试云端配置</button>
+          </div>
+
+          <button class="primary-button import-button" id="importButton" type="button" disabled>确认导入</button>
+          <div id="resultBox" class="result-box"></div>
+        </section>
+
+        <section class="panel docs-panel">
+          <h2>云文档配置提示</h2>
+          <div class="tabs">
+            <button class="tab active" type="button" data-doc="kingsoft">金山文档</button>
+            <button class="tab" type="button" data-doc="tencent">腾讯文档</button>
+          </div>
+          <div id="docsContent"></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

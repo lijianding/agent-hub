@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\workspace\\\\SKILLS\\\\skills\\\\std-req-conscheck\")",
+      "mcp__tfs-upload__upload_attachment",
+      "mcp__tfs-upload__upload_attachments",
+      "mcp__tfs-upload__get_work_item",
+      "mcp__tfs-upload__get_work_items",
+      "mcp__tfs-upload__list_attachments",
+      "mcp__tfs-upload__list_projects",
+      "mcp__tfs-upload__download_attachments",
+      "Bash(echo \"HTTP_PROXY=$HTTP_PROXY\")",
+      "Bash(echo \"HTTPS_PROXY=$HTTPS_PROXY\")",
+      "Bash(echo \"http_proxy=$http_proxy\")",
+      "Bash(echo \"https_proxy=$https_proxy\")",
+      "Bash(echo \"NO_PROXY=$NO_PROXY\")",
+      "Bash(ping -n 1 tfs2018-web.winning.com.cn)",
+      "Bash(curl -v -m 10 \"http://tfs2018-web.winning.com.cn:8080/tfs/WINNING-6.0/_apis/wit/workitems/1445554?api-version=4.1\")",
+      "Bash(node -e \":*)"
+    ]
+  }
+}

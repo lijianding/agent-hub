@@ -1,0 +1,106 @@
+{
+  "name": "on-duty-owner-query",
+  "version": "1.0.0",
+  "description": "自动化值班负责人查询工具",
+  "dutyTables": [
+    {
+      "id": "menjizhen",
+      "name": "门急诊",
+      "fullName": "门急诊现场值班表",
+      "url": "https://www.kdocs.cn/l/cjcQpr83bgCb",
+      "keywords": ["门诊", "急诊", "门急诊"],
+      "tfsProject": "WiNEX-Outpatient",
+      "tfsCollection": "WINNING-6.0"
+    },
+    {
+      "id": "60his",
+      "name": "60HIS",
+      "fullName": "60HIS值班表",
+      "url": "https://www.kdocs.cn/l/coCiFWqVLpbq",
+      "backupUrl": "https://docs.qq.com/sheet/DZHpjZ3F0dHFudGFx?tab=BB08J2",
+      "keywords": ["HIS", "60HIS", "住院", "护士站"],
+      "tfsProject": ["Framework", "CIS", "NIS", "EMNIS"],
+      "tfsCollection": "WN_HIS"
+    },
+    {
+      "id": "winex-integration",
+      "name": "WiNEX集成",
+      "fullName": "WiNEX集成研发日常值班表",
+      "url": "https://www.kdocs.cn/l/cqLyeotUZmib",
+      "keywords": ["集成", "WiNEX集成", "接口"],
+      "tfsProject": "WiNEX-Integration",
+      "tfsCollection": "WINNING-6.0"
+    },
+    {
+      "id": "zhuyuan-doctor",
+      "name": "住院医生站",
+      "fullName": "住院医生站值班表",
+      "url": "https://www.kdocs.cn/l/chDRryZyH1P4",
+      "keywords": ["住院", "住院医生站", "医生站"],
+      "tfsProject": "WiNEX-Inpatient",
+      "tfsCollection": "WINNING-6.0"
+    },
+    {
+      "id": "changsha-test",
+      "name": "长沙测试部",
+      "fullName": "值班表-长沙测试部",
+      "url": "https://www.kdocs.cn/l/cgxg7Ng5wcOu",
+      "keywords": ["测试", "长沙", "长沙测试"],
+      "tfsProject": null,
+      "tfsCollection": "WN_HIS"
+    },
+    {
+      "id": "bingli-bingan",
+      "name": "病历病案",
+      "fullName": "病历&病案值班表",
+      "url": "https://www.kdocs.cn/l/cg78oSVTuX1w",
+      "keywords": ["病历", "病案", "病历病案", "EMR"],
+      "tfsProject": "WiNEX-General",
+      "tfsCollection": "WINNING-6.0"
+    },
+    {
+      "id": "bingli-template",
+      "name": "病历模板",
+      "fullName": "病历模板组值班表2026",
+      "url": "https://www.kdocs.cn/l/cnUkKBkE3d7e",
+      "keywords": ["病历模板", "模板"],
+      "tfsProject": "WiNEX-General",
+      "tfsCollection": "WINNING-6.0"
+    },
+    {
+      "id": "business-middle",
+      "name": "业务中台",
+      "fullName": "业务中台研发部值班表",
+      "url": "https://www.kdocs.cn/l/cefGwjmq56Ez",
+      "keywords": ["中台", "业务中台"],
+      "tfsProject": "WiNEX-MiddlePlatform",
+      "tfsCollection": "WINNING-6.0"
+    }
+  ],
+  "tfsMapping": {
+    "院感": { "project": "CIS", "collection": "WN_HIS", "keywords": ["院感", "感染控制"] },
+    "护理": { "project": "NIS", "collection": "WN_HIS", "keywords": ["护理", "护士站"] },
+    "手麻": { "project": "CIS", "collection": "WN_HIS", "keywords": ["手麻", "麻醉"] },
+    "门诊": { "project": "WiNEX-Outpatient", "collection": "WINNING-6.0", "keywords": ["门诊", "门诊医生站"] },
+    "急诊": { "project": "WiNEX-Emergency", "collection": "WINNING-6.0", "keywords": ["急诊", "急诊医生站"] },
+    "住院": { "project": "WiNEX-Inpatient", "collection": "WINNING-6.0", "keywords": ["住院", "住院医生站"] }
+  },
+  "dateFormats": [
+    "YYYY-MM-DD",
+    "YYYY/MM/DD",
+    "MM-DD",
+    "MM/DD",
+    "MM月DD日",
+    "M月D日",
+    "星期X",
+    "X月X周"
+  ],
+  "columnKeywords": {
+    "date": ["日期", "时间", "值班日期", "Date", "日期时间"],
+    "person": ["值班人员", "负责人", "值班人", "姓名", "Name"],
+    "contact": ["联系方式", "电话", "手机", "Phone", "联系电话"],
+    "dev": ["开发", "研发", "开发负责人", "Dev Leader"],
+    "test": ["测试", "测试负责人", "Test Leader"],
+    "product": ["产品", "产品负责人", "Prod Leader"]
+  }
+}

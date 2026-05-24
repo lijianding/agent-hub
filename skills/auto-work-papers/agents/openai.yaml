@@ -1,0 +1,4 @@
+interface:
+  display_name: "工作底稿自动录入"
+  short_description: "自动生成校验并写入实施工作底稿到本地Excel或金山云文档"
+  default_prompt: "使用 $auto-work-papers 将实施问题收集材料整理为标准化工作底稿，并写入本地 Excel 或金山云文档。"

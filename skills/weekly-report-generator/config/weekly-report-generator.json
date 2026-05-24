@@ -1,0 +1,40 @@
+{
+  "reporter": {
+    "name": "丁立建",
+    "department": "",
+    "email": ""
+  },
+  "output": {
+    "path": "/Users/mac/WinCode/output",
+    "directory": "/Users/mac/WinCode/output",
+    "formats": ["md", "html"]
+  },
+  "tencent_docs": {
+    "enabled": true,
+    "url": "https://docs.qq.com/sheet/DVk9xSHJhRHhudFFL?tab=000001",
+    "date_field": "actual_date",
+    "page_size": 60,
+    "max_rows": 600
+  },
+  "kingsoft_docs": {
+    "enabled": false,
+    "url": "",
+    "file_id": "",
+    "sheet_id": null
+  },
+  "ticket_mcp": {
+    "enabled": false,
+    "query": {
+      "date_field": "updated_at",
+      "status": ["新建", "处理中", "已解决", "已关闭"]
+    }
+  },
+  "tencent_doc_urls": [
+    "https://docs.qq.com/sheet/DVk9xSHJhRHhudFFL?tab=000001"
+  ],
+  "kingsoft_doc_urls": [],
+  "mcp_sources": [],
+  "default_person": "丁立建",
+  "default_team": "实施部",
+  "default_project": ""
+}

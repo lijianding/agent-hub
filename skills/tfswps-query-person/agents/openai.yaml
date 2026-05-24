@@ -1,0 +1,6 @@
+interface:
+  display_name: "tfswps-query-person"
+  short_description: "通过本机KDocs与TFS查询当前条线负责人信息"
+  default_prompt: "使用 $tfswps-query-person 通过本机 KDocs 和 TFS 能力查询当前日期各条线的产品、开发、测试负责人。"
+policy:
+  allow_implicit_invocation: true

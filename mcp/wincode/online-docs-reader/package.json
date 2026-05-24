@@ -1,0 +1,31 @@
+{
+  "name": "online-docs-reader",
+  "version": "1.0.0",
+  "description": "MCP server for reading online documents (KDocs, QQDocs) via Chrome DevTools Protocol",
+  "main": "mcp-server.js",
+  "scripts": {
+    "start": "node mcp-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "online-docs",
+    "kdocs",
+    "qqdocs",
+    "chrome-devtools",
+    "ocr",
+    "tesseract"
+  ],
+  "author": "WinCode Team",
+  "license": "MIT",
+  "dependencies": {
+    "tesseract.js": "^5.1.1",
+    "ws": "^8.21.0"
+  },
+  "mcp": {
+    "command": "node",
+    "args": [
+      "mcp-server.js"
+    ],
+    "env": {}
+  }
+}

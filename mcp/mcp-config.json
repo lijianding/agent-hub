@@ -1,0 +1,84 @@
+{
+  "$schema": "https://github.com/anthropics/claude-code/blob/main/settings.schema.json",
+  "description": "WinCode MCP 服务器配置 - 从 WinCode 应用迁移",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/mac/WinCode"
+      ],
+      "description": "文件系统访问 - 允许读取项目文件"
+    },
+    "open-websearch": {
+      "command": "node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/open-websearch/node_modules/open-websearch/build/index.js"
+      ],
+      "env": {
+        "MODE": "stdio",
+        "DEFAULT_SEARCH_ENGINE": "bing",
+        "ALLOWED_SEARCH_ENGINES": "bing,baidu,csdn,juejin"
+      },
+      "description": "网络搜索 - 无需 API Key（需 WinCode 安装）"
+    },
+    "tfs2018": {
+      "command": "node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/tfs-mcp-builtin/mcp-server.js"
+      ],
+      "env": {
+        "TFS_PAT": "${TFS_PAT}",
+        "TFS_DEFAULT_COLLECTION": "WINNING-6.0"
+      },
+      "description": "TFS 2018 集成 - 查询工作项、Git 仓库等（需 WinCode 安装 + TFS_PAT）"
+    },
+    "chrome-devtools": {
+      "command": "node",
+      "args": [
+        "/Applications/WinCode.app/Contents/Resources/claude-config/mcp-plugins/chrome-devtools/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js"
+      ],
+      "description": "Chrome DevTools - 浏览器自动化、截图（需 WinCode 安装）"
+    },
+    "fetch": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-fetch"
+      ],
+      "description": "HTTP 请求 - 允许发起网络请求"
+    },
+    "online-docs-reader": {
+      "command": "node",
+      "args": [
+        "/Users/mac/agent-hub/mcp/wincode/online-docs-reader/mcp-server.js"
+      ],
+      "description": "在线文档读取 - 读取金山文档、腾讯文档内容"
+    },
+    "事件单明细查询": {
+      "type": "http",
+      "url": "https://weberp.winning.com.cn/mcp-http/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_HTTP_TOKEN}"
+      },
+      "description": "事件单明细查询 - 远程 MCP 服务（需 MCP_HTTP_TOKEN）"
+    },
+    "查询工作底稿信息": {
+      "type": "http",
+      "url": "https://weberp.winning.com.cn/mcp-http/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_HTTP_TOKEN}"
+      },
+      "description": "查询工作底稿信息 - 远程 MCP 服务（需 MCP_HTTP_TOKEN）"
+    }
+  },
+  "skillsConfig": {
+    "defaultSkillsPath": "/Users/mac/agent-hub/skills",
+    "projectSkillsPath": "/Users/mac/WinCode/.claude/skills"
+  },
+  "envVariables": {
+    "TFS_PAT": "需要配置 TFS 个人访问令牌",
+    "MCP_HTTP_TOKEN": "需要配置 HTTP MCP 认证令牌"
+  }
+}

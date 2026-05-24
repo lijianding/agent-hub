@@ -1,0 +1,64 @@
+{
+  "reportTime": "2026-02-28 09:30:00",
+  "reporter": "软质支持单质检报告",
+  "collection": "WINNNING-6.0 (默认)",
+  "organization": "质量测试中心-数字军团",
+  "status": "completed",
+  "summary": {
+    "closed": 18,
+    "assigned": 13,
+    "unknownStaff": ["刘晓钊", "郑高强"]
+  },
+  "needsAttention": [
+      {
+        "type": "unknown_staff",
+        "name": "刘晓钊",
+        "workItem": "1483020",
+        "title": "退费申请规则控制调整",
+        "description": "需补充到职工映射表"
+      },
+      {
+        "type": "unknown_staff",
+        "name": "郑高强",
+        "workItem": "1483021",
+        "title": "入院患者一般评估单里的西医诊断只需要首诊断—转郑高强",
+        "description": "需补充到职工映射表"
+      }
+  ],
+   "closedDetails": [
+    {
+      "id": "1482865",
+      "reason": "描述不清（标题与描述完全相同，无附件）",
+      "time": "08:19"
+    },
+    {
+      "id": "1481978",
+      "reason": "描述不清（标题与描述完全相同，无附件）",
+      "time": "09:10"
+    }
+   ],
+   "assignedDetails": [
+    {
+      "staff": "王浩 (WINNING\\wh)",
+      "workItems": [
+        {
+          "id": "1482349",
+          "title": "闭环系统需要自定义节点，显示次数"
+        },
+        {
+          "id": "1482351",
+          "title": "闭环的输血表里面的输血信息的血袋销毁信息显示错误"
+        }
+      ]
+    },
+    {
+      "staff": "刘晓钊",
+      "workItems": [
+        {
+          "id": "1483020",
+          "title": "退费申请规则控制调整"
+        }
+      ]
+    }
+   ]
+}

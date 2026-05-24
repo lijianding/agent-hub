@@ -1,0 +1,129 @@
+{
+  "name": "medical-project-daily-report-generator",
+  "display_name": "医疗软件上线项目日报生成器",
+  "description": "生成医疗软件上线项目日报，分析Excel表格数据并输出Word格式报告。当用户需要基于Excel工作底稿生成医疗软件项目日报时调用。",
+  "version": "1.0.0",
+  "author": "医疗软件项目团队",
+  "created_at": "2026-02-03",
+  "updated_at": "2026-02-03",
+  "tags": ["医疗软件", "项目管理", "日报生成", "Excel分析", "Word报告"],
+  "requirements": {
+    "python_version": "3.6+",
+    "packages": [
+      {
+        "name": "pandas",
+        "version": "1.0.0+"
+      },
+      {
+        "name": "python-docx",
+        "version": "0.8.10+"
+      }
+    ]
+  },
+  "features": [
+    {
+      "name": "自动字段识别",
+      "description": "智能识别Excel中的任务内容、状态、时间等字段"
+    },
+    {
+      "name": "数据分析",
+      "description": "计算任务完成情况、延期情况和优先级分布"
+    },
+    {
+      "name": "自动分类",
+      "description": "根据任务内容自动判断优先级和条线分类"
+    },
+    {
+      "name": "美观报表",
+      "description": "生成结构化的Word格式日报，包含多个详细部分"
+    },
+    {
+      "name": "灵活配置",
+      "description": "支持多种日期格式和字段命名方式"
+    }
+  ],
+  "report_sections": [
+    {
+      "name": "总体情况",
+      "description": "项目累计任务数量、优先级分布、条线分类数据"
+    },
+    {
+      "name": "今日完成",
+      "description": "今日完成的任务列表，包含优先级、条线、任务内容和完成时间"
+    },
+    {
+      "name": "延期情况",
+      "description": "延期任务列表，包含优先级、条线、任务内容和状态"
+    },
+    {
+      "name": "明日计划完成",
+      "description": "明日计划完成的任务列表，包含优先级、条线、任务内容和计划完成时间"
+    },
+    {
+      "name": "附件说明",
+      "description": "报告附件清单"
+    },
+    {
+      "name": "需要院方处理的清单",
+      "description": "需要院方配合处理的任务列表"
+    }
+  ],
+  "usage": {
+    "steps": [
+      {
+        "step": 1,
+        "description": "准备数据：确保存在Excel格式的工作底稿文件，包含任务内容、状态、时间等必要字段"
+      },
+      {
+        "step": 2,
+        "description": "运行脚本：使用命令 `python generate_word_report.py` 运行报告生成脚本"
+      },
+      {
+        "step": 3,
+        "description": "查看结果：生成的Word格式日报将保存在当前目录，文件名为 `医疗软件上线项目日报_YYYY-MM-DD.docx`"
+      }
+    ],
+    "examples": [
+      {
+        "command": "python generate_word_report.py",
+        "output": "Word日报已保存到 '医疗软件上线项目日报_2026-02-03.docx' 文件"
+      }
+    ]
+  },
+  "file_structure": {
+    "root": "medical-project-daily-report-generator",
+    "files": [
+      {
+        "name": "README.md",
+        "type": "documentation",
+        "description": "项目说明文档"
+      },
+      {
+        "name": "SKILL.md",
+        "type": "skill_definition",
+        "description": "技能定义文件"
+      },
+      {
+        "name": "medical-project-daily-report-generator.json",
+        "type": "configuration",
+        "description": "技能配置文件"
+      },
+      {
+        "name": "references",
+        "type": "directory",
+        "description": "参考资料目录"
+      },
+      {
+        "name": "scripts",
+        "type": "directory",
+        "description": "脚本目录"
+      }
+    ]
+  },
+  "notes": [
+    "确保Excel文件中的字段命名符合常见规范，以便智能识别",
+    "支持的日期格式包括 YYYY-MM-DD 和 YYYY/MM/DD",
+    "最多显示20条延期任务和5条需要院方处理的任务",
+    "生成的报告将自动保存在当前目录"
+  ]
+}
