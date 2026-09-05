@@ -1,0 +1,26 @@
+{
+  "_schema": {
+    "说明": "default_project 指默认项目；projects 下按项目名配置；每个项目可用 document_url 配单一地址，也可用 documents 配多个工作底稿地址。",
+    "项目扩展": "新增项目时复制 projects.<项目名> 节点，修改 document_url 或 documents；provider 可省略，程序会根据链接自动识别 kdocs/tencent。",
+    "多地址": "documents 下的键可自定义，如 kdocs、tencent、test、prod；default_document 指未指定 document_key 时使用哪个地址。",
+    "默认字段": "default_assignee 指默认责任人；提出日期无需配置，登记时默认当天，可由输入内容或 JSON 字段覆盖。"
+  },
+  "default_assignee": "丁立建",
+  "default_project": "任城区人民",
+  "projects": {
+    "任城区人民": {
+      "document_url": "https://www.kdocs.cn/l/csAuKPdzV9nr",
+      "provider": "kdocs",
+      "sheet_name": "上线底稿",
+      "default_assignee": "丁立建",
+      "default_document": "kdocs",
+      "documents": {
+        "kdocs": {
+          "document_url": "https://www.kdocs.cn/l/csAuKPdzV9nr",
+          "provider": "kdocs",
+          "sheet_name": "上线底稿"
+        }
+      }
+    }
+  }
+}

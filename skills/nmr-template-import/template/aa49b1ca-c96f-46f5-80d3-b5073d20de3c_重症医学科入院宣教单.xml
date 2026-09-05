@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NmrDocTemplet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Bldm>aa49b1ca-c96f-46f5-80d3-b5073d20de3c</Bldm>
+  <Bljhm>KCHaQonIeUHtZa+JHiXq42ZzQ+lmqJJuDzYcVDvo46s0ky/YpL9HCw==</Bljhm>
+  <Sfyg>false</Sfyg>
+  <Sfxz>true</Sfxz>
+  <Sfsc>true</Sfsc>
+  <Name>重症医学科入院宣教单</Name>
+  <Fldm>0</Fldm>
+  <Flmc />
+  <Jlzt>1</Jlzt>
+  <Pxxh>0</Pxxh>
+  <Cjsj>2025081515:57:40</Cjsj>
+  <Sxcs>0</Sxcs>
+  <Sfbzbm>false</Sfbzbm>
+  <BLLX>0</BLLX>
+  <MXHS>0</MXHS>
+</NmrDocTemplet>
+/**************************************************/
+<WinningEmrDocument>
+  <DocumentInfo />
+  <Header>
+    <Elements>
+      <TextElement ElementType="InputText" StyleIndex="0" Id="0363309d-7723-43e0-840e-0f590afee324" Key="STATIC.0001" Name="当前医院名称" BackgroundText="当前医院名称" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0001" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="0" Text="重症医学科" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="1" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="2" Text="入院宣教单" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Header>
+  <Body>
+    <Elements>
+      <StringElement ElementType="String" StyleIndex="5" Text="姓名：" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="12411048-5484-4d39-8a43-10ce588f920b" Key="STATIC.0026" Name="姓名" BackgroundText="姓名" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0026" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="5" Text=" 性别：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="a306d8da-e5e8-4e12-8df4-09189554eec2" Key="STATIC.0027" Name="性别" BackgroundText="性别" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0027" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="5" Text=" 年龄：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="f9acb6e6-f275-4f40-8733-a7bdb6adb95d" Key="STATIC.0028" Name="年龄" BackgroundText="年龄" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0028" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="5" Text=" 科室：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="c1fbb1f8-5ec5-4f0c-a70d-9eb51484da59" Key="STATIC.0014" Name="科室" BackgroundText="科室" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0014" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="5" Text=" 床号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="996976f4-bdf3-4bd8-8b35-8b033811a8aa" Key="STATIC.0019" Name="床号" BackgroundText="床号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0019" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="5" Text=" 住院号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="5" Id="df7ba6e7-d932-4437-be47-2a0d34e10fc2" Key="STATIC.0021" Name="住院号" BackgroundText="住院号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0021" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="尊敬的患者及家属：" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="您好！感谢您选择兰陵县中医医院（重症医学）科就医，我们将竭诚为您提供一个安静、整洁、舒适的住院环境，为了您有更好的就医体验，您需要了解以下内容：" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="1、请您在医护人员的指导下完善各项个人基本信息，及时办理医保手续，逾期未办理者将无法报销。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="2、住监护室期间当日查房医师为您的主管医生，当日管床护士为您的责任护士，有需要可按对讲门铃。每日询问病情请在早上10时医师查房结束后进行。若您对我们的工作有意见或建议可与主任及护士长反映。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="3、请按护士指导将患者生活用品（见生活物品表）及时送入。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="4、探视时间每天15:00-15:30，探视期间只可进入一名家属，中途不可换人。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="5、患者入住监护室后请将随身携带的贵重物品或现金等交由家属带出保管，不得将贵重物品或现金等放置在监护室内。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="6、为了您和其他患者的健康，请您在住院期间保持监护室安静及环境清洁，不要大声喧哗，不乱扔杂物。同时希望您爱护公物，若有损坏需照价赔偿。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="7、医院内禁止吸烟，谨防火灾隐患。科室西侧有一安全通道，如遇紧急情况可由安全通路撤离。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="8、如患者有人工气道、中心静脉置管等管路或当患者躁动时，我们会在充分评估患者的状态后酌情使用约束带对患者的四肢或身体其他部位进行适当的、暂时性的保护性约束以保障患者的安全，并做好患者的心理护理。请患者与家属理解！" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="9、危重患者由于组织灌注不足、组织缺血缺氧、低血红蛋白、低血清白蛋白、长期卧床、高龄、皮肤营养状态差等相关因素，极易发生压力性损伤。我们会尽自己所能为防止压力性损伤而采取相应的医疗、护理措施，但有时因疾病因素，压力性损伤的发生仍是不可避免的，希望您能理解，并配合我们进行相关的治疗。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="10、入住监护室期间责任护士会遵医嘱根据情况为您及家属提供合理的饮食指导。患者住院期间医生会根据患者情况提供营养制剂。若您需额外增加饮食，我们会提前通知并指导家属准备，家属可按一日三餐时间即7：00、11:00、17:30左右将食物送至监护室，由护士负责协助患者进食，保证患者营养供给。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="11、在患者病情好转后，监护室医生会及时联系安排患者转入普通科室治疗或出院，转出之前会提前与家属联系并征得同意，请办理陪人证的家属进行陪同转运。" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="患者家属签名：               责任护士：" />
+      <SignatureElement ElementType="Signature" StyleIndex="7" Id="4a343fc9-e433-415b-a877-800956bbb680" Key="STATIC.6000.003" Name="责任护士签名" BackgroundText="护士签名" PDADisplayName="责任护士签名" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+        <ElementValueBinding BindDataName="STATIC.6000.003" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <SignatureList />
+      </SignatureElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="     日期：" WhiteSpaceLength="5" />
+      <TextElement ElementType="DateTime" StyleIndex="7" Id="c3408510-4e65-454e-af7f-bac6e2600280" Key="SJY.1.1000.3" Code="DE09.00.053.00" Name="签名日期时间" BackgroundText="签名日期" PDADisplayName="签名日期" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementDisplayFormat DataType="String" Format="yyyy-MM-dd HH:mm" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+    </Elements>
+  </Body>
+  <Footer>
+    <Elements>
+      <PageNumberElement ElementType="PageNumber" StyleIndex="4" FormatString="第[%PageIndex%]页" AutoHeight="False" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Footer>
+  <ContentStyles>
+    <DefaultStyle StyleIndex="-1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    <Styles>
+      <Style StyleIndex="0" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="20" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="2" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="16" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="3" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="4" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="5" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="10" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="6" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="7" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    </Styles>
+  </ContentStyles>
+  <PageSettings Landscape="False" PaperKind="A4" LeftMargin="100" TopMargin="100" RightMargin="100" BottomMargin="100" HeaderDistance="50" FooterDistance="50" PaperHeight="1169" PaperWidth="827" EnableHeaderFooter="True" HeaderFooterDifferentFirstPage="False" />
+  <CheckAndApprove>
+    <Comments />
+    <UserHistories />
+  </CheckAndApprove>
+</WinningEmrDocument>

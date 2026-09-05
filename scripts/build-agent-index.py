@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 import json
+import os
 import re
 from pathlib import Path
 
-HOME = Path("/Users/mac")
-HUB = HOME / "agent-hub"
+HOME = Path.home()
+HUB = Path(os.environ.get("AGENT_HUB_HOME", HOME / "agent-hub")).expanduser()
 SKILLS_DIR = HUB / "skills"
 MANIFEST_PATH = HUB / "registry" / "mcp.manifest.json"
 MD_OUT = HUB / "docs" / "agent-hub-index.md"
 JSON_OUT = HUB / "generated" / "agent-index.json"
+MCP_README_OUT = HUB / "mcp" / "README.md"
 
 
 def read_text(path: Path) -> str:
@@ -194,7 +196,51 @@ def render_markdown(skills: list[dict], mcp_servers: list[dict]) -> str:
             "",
         ]
     )
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip()
+
+
+def render_mcp_readme(mcp_servers: list[dict]) -> str:
+    lines = [
+        "# Agent Hub MCP 配置",
+        "",
+        "> 本文件由 `scripts/build-agent-index.py` 根据 `registry/mcp.manifest.json` 自动生成，请勿手工维护服务清单。",
+        "",
+        f"- MCP count: `{len(mcp_servers)}`",
+        "- Source of truth: `registry/mcp.manifest.json`",
+        "",
+        "## MCP 服务器",
+        "",
+        "| 名称 | 传输方式 | 命令或 URL | 凭据来源 |",
+        "| --- | --- | --- | --- |",
+    ]
+    for mcp in mcp_servers:
+        target = mcp["url"] or (mcp["command"] + (" " + " ".join(mcp["args"][:2]) if mcp["args"] else ""))
+        credentials = []
+        if mcp["bearer_token_env_var"]:
+            credentials.append(mcp["bearer_token_env_var"])
+        credentials.extend(sorted(key for key in mcp["env"] if re.search(r"TOKEN|PAT|KEY|PASSWORD|SECRET", key)))
+        if not mcp["enabled"]:
+            credentials.append("disabled")
+        lines.append(
+            f"| `{mcp['name']}` | `{mcp['transport']}` | `{compact_text(target, 100)}` | `{', '.join(credentials) or '-'}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 维护流程",
+            "",
+            "```bash",
+            "python3 scripts/validate-agent-hub.py",
+            "python3 scripts/build-agent-index.py",
+            "agent-hub-sync",
+            "```",
+            "",
+            "Manifest 中只允许引用环境变量保存凭据；filesystem 根目录、命令路径、重复服务和版本固定规则由验证脚本检查。",
+            "",
+        ]
+    )
+    return "\n".join(lines).rstrip()
 
 
 def main() -> None:
@@ -215,10 +261,13 @@ def main() -> None:
 
     MD_OUT.parent.mkdir(parents=True, exist_ok=True)
     JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
+    MCP_README_OUT.parent.mkdir(parents=True, exist_ok=True)
     MD_OUT.write_text(render_markdown(skills, mcp_servers) + "\n", encoding="utf-8")
     JSON_OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    MCP_README_OUT.write_text(render_mcp_readme(mcp_servers) + "\n", encoding="utf-8")
     print(MD_OUT)
     print(JSON_OUT)
+    print(MCP_README_OUT)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NmrDocTemplet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Bldm>35198fbe-cc8f-4f12-b04c-a8a385b116b9</Bldm>
+  <Bljhm>Dg7kDenTC60x610FXHSQhtMdh6Rig8Ik9SYqwADhEOH4zrzuyGrJNQ==</Bljhm>
+  <Sfyg>false</Sfyg>
+  <Sfxz>true</Sfxz>
+  <Sfsc>true</Sfsc>
+  <Name>产妇转运交接核查表（Ⅰ病房转产房）</Name>
+  <Fldm>6</Fldm>
+  <Flmc />
+  <Jlzt>1</Jlzt>
+  <Pxxh>0</Pxxh>
+  <Cjsj>2023032314:23:38</Cjsj>
+  <Sxcs>0</Sxcs>
+  <Sfbzbm>false</Sfbzbm>
+  <BLLX>0</BLLX>
+  <MXHS>0</MXHS>
+</NmrDocTemplet>
+/**************************************************/
+<WinningEmrDocument>
+  <DocumentInfo />
+  <Header>
+    <Elements>
+      <TextElement ElementType="InputText" StyleIndex="0" Id="76700c93-1a63-4711-ae91-9fe5f6815386" Key="STATIC.0001" Name="当前医院名称" BackgroundText="当前医院名称" Deleteable="False" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0001" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="1" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="2" Text="产妇转运交接核查表（Ⅰ病房转产房）" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Header>
+  <Body>
+    <Elements>
+      <StringElement ElementType="String" StyleIndex="4" Text="姓名：" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="8f109582-8664-41c5-bf0f-3b43344d0cb9" Key="STATIC.0026" Name="姓名" BackgroundText="姓名" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0026" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 性别：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="098b5ea2-c772-492d-9892-1d9386913f65" Key="STATIC.0027" Name="性别" BackgroundText="性别" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0027" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 年龄：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="390b8de8-f5fd-4c57-a880-a7b05031d610" Key="STATIC.0028" Name="年龄" BackgroundText="年龄" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0028" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 科室：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="19c37af9-2f0d-4963-9014-8f56cb6ff441" Key="STATIC.0014" Name="科室" BackgroundText="科室" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0014" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 床号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="f97d36f2-1f2b-4a9a-b777-531bb3ba3df5" Key="STATIC.0019" Name="床号" BackgroundText="床号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0019" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 住院号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="7e9ff773-1fc2-4317-8f30-ed4763a4f8b3" Key="STATIC.0021" Name="住院号" BackgroundText="住院号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0021" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+      <TableElement ElementType="Table" StyleIndex="6" Name="表格" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowCount="25" ColumnCount="4" AllowUserToResizeRows="True" AllowUserToResizeColumns="True" CompressOwnerLineSpacing="False" IsTransverseTable="True" IsEvaluateTable="False" WinHeaderRowsCount="1" Id="table1" PrintVisibility="True">
+        <Rows>
+          <ElementTableRow Height="130" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="4" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="入产房护理评估单" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="3" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="身份" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="11" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="确认" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="腕带信息" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="ca7098d3-d34d-49bf-9d10-fd19b1036f28" Key="SJY.1.1000.1256" Name="入产房腕带核对" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完成" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完成" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未完成" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未完成" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.775.1000.3710" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完成" GroupName="入产房腕带核对" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完成" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.775.1000.3711" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未完成" GroupName="入产房腕带核对" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未完成" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="86" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="病历" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="69effefe-80e5-423e-b3ab-502c02dbb9d0" Key="SJY.1.1000.1288" Name="入产房病历核对" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完成" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完成" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未完成" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未完成" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.776.1000.3712" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完成" GroupName="入产房病历核对" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完成" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.776.1000.3713" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未完成" GroupName="入产房病历核对" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未完成" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="更换病号服" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="e8d7096b-7000-4914-8d91-9d371fb18968" Key="SJY.1.1000.1289" Name="入产房更换病号服" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="更换" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="更换" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未更换" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未更换" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.777.1000.3714" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="更换" GroupName="入产房更换病号服" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="更换" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.777.1000.3715" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未更换" GroupName="入产房更换病号服" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未更换" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="4" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="生命" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="11" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="体征" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="意识" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="c509bd3f-11f9-4868-9dd0-b00ef385685e" Key="SJY.1.1000.1260" Name="入产房意识" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="清醒" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="清醒" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="意识模糊" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="意识模糊" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嗜睡" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嗜睡" CheckValue="3">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="昏睡" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="昏睡" CheckValue="4">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅昏迷" CheckValue="5">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="中昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="中昏迷" CheckValue="6">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="深昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="深昏迷" CheckValue="7">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3716" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="清醒" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="清醒" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3717" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="意识模糊" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="意识模糊" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3718" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嗜睡" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嗜睡" CheckValue="3">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3719" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="昏睡" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="昏睡" CheckValue="4">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3720" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅昏迷" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅昏迷" CheckValue="5">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3721" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="中昏迷" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="中昏迷" CheckValue="6">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.778.1000.3722" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="深昏迷" GroupName="入产房意识" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="深昏迷" CheckValue="7">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="43afe44a-2d42-4cf1-96b5-0f3d4e722014" Key="SJY.1.1000.983" Name="手术前-意识状态" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <ElementPropertyExpressions />
+                    <CheckList />
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="脉搏" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="0071b2c1-7202-4eff-89ae-c3bdcbf1bbb8" Key="SJY.1.1000.1261" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="200" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="次/min" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="呼吸" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="6eaabcac-61a5-4f7b-afe3-4abd0d97c103" Key="SJY.1.1000.1262" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="50" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="次/min" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="血压" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="15" Id="020df9af-f843-4445-856e-2421c68f9c8c" Key="STATIC.5000.0401" Name="血压_值" BackgroundText="     " Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="300" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementValueBinding BindDataName="STATIC.5000.0401" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="mmHg" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="5" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="其他" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="妊娠合并症" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="8261d3fd-de3c-42e0-99bd-0ca24893cf05" Key="SJY.1.1000.1264" Name="妊娠合并症" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.779.1000.3723" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="妊娠合并症" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.779.1000.3724" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="妊娠合并症" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <GroupElement ElementType="DataGroup" StyleIndex="16" Id="3d829f62-be8e-44c1-a165-dc3e4f7f8032" Name="妊娠合并症:visible" BackgroundText="妊娠合并症:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+                    <Elements>
+                      <TextElement ElementType="InputText" StyleIndex="17" Id="fe6b65a3-29d7-4c44-87f9-2548966f70eb" Key="SJY.1.1000.1123" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1350" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                        <ElementDisplayFormat DataType="String" />
+                        <ElementPropertyExpressions />
+                      </TextElement>
+                    </Elements>
+                    <ElementPropertyExpressions>
+                      <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([8261d3fd-de3c-42e0-99bd-0ca24893cf05]=='有','true','false')" />
+                    </ElementPropertyExpressions>
+                  </GroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="特殊用药" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="b6007939-e746-4bf3-883b-70eda8a48e0e" Key="SJY.1.1000.1265" Name="入产房特殊用药" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.780.1000.3725" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="入产房特殊用药" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.780.1000.3726" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="入产房特殊用药" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <GroupElement ElementType="DataGroup" StyleIndex="16" Id="9cd17436-aeec-46d0-ab9b-a46b41747a94" Name="入产房特殊用药:visible" BackgroundText="入产房特殊用药:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+                    <Elements>
+                      <TextElement ElementType="InputText" StyleIndex="17" Id="33dcb7b7-1ef8-4eb2-a031-693a7c43a9af" Key="SJY.1.1000.1266" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1350" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                        <ElementDisplayFormat DataType="String" />
+                        <ElementPropertyExpressions />
+                      </TextElement>
+                    </Elements>
+                    <ElementPropertyExpressions>
+                      <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([b6007939-e746-4bf3-883b-70eda8a48e0e]=='有','true','false')" />
+                    </ElementPropertyExpressions>
+                  </GroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="93" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="过敏用药" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="849328c7-4dd8-4fed-9642-9a0e9ae81736" Key="SJY.1.1000.1267" Name="入产房过敏药物" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.781.1000.3727" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="入产房过敏药物" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.781.1000.3728" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="入产房过敏药物" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <GroupElement ElementType="DataGroup" StyleIndex="16" Id="34487312-cbfd-40c4-bb19-75496ada6662" Name="入产房过敏药物:visible" BackgroundText="入产房过敏药物:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+                    <Elements>
+                      <TextElement ElementType="InputText" StyleIndex="17" Id="3d9b204c-cf53-4ac2-a970-efdf35b6f33f" Key="SJY.1.1000.1269" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1350" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                        <ElementDisplayFormat DataType="String" />
+                        <ElementPropertyExpressions />
+                      </TextElement>
+                    </Elements>
+                    <ElementPropertyExpressions>
+                      <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([849328c7-4dd8-4fed-9642-9a0e9ae81736]=='有','true','false')" />
+                    </ElementPropertyExpressions>
+                  </GroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="特殊治疗" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="4e9b5c67-2c83-485b-99dc-645a9119691d" Key="SJY.1.1000.1268" Name="入产房特殊治疗" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.782.1000.3729" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="入产房特殊治疗" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.782.1000.3730" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="入产房特殊治疗" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <GroupElement ElementType="DataGroup" StyleIndex="16" Id="0f0884f3-e9a7-4e53-97bb-d187cc7709fd" Name="入产房特殊治疗:visible" BackgroundText="入产房特殊治疗:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+                    <Elements>
+                      <TextElement ElementType="InputText" StyleIndex="17" Id="b0c4337b-b5fa-47b3-afa1-ff7b4dfcaf3c" Key="SJY.1.1000.1270" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1350" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                        <ElementDisplayFormat DataType="String" />
+                        <ElementPropertyExpressions />
+                      </TextElement>
+                    </Elements>
+                    <ElementPropertyExpressions>
+                      <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([4e9b5c67-2c83-485b-99dc-645a9119691d]=='有','true','false')" />
+                    </ElementPropertyExpressions>
+                  </GroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="留置导管" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="e13d9752-2cbd-4206-880f-fb75152511f4" Key="SJY.1.1000.1271" Name="入产房留置导管" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.783.1000.3731" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="入产房留置导管" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.783.1000.3732" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="入产房留置导管" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <GroupElement ElementType="DataGroup" StyleIndex="16" Id="77752e1b-2d4a-4a96-9322-53c665b5876d" Name="入产房留置导管:visible" BackgroundText="入产房留置导管:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+                    <Elements>
+                      <StringElement ElementType="String" StyleIndex="16" Text="名称：" />
+                      <TextElement ElementType="InputText" StyleIndex="17" Id="0751bee5-b5d0-4c32-b2d6-54561041314f" Key="SJY.1.1000.1272" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="400" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                        <ElementDisplayFormat DataType="String" />
+                        <ElementPropertyExpressions />
+                      </TextElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="16" Id="e3fe135c-6964-4b28-bcd3-aae44b278d90" Key="SJY.1.1000.1273" Name="入产房留置固定" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="固定稳妥" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="固定稳妥">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions>
+                      <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([e13d9752-2cbd-4206-880f-fb75152511f4]=='有','true','false')" />
+                    </ElementPropertyExpressions>
+                  </GroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="护士签名" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <SignatureElement ElementType="Signature" StyleIndex="8" Id="47dc5394-f967-4366-a526-cb22fdaaa61b" Key="STATIC.6000.002" Name="审阅签名" BackgroundText="入产房护士签名" Deleteable="False" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+                    <ElementValueBinding BindDataName="STATIC.6000.002" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <SignatureList />
+                  </SignatureElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="13" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="130" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="4" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="入产房交接核查表" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="交接时间" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="DateTime" StyleIndex="6" Id="d67c2799-3423-4c0e-ad8c-85dca3f142e3" Key="SJY.1.1000.1290" Name="入产房病房时间" BackgroundText="入产房病房时间" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDisplayFormat DataType="String" Format="yyyy年MM月dd日HH时mm分" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="DateTime" StyleIndex="6" Id="054ccb41-7f58-413b-a844-6f3e03671a44" Key="SJY.1.1000.1291" Name="入产房产房时间" BackgroundText="入产房时间" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDisplayFormat DataType="String" Format="yyyy年MM月dd日HH时mm分" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="核对项目" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="6" Text="病房" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="6" Text="产房" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="6" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="产前" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="11" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="基本" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="11" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="情况" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="胎心率" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="d3b54a17-b8e5-4235-bb9d-d65894454cc7" Key="SJY.1.1000.1274" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="150" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="次/min" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="1e302343-6298-4f0a-ace8-2221f2e7f0dd" Key="SJY.1.1000.1275" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="150" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="次/min" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="宫口" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="93e6a093-ddab-40aa-ad03-f6799717ccfa" Key="SJY.1.1000.1276" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###.#" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="指" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="Numerical" StyleIndex="14" Id="58874f12-f5a2-486b-a210-41250b0dadea" Key="SJY.1.1000.1277" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="Number" Format="###.#" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <StringElement ElementType="String" StyleIndex="6" Text="指" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="胎先露" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="c22baaf7-e2b7-4322-b106-3a7529c4010f" Key="SJY.1.1000.1278" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="9b93a011-e100-4ec1-ad76-2fa66606a280" Key="SJY.1.1000.1279" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="宫缩(持续时" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="间/间隔时间)" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="6" Id="55c60d21-82ac-458a-8e9d-9b947077565f" Key="SJY.1.1000.1280" Name="病房宫缩" BackgroundText="病房宫缩" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="6" Id="db9f546b-c6b0-4e5e-9899-2544c5df748c" Key="SJY.1.1000.1281" Name="产房宫缩" BackgroundText="产房宫缩" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="胎膜(破/未破)" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="f17918f6-17fc-4ffc-acd7-38053aec3cd7" Key="SJY.1.1000.1282" Name="病房胎膜" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已破" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已破" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未破" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未破" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.785.1000.3734" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已破" GroupName="病房胎膜" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已破" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.785.1000.3735" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未破" GroupName="病房胎膜" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未破" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="6" Id="4df76eab-7866-4b2b-a9f8-d0ccd96069b3" Key="SJY.1.1000.1283" Name="产房胎膜" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已破" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已破" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="6" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未破" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未破" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.786.1000.3736" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已破" GroupName="产房胎膜" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已破" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.786.1000.3737" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未破" GroupName="产房胎膜" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未破" CheckValue="2">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="羊水色/量(已破膜填写)" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="d1764b1b-b63e-4d02-80ce-51da0bd62a14" Key="SJY.1.1000.1284" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="750" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="f572c08a-5072-48d4-8944-3bb391d3fe0e" Key="SJY.1.1000.1285" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="750" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="药 品" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="f8ae7873-e646-4bf5-8fd6-29d028721a36" Key="SJY.1.1000.1286" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="725" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <TextElement ElementType="InputText" StyleIndex="14" Id="574a820c-acaa-4a1e-95ab-3d6cc3b5a11c" Key="SJY.1.1000.1287" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="750" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="2" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="8" Text="护士签名" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="12" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="10" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <SignatureElement ElementType="Signature" StyleIndex="6" Id="e45d45f6-56de-4504-958e-a8b6f5399fac" Key="STATIC.6000.003" Name="责任护士签名" BackgroundText="入产房病房护士签名" Deleteable="False" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+                    <ElementValueBinding BindDataName="STATIC.6000.003" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <SignatureList />
+                  </SignatureElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="7" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <SignatureElement ElementType="Signature" StyleIndex="6" Id="489aa39b-c923-460e-ab2b-29f5dee297c1" Key="STATIC.6000.027" Name="入产房护士签名" BackgroundText="入产房护士签名" Deleteable="False" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+                    <ElementValueBinding BindDataName="STATIC.6000.027" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <SignatureList />
+                  </SignatureElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="9" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+        </Rows>
+        <Columns>
+          <ElementTableColumn Width="137.75" />
+          <ElementTableColumn Width="337.75" />
+          <ElementTableColumn Width="812.75" />
+          <ElementTableColumn Width="838.75" />
+        </Columns>
+      </TableElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+    </Elements>
+  </Body>
+  <Footer>
+    <Elements>
+      <PageNumberElement ElementType="PageNumber" StyleIndex="4" FormatString="第[%PageIndex%]页" AutoHeight="False" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="5" IsLineBreak="False" />
+    </Elements>
+  </Footer>
+  <ContentStyles>
+    <DefaultStyle StyleIndex="-1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    <Styles>
+      <Style StyleIndex="0" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="20" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="2" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="16" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="3" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="4" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="5" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="6" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="7" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="True" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="True" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="True" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="1" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="20" PaddingTop="10" PaddingRight="0" PaddingBottom="10" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Middle" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="8" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="9" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="75.06" LineSpacingStyle="SpaceSpecify" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="10" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="True" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="True" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="True" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="1" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="20" PaddingTop="10" PaddingRight="0" PaddingBottom="10" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="11" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="12" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="75.06" LineSpacingStyle="SpaceSpecify" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="13" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="75.06" LineSpacingStyle="SpaceSpecify" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="14" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="3.125" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="15" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="3.125" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="16" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="True" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="17" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="True" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="3.125" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    </Styles>
+  </ContentStyles>
+  <PageSettings Landscape="False" PaperKind="A4" LeftMargin="59" TopMargin="78" RightMargin="59" BottomMargin="39" HeaderDistance="39" FooterDistance="39" PaperHeight="1169" PaperWidth="827" EnableHeaderFooter="True" HeaderFooterDifferentFirstPage="False" />
+  <CheckAndApprove>
+    <Comments />
+    <UserHistories />
+  </CheckAndApprove>
+</WinningEmrDocument>

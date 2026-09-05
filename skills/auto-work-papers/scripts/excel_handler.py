@@ -13,6 +13,7 @@ import openpyxl
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.worksheet import Worksheet
 
+from diagnostics import warn_exc
 from schema import DATE_INPUT_FORMAT, WorkbookSpec, normalize_field_name, normalize_record_keys
 from workbook_format import (
     get_column_letter_safe,
@@ -152,7 +153,8 @@ def _extend_autofilter(ws: Worksheet, end_row: int):
             start = f"{get_column_letter_safe(min_col)}{min_row}"
             finish = f"{get_column_letter_safe(max_col)}{end_row}"
             ws.auto_filter.ref = f"{start}:{finish}"
-    except Exception:
+    except Exception as exc:
+        warn_exc("自动筛选范围扩展", exc, "保留原筛选范围")
         return
 
 

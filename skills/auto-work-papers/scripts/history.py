@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
+from diagnostics import warn_exc
 from workbook_format import read_existing_records
 
 
@@ -30,7 +31,8 @@ def load_standard_text(skill_dir: str) -> str:
 def load_history_records(excel_path: str, limit: int = 300) -> List[Dict[str, Any]]:
     try:
         return read_existing_records(excel_path, limit=limit)
-    except Exception:
+    except Exception as exc:
+        warn_exc(f"历史记录读取（{excel_path}）", exc, "按无历史记录处理")
         return []
 
 

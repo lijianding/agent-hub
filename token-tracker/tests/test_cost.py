@@ -1,0 +1,367 @@
+import http.client
+import json
+from datetime import UTC, datetime
+from urllib.error import URLError
+
+import pytest
+
+from token_tracker.adapters.types import UsageEntry
+from token_tracker.analyzer import cost
+
+
+def make_entry(**kw):
+    defaults = dict(
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
+        session_id="s1",
+        message_id="m1",
+        request_id="r1",
+        model="claude-opus-4-6",
+        input_tokens=0,
+        output_tokens=0,
+        cache_creation_tokens=0,
+        cache_read_tokens=0,
+        cost_usd=None,
+        project="proj",
+        agent_id="claude",
+    )
+    defaults.update(kw)
+    return UsageEntry(**defaults)
+
+
+@pytest.fixture
+def fixed_pricing(monkeypatch):
+    """Inject deterministic pricing so tests never hit the network or cache file."""
+    pricing = {
+        "claude-opus-4-6": {
+            "input_cost_per_token": 15e-6,
+            "output_cost_per_token": 75e-6,
+            "cache_creation_input_token_cost": 18.75e-6,
+            "cache_read_input_token_cost": 1.5e-6,
+        },
+    }
+    monkeypatch.setattr(cost, "_pricing", pricing)
+    return pricing
+
+
+def test_explicit_cost_is_passed_through(fixed_pricing):
+    # When the entry already carries a cost, pricing must be ignored entirely.
+    entry = make_entry(cost_usd=1.23, input_tokens=999_999)
+    assert cost.calculate_cost(entry) == 1.23
+
+
+def test_cost_computed_from_pricing(fixed_pricing):
+    entry = make_entry(
+        input_tokens=1_000_000,
+        output_tokens=1_000_000,
+        cache_creation_tokens=1_000_000,
+        cache_read_tokens=1_000_000,
+    )
+    # 15 + 75 + 18.75 + 1.5
+    assert cost.calculate_cost(entry) == pytest.approx(110.25)
+
+
+def test_unknown_model_returns_zero(fixed_pricing):
+    entry = make_entry(model="totally-unknown-xyz", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == 0.0
+
+
+def test_model_resolved_by_substring(fixed_pricing):
+    # A dated model id should resolve to its base pricing key via prefix match.
+    entry = make_entry(model="claude-opus-4-6-20260101", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(15.0)
+
+
+@pytest.fixture
+def openai_pricing(monkeypatch):
+    pricing = {
+        "gpt-5": {"input_cost_per_token": 1.25e-6, "output_cost_per_token": 10e-6},
+        "gpt-5-mini": {"input_cost_per_token": 0.25e-6, "output_cost_per_token": 2e-6},
+        "gpt-5-codex": {"input_cost_per_token": 1.25e-6, "output_cost_per_token": 10e-6},
+    }
+    monkeypatch.setattr(cost, "_pricing", pricing)
+    return pricing
+
+
+def test_gpt5_exact_match_does_not_leak_to_mini(openai_pricing):
+    # Regression: old `in` substring matching could resolve "gpt-5" against
+    # "gpt-5-mini" first and silently use the cheaper mini pricing.
+    entry = make_entry(model="gpt-5", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(1.25)
+
+
+def test_dated_variant_resolves_to_longest_base(openai_pricing):
+    # A dated codex id should resolve to gpt-5-codex (length 11), not gpt-5 (length 5).
+    entry = make_entry(model="gpt-5-codex-2025-12-01", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(1.25)
+
+
+def test_base_name_resolves_to_dated_pricing(openai_pricing, monkeypatch):
+    # Reverse-direction fallback: pricing only has dated keys, model is the base name.
+    pricing = {
+        "gpt-5-2025-08-07": {"input_cost_per_token": 1.25e-6, "output_cost_per_token": 10e-6},
+        "gpt-5-mini-2025-08-07": {"input_cost_per_token": 0.25e-6, "output_cost_per_token": 2e-6},
+    }
+    monkeypatch.setattr(cost, "_pricing", pricing)
+    entry = make_entry(model="gpt-5", input_tokens=1_000_000)
+    # Must pick gpt-5-2025-08-07 (shorter), not gpt-5-mini-2025-08-07.
+    assert cost.calculate_cost(entry) == pytest.approx(1.25)
+
+
+def test_fallback_pricing_includes_openai_models():
+    pricing = cost._fallback_pricing()
+    for k in ("gpt-5", "gpt-5.5", "gpt-5-codex", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "codex-mini-latest"):
+        assert k in pricing, f"fallback pricing missing {k}"
+        assert pricing[k].get("input_cost_per_token", 0) > 0
+
+
+def test_gpt55_priced_4x_gpt5(monkeypatch):
+    # gpt-5.5 价格是 gpt-5 的 4 倍，不可走 gpt-5 系列兜底，必须有专属内置价
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="gpt-5.5", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(35.0)  # 5 + 30
+
+
+def test_codex_auto_review_falls_back_to_gpt55(monkeypatch):
+    # Codex stop-time auto-review 用虚拟 model name codex-auto-review，按 gpt-5.5 价兜底（不归零）
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="codex-auto-review", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(35.0)
+
+
+def test_fallback_pricing_includes_fable():
+    # Fable 5 是全新系列，必须有专属兜底价（不能退回 Opus，价格差一倍）
+    info = cost._fallback_pricing()["claude-fable-5"]
+    assert info["input_cost_per_token"] == pytest.approx(10e-6)
+    assert info["output_cost_per_token"] == pytest.approx(50e-6)
+
+
+def test_fable_cost_is_double_opus(monkeypatch):
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(
+        model="claude-fable-5",
+        input_tokens=1_000_000,
+        output_tokens=1_000_000,
+        cache_creation_tokens=1_000_000,
+        cache_read_tokens=1_000_000,
+    )
+    # 10 + 50 + 12.5 + 1.0
+    assert cost.calculate_cost(entry) == pytest.approx(73.5)
+
+
+def test_fable_dated_variant_resolves_via_prefix(monkeypatch):
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="claude-fable-5-20260601", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(10.0)
+
+
+def test_fallback_pricing_includes_sonnet_5_introductory():
+    # Sonnet 5 当前处于导入价阶段（截止 2026-08-31），$2 / $10 是 Sonnet 4.6（$3/$15）的 2/3；
+    # 官方页明示 2026-09-01 起改为标准价 $3/$15，到期须同步（也可能靠 litellm 在线表自动接管）。
+    info = cost._fallback_pricing()["claude-sonnet-5"]
+    assert info["input_cost_per_token"] == pytest.approx(2e-6)
+    assert info["output_cost_per_token"] == pytest.approx(10e-6)
+    assert info["cache_creation_input_token_cost"] == pytest.approx(2.5e-6)
+    assert info["cache_read_input_token_cost"] == pytest.approx(0.2e-6)
+
+
+def test_sonnet_5_cost_uses_introductory_price(monkeypatch):
+    # 1M input + 1M output → 2 + 10 = 12 USD（导入价，非 Sonnet 4.6 的 3+15=18）
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="claude-sonnet-5", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(12.0)
+
+
+def test_sonnet_family_fallback_points_to_sonnet_5(monkeypatch):
+    # 未来 sonnet 变体（如假想 claude-sonnet-5-1、claude-sonnet-6）系列兜底应指向 sonnet-5，
+    # 不再是过时的 sonnet-4-6；1M input → $2（导入价），而非 sonnet-4-6 的 $3
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="claude-sonnet-6-20270101", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(2.0)
+
+
+def test_unknown_fable_variant_falls_back_to_family(monkeypatch):
+    # 未来的 fable-6 即便 litellm 未收录，也按系列退回 fable-5，不归零
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="claude-fable-6-20270101", input_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(10.0)
+
+
+def test_unknown_model_warns_once(fixed_pricing, monkeypatch, capsys):
+    # 全新系列接不住时按 $0 计，但必须显形提醒；同一模型只提示一次
+    monkeypatch.setattr(cost, "_warned_unknown_models", set())
+    assert cost.calculate_cost(make_entry(model="claude-quartz-1", input_tokens=1_000_000)) == 0.0
+    assert cost.calculate_cost(make_entry(model="claude-quartz-1", input_tokens=500_000)) == 0.0
+    err = capsys.readouterr().err
+    assert err.count("claude-quartz-1") == 1
+
+
+def test_fresh_cache_is_used_without_fetching(tmp_path, monkeypatch):
+    cache = tmp_path / "pricing_cache.json"
+    cache.write_text('{"gpt-5": {"input_cost_per_token": 1e-6}}', encoding="utf-8")
+    monkeypatch.setattr(cost, "CACHE_PATH", cache)
+    monkeypatch.setattr(cost, "_cache_stale", lambda: False)
+    # 新鲜缓存命中时绝不能联网
+    monkeypatch.setattr(cost, "_fetch_and_cache", lambda: (_ for _ in ()).throw(AssertionError("不应联网")))
+    assert cost._load_pricing() == {"gpt-5": {"input_cost_per_token": 1e-6}}
+
+
+def test_stale_cache_kept_when_fetch_fails(tmp_path, monkeypatch):
+    # 关键：缓存过期但联网失败时，应保留旧缓存而非掉到内置兜底
+    cache = tmp_path / "pricing_cache.json"
+    cache.write_text('{"gpt-5": {"input_cost_per_token": 9e-6}}', encoding="utf-8")
+    monkeypatch.setattr(cost, "CACHE_PATH", cache)
+    monkeypatch.setattr(cost, "_cache_stale", lambda: True)
+
+    def boom():
+        raise URLError("offline")
+
+    monkeypatch.setattr(cost, "_fetch_and_cache", boom)
+    assert cost._load_pricing() == {"gpt-5": {"input_cost_per_token": 9e-6}}
+
+
+def test_builtin_fallback_only_when_no_cache_and_fetch_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(cost, "CACHE_PATH", tmp_path / "missing.json")
+
+    def boom():
+        raise TimeoutError("offline")
+
+    monkeypatch.setattr(cost, "_fetch_and_cache", boom)
+    result = cost._load_pricing()
+    assert "gpt-5" in result and "claude-opus-4-7" in result  # 命中内置兜底表
+
+
+@pytest.mark.parametrize("exc", [
+    http.client.IncompleteRead(b""),          # 截断的 HTTP/1.1 响应
+    UnicodeDecodeError("utf-8", b"", 0, 1, "bad"),  # resp.read().decode() 失败（ValueError 子类）
+    json.JSONDecodeError("bad", "", 0),        # 损坏的 JSON
+])
+def test_stale_cache_survives_middownload_errors(tmp_path, monkeypatch, exc):
+    # 回归：抓取链中途抛 HTTPException/decode/JSON 错误时，必须用旧缓存兜底而非崩溃
+    cache = tmp_path / "pricing_cache.json"
+    cache.write_text('{"gpt-5": {"input_cost_per_token": 7e-6}}', encoding="utf-8")
+    monkeypatch.setattr(cost, "CACHE_PATH", cache)
+    monkeypatch.setattr(cost, "_cache_stale", lambda: True)
+
+    def boom():
+        raise exc
+
+    monkeypatch.setattr(cost, "_fetch_and_cache", boom)
+    assert cost._load_pricing() == {"gpt-5": {"input_cost_per_token": 7e-6}}
+
+
+# ---- 国产模型定价（2026-06 官方核实，详见 cost.py 注释）----
+
+
+def test_fallback_pricing_includes_chinese_models():
+    # 六家国产主力 model id 都要有内置价，不能因 litellm 未收录 bare key 而归零
+    pricing = cost._fallback_pricing()
+    for k in (
+        "kimi-k2.7-code", "kimi-k2.6", "kimi-k2.5", "moonshot-v1-128k",
+        "glm-4.6", "glm-4.5-air", "glm-5",
+        "qwen3-coder-plus", "qwen-max", "qwen-plus",
+        "doubao-seed-1-6", "doubao-seed-code", "doubao-1-5-pro-32k", "doubao-1-5-pro-256k",
+        "deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner",
+        "MiniMax-M2", "MiniMax-M2.7", "MiniMax-M3",
+        "mimo-v2.5-pro", "mimo-v2.5",
+    ):
+        assert k in pricing, f"fallback pricing missing {k}"
+        assert pricing[k].get("input_cost_per_token", 0) > 0
+
+
+def test_glm_uses_intl_usd_pricing(monkeypatch):
+    # GLM 口径例外：用 z.ai 国际站官方 USD（$0.6/$2.2/$0.11），不折汇率
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(
+        model="glm-4.6", input_tokens=1_000_000, output_tokens=1_000_000, cache_read_tokens=1_000_000
+    )
+    assert cost.calculate_cost(entry) == pytest.approx(0.6 + 2.2 + 0.11)
+
+
+def test_kimi_cny_converted_to_usd(monkeypatch):
+    # Kimi K2.7 Code 中国站 ¥6.5/¥27/¥1.3 按 7.1 折 USD
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(
+        model="kimi-k2.7-code", input_tokens=1_000_000, output_tokens=1_000_000, cache_read_tokens=1_000_000
+    )
+    assert cost.calculate_cost(entry) == pytest.approx((6.5 + 27 + 1.3) / 7.1)
+
+
+def test_deepseek_and_qwen_cny_base_tier(monkeypatch):
+    # DeepSeek V4-Flash ¥1/¥2；Qwen3-Coder 取 0-32K 档 ¥4/¥16，均 ÷7.1
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    ds = make_entry(model="deepseek-v4-flash", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(ds) == pytest.approx((1 + 2) / 7.1)
+    qw = make_entry(model="qwen3-coder-plus", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(qw) == pytest.approx((4 + 16) / 7.1)
+
+
+def test_minimax_m2_usd_pricing(monkeypatch):
+    # MiniMax M2 官方 USD $0.3/$1.2（与中国站÷7 自洽）
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    entry = make_entry(model="MiniMax-M2", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(entry) == pytest.approx(0.3 + 1.2)
+
+
+def test_mimo_cny_pricing(monkeypatch):
+    # 小米 MiMo 官方中国站人民币价（mimo.mi.com）：Pro ¥3/¥6、标准 ¥1/¥2，÷7.1；未来版本系列兜底
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    pro = make_entry(model="mimo-v2.5-pro", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(pro) == pytest.approx((3 + 6) / 7.1)
+    std = make_entry(model="mimo-v2.5", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(std) == pytest.approx((1 + 2) / 7.1)
+    # 未来 mimo-v3 → mimo-v2.5 系列兜底（¥1 input ÷7.1）
+    assert cost.calculate_cost(make_entry(model="mimo-v3", input_tokens=1_000_000)) == pytest.approx(1 / 7.1)
+
+
+def test_chinese_model_family_fallback(monkeypatch):
+    # 未知新版本 / 已下线旧 id 按系列兜底，不归零
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    # 未来 kimi-k3 → kimi-k2.6（¥6.5 input ÷7.1）
+    assert cost.calculate_cost(make_entry(model="kimi-k3-preview", input_tokens=1_000_000)) == pytest.approx(6.5 / 7.1)
+    # 已 EOL 的 kimi-k2-instruct → kimi 系列兜底，不归零
+    assert cost.calculate_cost(make_entry(model="kimi-k2-instruct", input_tokens=1_000_000)) == pytest.approx(6.5 / 7.1)
+    # 未来 glm-4.8 → glm-4.6（$0.6 input，不折汇率）
+    assert cost.calculate_cost(make_entry(model="glm-4.8", input_tokens=1_000_000)) == pytest.approx(0.6)
+    # 未来 minimax-m4 → MiniMax-M2（$0.3 input）
+    assert cost.calculate_cost(make_entry(model="minimax-m4", input_tokens=1_000_000)) == pytest.approx(0.3)
+
+
+def test_chinese_models_have_short_names():
+    # cost.py 内置的国产 key 都应在 MODEL_SHORT 有短名（报表 / 状态栏可读）
+    from token_tracker.ui.format import MODEL_SHORT
+    for k in (
+        "kimi-k2.7-code", "kimi-k2.6", "kimi-k2.5",
+        "moonshot-v1-8k", "moonshot-v1-32k", "moonshot-v1-128k",
+        "glm-4.6", "glm-4.5", "glm-4.5-air", "glm-4.7", "glm-5",
+        "qwen3-coder-plus", "qwen-max", "qwen-plus",
+        "doubao-seed-1-6", "doubao-seed-code", "doubao-1-5-pro-32k", "doubao-1-5-pro-256k",
+        "deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner",
+        "MiniMax-M2", "MiniMax-M2.1", "MiniMax-M2.5", "MiniMax-M2.7", "MiniMax-M3",
+        "mimo-v2.5-pro", "mimo-v2.5",
+    ):
+        assert k in MODEL_SHORT, f"MODEL_SHORT missing {k}"
+
+
+def test_grok_pricing_and_retirement_routing(monkeypatch):
+    # xAI Grok 官方 USD（docs.x.ai）；2026-05-15 退役 slug 按官方路由到 grok-4.3 / grok-build-0.1
+    monkeypatch.setattr(cost, "_pricing", cost._fallback_pricing())
+    flagship = make_entry(model="grok-4.3", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(flagship) == pytest.approx(1.25 + 2.5)
+    coding = make_entry(model="grok-build-0.1", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(coding) == pytest.approx(1.0 + 2.0)
+    # 退役别名 grok-code-fast-1 → build-0.1 价（¥ 无关，纯 USD）
+    alias = make_entry(model="grok-code-fast-1", input_tokens=1_000_000, output_tokens=1_000_000)
+    assert cost.calculate_cost(alias) == pytest.approx(3.0)
+    # 退役 slug grok-4-fast / grok-3 → grok-4.3 价（官方就这么路由）
+    assert cost.calculate_cost(make_entry(model="grok-4-fast", input_tokens=1_000_000)) == pytest.approx(1.25)
+    assert cost.calculate_cost(make_entry(model="grok-3", input_tokens=1_000_000)) == pytest.approx(1.25)
+
+
+def test_gemini_and_grok_short_names():
+    # Gemini 不入 cost.py（litellm 价已对），只验短名在 MODEL_SHORT；Grok 短名同验
+    from token_tracker.ui.format import MODEL_SHORT
+    for k in (
+        "gemini-2.5-pro", "gemini-3-pro-preview", "gemini-3.5-flash",
+        "grok-4.3", "grok-build-0.1", "grok-code-fast-1",
+    ):
+        assert k in MODEL_SHORT, f"MODEL_SHORT missing {k}"

@@ -30,10 +30,12 @@ from history import load_history_records, load_standard_text, load_tfs_history_e
 from memo_parser import parse_memo_to_records
 from multimedia import AUDIO_EXTENSIONS, IMAGE_EXTENSIONS, extract_issues_from_audio, extract_issues_from_image
 from optimizer import optimize_records
+from project_config import ProjectConfigError, load_project_config, require_cloud_target, resolve_project_target
 from schema import normalize_record_keys
 from validator import auto_fix_record, validate_batch, validate_record
 from workbook_format import get_worksheet, load_workbook_safe, read_header_map, read_workbook_spec, find_actual_last_row
 from wx_work_paper import WxWorkPaperError, build_memo_text, diagnose_wx, extract_work_paper_records
+from kdocs_bridge import KdocsBridgeError, append_records as append_kdocs_records, read_cloud_workbook_spec
 
 
 def _resolve_input(filename: str) -> str:
@@ -47,6 +49,8 @@ def _resolve_input(filename: str) -> str:
 
 
 def _resolve_excel(args, must_exist: bool = True) -> str:
+    if _cloud_target(args):
+        must_exist = False
     path = getattr(args, "excel", None) or DEFAULT_EXCEL
     path = os.path.expanduser(path)
     if must_exist and not os.path.exists(path):
@@ -58,8 +62,21 @@ def _resolve_excel(args, must_exist: bool = True) -> str:
 
 
 def _load_context(excel_path: str, args) -> Tuple[Any, List[Dict[str, Any]], str]:
-    spec = read_workbook_spec(excel_path)
-    history_records = load_history_records(excel_path)
+    target = _cloud_target(args)
+    if target and target.get("provider") == "kdocs":
+        config = _kdocs_config(args, target)
+        try:
+            spec = read_cloud_workbook_spec(config)
+        except KdocsBridgeError as exc:
+            print(f"金山文档读取失败: {exc}")
+            sys.exit(1)
+        history_records = []
+    elif target and target.get("provider") == "tencent":
+        spec = read_workbook_spec(excel_path)
+        history_records = load_history_records(excel_path)
+    else:
+        spec = read_workbook_spec(excel_path)
+        history_records = load_history_records(excel_path)
     for export_path in getattr(args, "tfs_history", []) or []:
         history_records.extend(load_tfs_history_export([export_path]))
     standard_text = load_standard_text(_skill_dir)
@@ -89,11 +106,12 @@ def cmd_memo(args):
     excel_path = _resolve_excel(args)
     spec, history_records, standard_text = _load_context(excel_path, args)
     text = _read_text_args(args)
+    assignee = _default_assignee(args)
     records = parse_memo_to_records(
         text,
         source_type=args.source,
         module_override=args.module or "",
-        assignee=args.assignee or "",
+        assignee=assignee,
         department=args.department or "",
         proposer=args.proposer or "",
         spec=spec,
@@ -107,6 +125,7 @@ def cmd_ingest(args):
     excel_path = _resolve_excel(args)
     spec, history_records, standard_text = _load_context(excel_path, args)
     records: List[Dict[str, Any]] = []
+    assignee = _default_assignee(args)
 
     if args.text:
         records.extend(
@@ -114,7 +133,7 @@ def cmd_ingest(args):
                 args.text,
                 source_type="text",
                 module_override=args.module or "",
-                assignee=args.assignee or "",
+                assignee=assignee,
                 department=args.department or "",
                 proposer=args.proposer or "",
                 spec=spec,
@@ -145,6 +164,7 @@ def cmd_add(args):
     items = data if isinstance(data, list) else [data]
 
     records: List[Dict[str, Any]] = []
+    default_assignee = _default_assignee(args)
     for item in items:
         item = normalize_record_keys(item)
         records.append(
@@ -159,12 +179,13 @@ def cmd_add(args):
                 draft_status=item.get("底稿状态", item.get("draft_status", "1.新收集")),
                 department=item.get("提出科室", item.get("department", "")),
                 proposer=item.get("提出人", item.get("proposer", "")),
-                assignee=item.get("处理责任人", item.get("assignee", "")),
+                assignee=item.get("处理责任人", item.get("assignee", default_assignee)),
                 proposed_date=item.get("提出日期", item.get("proposed_date", "")),
                 plan_date=item.get("计划解决日期", item.get("plan_date", "")),
                 change_date=item.get("变更计划日期(变更后日期)", item.get("change_date", "")),
                 actual_date=item.get("实际解决日期", item.get("actual_date", "")),
                 solution=item.get("解决办法", item.get("solution", "")),
+                ai_suggestion=item.get("AI建议", item.get("ai_suggestion", "")),
                 screenshot=item.get("错误截图", item.get("screenshot", "")),
                 spec=spec,
                 history_records=history_records,
@@ -188,6 +209,7 @@ def cmd_image(args):
         include_heavy=args.heavy_deps,
     )
     _stop_if_manual(records)
+    _apply_default_assignee(records, args)
     print(f"提取出 {len(records)} 条记录")
     _process_records(excel_path, args, records, spec, history_records, standard_text)
 
@@ -205,6 +227,7 @@ def cmd_audio(args):
         include_heavy=args.heavy_deps,
     )
     _stop_if_manual(records)
+    _apply_default_assignee(records, args)
     print(f"提取出 {len(records)} 条记录")
     _process_records(excel_path, args, records, spec, history_records, standard_text)
 
@@ -277,7 +300,7 @@ def cmd_wx(args):
         memo_text,
         source_type="chat",
         module_override=args.module or "",
-        assignee=args.assignee or "",
+        assignee=_default_assignee(args),
         department=args.department or "",
         proposer=args.proposer or "",
         spec=spec,
@@ -315,6 +338,7 @@ def _records_from_file(path: str, args, spec, history_records) -> List[Dict[str,
             include_heavy=args.heavy_deps,
         )
         _stop_if_manual(records)
+        _apply_default_assignee(records, args)
         return records
     if ext in AUDIO_EXTENSIONS:
         records = extract_issues_from_audio(
@@ -326,6 +350,7 @@ def _records_from_file(path: str, args, spec, history_records) -> List[Dict[str,
             include_heavy=args.heavy_deps,
         )
         _stop_if_manual(records)
+        _apply_default_assignee(records, args)
         return records
 
     text = Path(path).read_text(encoding="utf-8", errors="ignore")
@@ -333,7 +358,7 @@ def _records_from_file(path: str, args, spec, history_records) -> List[Dict[str,
         text,
         source_type="table" if ext in {".csv", ".tsv"} else "text",
         module_override=args.module or "",
-        assignee=args.assignee or "",
+        assignee=_default_assignee(args),
         department=args.department or "",
         proposer=args.proposer or "",
         spec=spec,
@@ -370,7 +395,12 @@ def _process_records(excel_path: str, args, records: List[Dict[str, Any]], spec,
     print("\n" + "=" * 60)
     print("  数据预览")
     print("=" * 60)
-    print(f"  目标文件: {excel_path}")
+    target = _cloud_target(args)
+    if target:
+        print(f"  项目: {target.get('project') or '未命名项目'}")
+        print(f"  云文档: {target.get('document_url') or target.get('file_id')}")
+    else:
+        print(f"  目标文件: {excel_path}")
     for index, record in enumerate(fixed_records, start=1):
         print(f"\n记录{index}:")
         for field in ["问题描述", "系统/模块", "影响度", "紧急度", "优先级别", "底稿类型", "底稿状态", "处理责任人", "提出科室"]:
@@ -385,7 +415,91 @@ def _process_records(excel_path: str, args, records: List[Dict[str, Any]], spec,
             print("已取消")
             return
 
+    if target:
+        if args.dry_run:
+            print("--- 预览模式 ---")
+            print(f"将写入{_provider_label(target)} {len(fixed_records)} 条记录")
+            return
+        if target.get("provider") == "tencent":
+            print("腾讯文档写入需要腾讯文档连接器执行；CLI 已完成项目与地址识别，但未直接写入。")
+            sys.exit(1)
+        try:
+            result = append_kdocs_records(fixed_records, spec, _kdocs_config(args, target))
+        except KdocsBridgeError as exc:
+            print(f"金山文档写入失败: {exc}")
+            sys.exit(1)
+        print(
+            f"已成功写入金山文档 {len(fixed_records)} 条记录 "
+            f"(工作表: {result['sheet'].get('sheetName')}, 行 {result['start_row'] + 1} - {result['end_row'] + 1})"
+        )
+        # Report screenshot embedding status
+        screenshot_results = result.get("screenshots") or []
+        if screenshot_results:
+            success = [s for s in screenshot_results if "error" not in s]
+            failed = [s for s in screenshot_results if "error" in s]
+            if success:
+                print(f"✅ {len(success)} 张截图已嵌入工作表（浮动图片）")
+            if failed:
+                failed_rows = [str(s["row"]) for s in failed]
+                print(f"⚠️ {len(failed)} 张截图嵌入失败（行 {', '.join(failed_rows)}），"
+                      f"已将文件路径写入「错误截图」列，请手动补充")
+        return
+
     write_records_to_excel(excel_path, fixed_records, dry_run=args.dry_run, spec=spec)
+
+
+def _cloud_target(args) -> Dict[str, Any]:
+    if getattr(args, "local_excel", False):
+        return {}
+    try:
+        target = resolve_project_target(_skill_dir, args)
+        return require_cloud_target(target)
+    except ProjectConfigError as exc:
+        print(f"项目配置错误: {exc}")
+        sys.exit(1)
+
+
+def _provider_label(target: Dict[str, Any]) -> str:
+    return "金山文档" if target.get("provider") == "kdocs" else "腾讯文档"
+
+
+def _default_assignee(args) -> str:
+    if getattr(args, "assignee", None):
+        return args.assignee
+    target = _cloud_target(args)
+    if target.get("default_assignee"):
+        return str(target["default_assignee"]).strip()
+    cfg = load_project_config(_skill_dir)
+    return str(cfg.get("default_assignee") or "").strip()
+
+
+def _apply_default_assignee(records: List[Dict[str, Any]], args) -> None:
+    assignee = _default_assignee(args)
+    if not assignee:
+        return
+    for record in records:
+        if not record.get("处理责任人") and not record.get("责任人"):
+            record["处理责任人"] = assignee
+
+
+def _kdocs_config(args, target: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    target = target or _cloud_target(args)
+    # 命令行显式指定的工作表名优先级最高，其次项目配置，最后回退默认值。
+    # 注意：--kdocs-sheet-name 的 argparse default 必须保持 None，否则会永远盖掉项目配置。
+    sheet_name = (
+        getattr(args, "sheet_name", None)
+        or getattr(args, "kdocs_sheet_name", None)
+        or target.get("sheet_name")
+        or "工作底稿"
+    )
+    return {
+        "url": target.get("document_url") or getattr(args, "kdocs_url", "") or "",
+        "file_id": target.get("file_id") or getattr(args, "kdocs_file_id", "") or "",
+        "sheet_id": getattr(args, "kdocs_sheet_id", None),
+        "sheet_idx": getattr(args, "kdocs_sheet_idx", None),
+        "sheet_name": sheet_name,
+        "cli_path": getattr(args, "kdocs_cli_path", None) or "",
+    }
 
 
 def _stop_if_manual(records: List[Dict[str, Any]]):
@@ -396,6 +510,11 @@ def _stop_if_manual(records: List[Dict[str, Any]]):
 
 def _add_common_record_args(parser):
     parser.add_argument("--excel", default=None, help=f"实施底稿Excel路径（默认: {DEFAULT_EXCEL}）")
+    parser.add_argument("--local-excel", action="store_true", help="写入本地 Excel；默认写入项目配置中的云文档")
+    parser.add_argument("--project", help="项目名称；默认使用 config/projects.json 的 default_project")
+    parser.add_argument("--document-key", help="项目内文档键名，例如 kdocs 或 tencent")
+    parser.add_argument("--doc-url", help="云文档地址，自动识别金山文档或腾讯文档")
+    parser.add_argument("--sheet-name", help="云表格工作表名称，默认 工作底稿")
     parser.add_argument("--module", help="覆盖系统/模块")
     parser.add_argument("--assignee", help="处理责任人")
     parser.add_argument("--department", help="提出科室")
@@ -404,6 +523,12 @@ def _add_common_record_args(parser):
     parser.add_argument("--no-optimize", action="store_true", help="跳过内容优化，仅做字段校验和写入")
     parser.add_argument("--dry-run", action="store_true", help="预览模式，不实际写入")
     parser.add_argument("--yes", action="store_true", help="跳过确认")
+    parser.add_argument("--kdocs-url", help=argparse.SUPPRESS)
+    parser.add_argument("--kdocs-file-id", help=argparse.SUPPRESS)
+    parser.add_argument("--kdocs-sheet-name", default=None, help="金山工作表名称（默认取项目配置，最后回退 工作底稿）")
+    parser.add_argument("--kdocs-sheet-id", type=int, help="金山工作表 sheetId")
+    parser.add_argument("--kdocs-sheet-idx", type=int, help="金山工作表索引")
+    parser.add_argument("--kdocs-cli-path", help="kdocs-cli 路径，默认自动发现")
 
 
 def _add_media_args(parser):

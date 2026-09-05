@@ -1,0 +1,3 @@
+config/database.local.yaml
+config/*.local.yaml
+*.bak

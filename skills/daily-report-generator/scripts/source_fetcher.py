@@ -1195,6 +1195,16 @@ def _fetch_ticket_mcp(config: dict[str, Any], report_date: str) -> tuple[list[di
     return [], {"name": name, "status": "待 MCP 调用", "note": f"{server} / {tool}；需通过 Agent 调用 MCP 后归一化"}
 
 
+def _iter_source_configs(config: dict[str, Any], key: str) -> list[dict[str, Any]]:
+    """读取单个或多个数据源配置，兼容旧版 dict 与新版 list。"""
+    value = config.get(key)
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, dict)]
+    if isinstance(value, dict):
+        return [value]
+    return []
+
+
 def fetch_configured_sources(config: dict[str, Any], report_date: str | None = None) -> dict[str, Any]:
     """获取所有已配置数据源的任务数据
 
@@ -1219,17 +1229,17 @@ def fetch_configured_sources(config: dict[str, Any], report_date: str | None = N
     tasks: list[dict[str, Any]] = []
     sources: list[dict[str, str]] = []
 
-    # 只查询配置中指定的数据源，不查询其他信息
-    # 腾讯文档（主要数据源）
-    tencent_config = config.get("tencent_docs")
-    if isinstance(tencent_config, dict) and tencent_config.get("enabled"):
+    # 只查询配置中启用的数据源，不区分主要/备用。
+    for tencent_config in _iter_source_configs(config, "tencent_docs"):
+        if not tencent_config.get("enabled"):
+            continue
         tencent_tasks, tencent_source = _fetch_tencent(tencent_config, report_date, reporter_name)
         tasks.extend(tencent_tasks)
         sources.append(tencent_source)
 
-    # 金山文档
-    kingsoft_config = config.get("kingsoft_docs")
-    if isinstance(kingsoft_config, dict) and kingsoft_config.get("enabled"):
+    for kingsoft_config in _iter_source_configs(config, "kingsoft_docs"):
+        if not kingsoft_config.get("enabled"):
+            continue
         kingsoft_tasks, kingsoft_source = _fetch_kingsoft(kingsoft_config, report_date)
         tasks.extend(kingsoft_tasks)
         sources.append(kingsoft_source)

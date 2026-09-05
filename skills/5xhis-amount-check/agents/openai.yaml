@@ -1,0 +1,3 @@
+interface:
+  display_name: "5xhis Amount Check"
+  short_description: "SQL Server 财务报表金额差异排查与生产库安全只读查询辅助"

@@ -1,0 +1,12 @@
+{
+  "ftp": {
+    "host": "wnftp.winning.com.cn",
+    "port": 21
+  },
+  "download": {
+    "output_dir": "./downloads",
+    "timeout": 60,
+    "encoding_send": "utf-8",
+    "encoding_recv": "latin-1"
+  }
+}

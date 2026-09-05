@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Python 运行时产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 第三方依赖（wx-cli 为独立 Rust 项目，用时按 README 单独安装）
+vendor/
+
+# 本地临时产物
+*.bak
+*.bak.*
+.cache/

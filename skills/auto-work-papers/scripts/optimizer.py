@@ -55,7 +55,8 @@ def optimize_record(
             fixed[field] = inferred[field]
 
     if not fixed.get("优先级别"):
-        fixed["优先级别"] = infer_priority(fixed.get("影响度", ""), fixed.get("紧急度", ""), spec)
+        fixed["优先级别"] = infer_priority(fixed.get("影响度", ""), fixed.get("紧急度", ""),
+                                           spec, fixed.get("底稿类型", ""))
 
     if fixed.get("底稿类型") == "报表单据类" and any(kw in desc for kw in ("新增", "增加", "支持", "能否")):
         if "新增需求类" in spec.valid_values("底稿类型"):

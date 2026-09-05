@@ -31,9 +31,21 @@ https://draft.winning.com.cn/backend
 ## 认证流程
 
 1. 检查本地认证文件 `~/.draft-manager/auth.json`
-2. 如果不存在或无效，提示用户输入凭据
-3. 调用登录 API：`POST /wxp/training/web/pmisLogin`
-4. 保存到本地文件：`accessToken`, `userCode`, `userNote`
+2. 如果不存在或无效，尝试从环境变量 `PMIS_USER_CODE` + `PMIS_PASSWORD` 自动登录
+3. 如果环境变量未设置，提示用户手动输入凭据
+4. 调用登录 API：`POST /wxp/training/web/pmisLogin`
+5. 保存到本地文件：`accessToken`, `userCode`, `userNote`
+
+## 环境变量认证（推荐）
+
+在 `~/.zshrc` 中配置环境变量，可实现免手动输入自动认证：
+
+```bash
+export PMIS_USER_CODE="你的工号"
+export PMIS_PASSWORD="你的密码"
+```
+
+> **安全提示**：密码仅存储在本地 shell 配置文件中，skill 代码中不包含任何明文密码。
 
 ## 本地认证文件
 
@@ -69,6 +81,12 @@ Windows: `C:\Users\{username}\.draft-manager\auth.json`
 - **依赖**: 无
 
 ## 更新日志
+
+### 2026-07-15
+
+- 新增环境变量认证：优先从 `PMIS_USER_CODE` / `PMIS_PASSWORD` 自动登录，无需手动输入
+- 认证优先级调整为：缓存文件 → 环境变量 → 手动输入
+- skill 代码中不包含任何明文密码
 
 ### 2026-03-24
 

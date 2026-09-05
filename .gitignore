@@ -3,10 +3,57 @@
 # Local editor/runtime metadata
 .continue/
 
+# Browser runtime state may contain cookies, login sessions, history, and caches
+browser/profiles/
+browser/output/
+
+# Local dependencies and virtual environments
+**/node_modules/
+**/.venv/
+**/.venv*/
+**/venv*/
+**/__pycache__/
+*.pyc
+**/.pytest_cache/
+
+# Sensitive files and environment configurations
+**/.env*
+!**/.env.example
+**/auth.json
+
+# RAG Knowledge base & large text corpora
+rag/
+**/knowledge/customer-current/
+
+# Uploads, logs & process IDs
+**/uploads/
+*.log
+*.pid
+**/.DS_Store
+
+# Agent Hub runtime artifacts
+backups/
+logs/
+*.bak
+*.bak.*
+
+# Legacy local MCP configs; registry/mcp.manifest.json is the source of truth
+mcp/mcp-config.json
+mcp/mcp-servers.json
+mcp/tfs2018-config.json
+
 # Nested git metadata from vendored subprojects
 agent-browser/.git
 TradingAgents/.git
 mcporter/.git
+browser-use/.git
+mcp/wincode/wiki-mcp/.git
+
+# 独立成 TFS 仓库的技能（WinCode/Skill/_git/<name>），本地 .git 仅用于向 TFS
+# 推送，不纳入 agent-hub 跟踪。逐个登记，避免 git 把它们当普通嵌套目录误提交。
+skills/auto-work-papers/.git
+skills/wincode-gitlab-skill/.git
 
 # Local backups created before flattening nested repositories
 .git-backups-*/
+

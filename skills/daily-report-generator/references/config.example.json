@@ -9,32 +9,55 @@
     "directory": "/Users/mac/WinCode/output",
     "formats": ["md", "html"]
   },
-  "tencent_docs": {
-    "enabled": true,
-    "name": "腾讯文档",
-    "url": "https://docs.qq.com/sheet/DVk9xSHJhRHhudFFL?tab=000001",
-    "sheet": "",
-    "range": "",
-    "date_field": "actual_date",
-    "page_size": 60,
-    "max_rows": 600,
-    "local_path": "",
-    "project": "",
-    "hospital": "",
-    "customer": "",
-    "note": "腾讯文档工作底稿表格。作为主要数据源，默认按实际解决日期查询当日数据。"
-  },
-  "kingsoft_docs": {
-    "enabled": false,
-    "name": "金山文档",
-    "url": "https://www.kdocs.cn/l/cjBxzkuecgH9",
-    "file_id": "",
-    "sheet_id": "",
-    "sheet": "",
-    "range": "",
-    "local_path": "",
-    "note": "金山文档/WPS 在线表格，作为备用数据源。"
-  },
+  "tencent_docs": [
+    {
+      "enabled": true,
+      "name": "腾讯文档-桓台县中医院问题底稿",
+      "url": "https://docs.qq.com/sheet/DVk9xSHJhRHhudFFL?tab=000001",
+      "sheet": "",
+      "range": "",
+      "date_field": "actual_date",
+      "page_size": 60,
+      "max_rows": 600,
+      "local_path": "",
+      "project": "",
+      "hospital": "",
+      "customer": "",
+      "note": "腾讯文档工作底稿表格，默认按实际解决日期查询当日数据。"
+    }
+  ],
+  "kingsoft_docs": [
+    {
+      "enabled": false,
+      "name": "金山文档-工作底稿1",
+      "url": "https://www.kdocs.cn/l/cjBxzkuecgH9",
+      "file_id": "",
+      "sheet_id": "",
+      "sheet": "",
+      "range": "",
+      "date_field": "actual_date",
+      "local_path": "",
+      "project": "",
+      "hospital": "",
+      "customer": "",
+      "note": "金山文档/WPS 在线表格，启用后与其他数据源同时读取。"
+    },
+    {
+      "enabled": false,
+      "name": "金山文档-工作底稿2",
+      "url": "https://www.kdocs.cn/l/cq2zNEqnGgaW",
+      "file_id": "",
+      "sheet_id": "",
+      "sheet": "",
+      "range": "",
+      "date_field": "actual_date",
+      "local_path": "",
+      "project": "",
+      "hospital": "",
+      "customer": "",
+      "note": "金山文档/WPS 在线表格，启用后与其他数据源同时读取。"
+    }
+  ],
   "ticket_mcp": {
     "enabled": false,
     "name": "事件单 MCP",

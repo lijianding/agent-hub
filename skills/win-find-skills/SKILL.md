@@ -1,6 +1,6 @@
 ---
 name: win-find-skills
-description: 从公司 TFS 仓库查找并安装 WinAi 技能到本地开发环境
+description: 从公司 TFS 仓库查找并安装技能到本地开发环境。默认查询 WinCode/Skill 项目（每个 skill 一个独立仓库，1700+ 个），同时保留 WinAi-Skills 单仓作为次要源。
 tags: [skills, installer, workflow]
 allowed-tools: Bash, Read, AskUserQuestion
 output_format: plain_text

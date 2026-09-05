@@ -1,0 +1,68 @@
+"""adapter 间共享的小工具：JSONL 逐行解析、cwd → 项目名、agent 配置根目录。"""
+
+import json
+import os
+from collections.abc import Iterator
+from pathlib import Path
+
+
+def claude_home() -> str:
+    """Claude Code 配置/数据根目录：`CLAUDE_CONFIG_DIR`（逗号分隔取第一个）优先，否则 `~/.claude`。
+    官方支持该环境变量覆盖位置；Windows 下 `~` 经 expanduser 解析到 `%USERPROFILE%`。"""
+    env = os.environ.get("CLAUDE_CONFIG_DIR", "").strip()
+    if env:
+        return env.split(",")[0].strip()
+    return os.path.expanduser("~/.claude")
+
+
+def codex_home() -> str:
+    """Codex 配置/数据根目录：`CODEX_HOME` 优先，否则 `~/.codex`（官方支持该环境变量覆盖）。"""
+    env = os.environ.get("CODEX_HOME", "").strip()
+    if env:
+        return env
+    return os.path.expanduser("~/.codex")
+
+
+def iter_jsonl_dicts(path: Path | str) -> Iterator[dict]:
+    """逐行读取 JSONL，只 yield dict 行。
+
+    统一处理 strip/空行/JSONDecodeError/非 dict 行/文件打不开，
+    让调用方只关心业务字段，不必各自复制这套骨架。
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    data = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(data, dict):
+                    yield data
+    except OSError:
+        return
+
+
+def project_from_cwd(cwd: str) -> str:
+    """项目名：优先取所属 git 仓库根的目录名（逐级向上找 .git，纯文件系统、不依赖 git 二进制）；
+    非仓库 / 仓库根也删了 → 回退去 home 前缀后的最后一段。
+
+    解决「在项目子目录里跑 agent 被识别成子目录名」（如 infohunter/official → official）：
+    从 cwd 一路 dirname 向上，第一个含 .git 的目录就是项目根。.git 是仓库元数据目录/文件，
+    判断它存在只读文件系统，与 git 是否安装无关；子目录已删也能向上命中仓库根。
+    """
+    home = os.path.expanduser("~")
+    d = cwd
+    while d and d not in (os.sep, home):
+        if os.path.exists(os.path.join(d, ".git")):
+            return os.path.basename(d)
+        parent = os.path.dirname(d)
+        if parent == d:  # 触顶，防死循环
+            break
+        d = parent
+    # fallback：去 home 前缀后的最后一段
+    rel = cwd[len(home):].strip(os.sep) if cwd.startswith(home) else cwd.strip(os.sep)
+    parts = rel.split(os.sep)
+    return parts[-1] if parts and parts[-1] else rel or "unknown"

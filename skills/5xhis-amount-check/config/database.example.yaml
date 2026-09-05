@@ -1,0 +1,102 @@
+# 5xHIS SQL Server 数据库连接配置模板
+# 复制为 database.local.yaml 后填写真实信息；不要提交真实密码或生产连接串。
+
+profile: readonly-production
+
+# === 服务器配置 ===
+server:
+  host: "sqlserver.example.local"
+  port: 1433
+  application_intent: "ReadOnly"
+  encrypt: true
+  trust_server_certificate: false
+  multi_subnet_failover: false
+
+# === 数据库配置 ===
+database:
+  name: "HIS"
+  schema: "dbo"
+  charset: "UTF-8"
+
+# === 认证配置 ===
+auth:
+  username: "readonly_user"
+  # 推荐通过环境变量读取密码，例如：
+  # export SQLSERVER_READONLY_PASSWORD="实际密码"
+  password_env: "SQLSERVER_READONLY_PASSWORD"
+  # 仅在用户明确要求且确认不会提交时，才可在本地私有文件中使用 password。
+  password: ""
+  # 认证方式：sql（SQL Server认证）或 azure（Azure AD认证）
+  auth_type: "sql"
+
+# === 连接池配置 ===
+pool:
+  min_size: 1
+  max_size: 5
+  idle_timeout_seconds: 300
+  connection_timeout_seconds: 30
+  max_lifetime_seconds: 3600
+  validation_interval_seconds: 60
+  # 重连配置
+  retry_count: 3
+  retry_delay_seconds: 5
+  reconnect_interval_seconds: 60
+
+# === 安全约束 ===
+safety:
+  readonly_only: true
+  require_user_confirmation_before_execute: true
+  default_top: 500
+  max_top: 1000
+  max_display_rows: 100
+  lock_timeout_ms: 5000
+  query_timeout_seconds: 30
+  default_isolation_level: "READ UNCOMMITTED"
+  default_table_hint: "WITH (NOLOCK)"
+  max_default_time_range_days_for_large_tables: 1
+  # 大表列表（查询时强制时间范围限制）
+  large_tables:
+    - SF_BRJSK
+    - SF_MZCFK
+    - ZY_BRJSK
+    - ZY_BRFYMXK
+    - YK_RKDZ
+    - YK_CKDZ
+
+# === 脱敏配置 ===
+masking:
+  enabled: true
+  sensitive_fields:
+    - phone
+    - mobile
+    - id_card
+    - bank_card
+    - email
+    - address
+    - password
+    - token
+    - secret
+    - api_key
+  # 脱敏规则
+  rules:
+    phone: "LEFT({field}, 3) + '****' + RIGHT({field}, 4)"
+    id_card: "LEFT({field}, 6) + '********' + RIGHT({field}, 4)"
+    bank_card: "LEFT({field}, 4) + '****' + RIGHT({field}, 4)"
+
+# === 日志配置 ===
+logging:
+  enabled: true
+  level: "INFO"
+  log_slow_queries: true
+  slow_query_threshold_seconds: 5
+  log_connection_events: true
+
+# === 勾稽分析预设 ===
+analysis:
+  # 默认勾稽校验阈值
+  diff_threshold: 0.01
+  # 默认比对类型
+  default_reconciliation_types:
+    - master_detail
+    - his_yibao
+    - payment_decomposition

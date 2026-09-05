@@ -4,7 +4,7 @@
 
 ## 功能特性
 
-- 自动读取腾讯文档表格的表头信息，按字段映射解析任务数据
+- 自动读取多个腾讯文档/金山文档表格的表头信息，按字段映射解析任务数据
 - 默认按"实际解决日期"查询当日已处理数据
 - 底稿状态为"已完成"或"已关闭"的任务归类为已完成
 - 根据"计划解决日期"自动生成明日计划
@@ -36,29 +36,32 @@
 | `output.path` | 日报输出路径（优先于 `directory`） | `/Users/mac/WinCode/output` |
 | `output.formats` | 输出格式 | `["md", "html"]` |
 
-### 腾讯文档配置（主要数据源）
+### 腾讯文档配置
 
 | 配置项 | 说明 | 默认值 |
 | --- | --- | --- |
-| `tencent_docs.enabled` | 是否启用腾讯文档数据源 | `true` |
-| `tencent_docs.url` | 腾讯文档表格地址 | `https://docs.qq.com/sheet/DVk9xSHJhRHhudFFL?tab=000001` |
-| `tencent_docs.sheet` | 工作表名称 | （可选，默认读取第一个工作表） |
-| `tencent_docs.range` | 读取范围 | （可选，如 `A1:P100`） |
-| `tencent_docs.date_field` | 查询日期字段，默认按实际解决日期 | `actual_date` |
-| `tencent_docs.page_size` | 腾讯文档分页起始步长 | `60` |
-| `tencent_docs.max_rows` | 腾讯文档最大扫描行数 | `600` |
-| `tencent_docs.local_path` | 本地导出文件路径 | （可选，用于导入已导出的文件） |
+| `tencent_docs[]` | 腾讯文档数据源列表，可配置多个 | 列表 |
+| `tencent_docs[].enabled` | 是否读取当前文档 | `true/false` |
+| `tencent_docs[].url` | 腾讯文档表格地址 | `https://docs.qq.com/sheet/...` |
+| `tencent_docs[].sheet` | 工作表名称 | （可选，默认读取 URL tab） |
+| `tencent_docs[].range` | 读取范围 | （可选，如 `A1:P100`） |
+| `tencent_docs[].date_field` | 查询日期字段，默认按实际解决日期 | `actual_date` |
+| `tencent_docs[].page_size` | 腾讯文档分页起始步长 | `60` |
+| `tencent_docs[].max_rows` | 腾讯文档最大扫描行数 | `600` |
+| `tencent_docs[].local_path` | 本地导出文件路径 | （可选，用于导入已导出的文件） |
 
-### 金山文档配置（备用数据源）
+### 金山文档配置
 
 | 配置项 | 说明 | 默认值 |
 | --- | --- | --- |
-| `kingsoft_docs.enabled` | 是否启用金山文档数据源 | `false` |
-| `kingsoft_docs.url` | 金山文档/WPS表格地址 | （需手动配置） |
-| `kingsoft_docs.file_id` | 文件ID（从URL中提取） | （需手动配置） |
-| `kingsoft_docs.sheet_id` | 工作表ID | （可选） |
-| `kingsoft_docs.range` | 读取范围 | （可选） |
-| `kingsoft_docs.local_path` | 本地导出文件路径 | （可选） |
+| `kingsoft_docs[]` | 金山文档数据源列表，可配置多个 | 列表 |
+| `kingsoft_docs[].enabled` | 是否读取当前文档 | `true/false` |
+| `kingsoft_docs[].url` | 金山文档/WPS 表格地址 | （需手动配置） |
+| `kingsoft_docs[].file_id` | 文件 ID | （需手动配置） |
+| `kingsoft_docs[].sheet_id` | 工作表 ID | （需手动配置） |
+| `kingsoft_docs[].range` | 读取范围 | （可选） |
+| `kingsoft_docs[].date_field` | 查询日期字段，默认按实际解决日期 | `actual_date` |
+| `kingsoft_docs[].local_path` | 本地导出文件路径 | （可选） |
 
 ### 事件单 MCP 配置
 
@@ -102,11 +105,24 @@
     "path": "/Users/mac/WinCode/output",
     "directory": "/Users/mac/WinCode/output"
   },
-  "tencent_docs": {
-    "enabled": true,
-    "url": "https://docs.qq.com/sheet/xxxxx",
-    "date_field": "actual_date"
-  }
+  "tencent_docs": [
+    {
+      "enabled": true,
+      "name": "腾讯文档-工作底稿",
+      "url": "https://docs.qq.com/sheet/xxxxx",
+      "date_field": "actual_date"
+    }
+  ],
+  "kingsoft_docs": [
+    {
+      "enabled": false,
+      "name": "金山文档-工作底稿",
+      "url": "https://www.kdocs.cn/l/xxxxx",
+      "file_id": "",
+      "sheet_id": "",
+      "date_field": "actual_date"
+    }
+  ]
 }
 ```
 

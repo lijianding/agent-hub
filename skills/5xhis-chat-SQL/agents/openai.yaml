@@ -1,4 +1,0 @@
-interface:
-  display_name: "5xHIS Chat SQL"
-  short_description: "分析 HIS 表结构并生成 SQL Server 查询"
-  default_prompt: "Use $5xhis-chat-sql to infer HIS table relationships from the bundled references and SQL examples, then generate SQL Server T-SQL for this request."

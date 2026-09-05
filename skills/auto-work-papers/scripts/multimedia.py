@@ -8,6 +8,7 @@ import shutil
 from typing import Any, Dict, List, Optional
 
 from dependency_manager import ensure_dependencies
+from diagnostics import warn_exc
 from memo_parser import parse_memo_to_records
 from schema import WorkbookSpec
 
@@ -137,7 +138,8 @@ def _preprocess_for_ocr(img):
         img = ImageEnhance.Contrast(img).enhance(1.8)
         img = img.filter(ImageFilter.MedianFilter(3))
         return img
-    except Exception:
+    except Exception as exc:
+        warn_exc("OCR 图像预处理", exc, "使用原图继续识别")
         return img
 
 

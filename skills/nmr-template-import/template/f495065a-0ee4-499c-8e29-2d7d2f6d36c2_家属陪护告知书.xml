@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NmrDocTemplet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Bldm>f495065a-0ee4-499c-8e29-2d7d2f6d36c2</Bldm>
+  <Bljhm>ZLt0O5n66STduEhZBVr2m+TMyxQ4QJJ3eIhHVPORpCremZlI6W9JrA==</Bljhm>
+  <Sfyg>false</Sfyg>
+  <Sfxz>true</Sfxz>
+  <Sfsc>true</Sfsc>
+  <Name>家属陪护告知书</Name>
+  <Fldm />
+  <Flmc />
+  <Jlzt>1</Jlzt>
+  <Pxxh>0</Pxxh>
+  <Cjsj>2025082017:45:09</Cjsj>
+  <Sxcs>0</Sxcs>
+  <Sfbzbm>false</Sfbzbm>
+  <BLLX>0</BLLX>
+  <MXHS>0</MXHS>
+</NmrDocTemplet>
+/**************************************************/
+<WinningEmrDocument>
+  <DocumentInfo />
+  <Header>
+    <Elements>
+      <TextElement ElementType="InputText" StyleIndex="0" Id="f22f8517-45d5-4134-bfa0-eb14cc329f5c" Key="STATIC.0001" Name="当前医院名称" BackgroundText="当前医院名称" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0001" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="1" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="2" Text="家属陪护告知书" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Header>
+  <Body>
+    <Elements>
+      <TableElement ElementType="Table" StyleIndex="5" Name="表格" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowCount="4" ColumnCount="4" AllowUserToResizeRows="True" AllowUserToResizeColumns="True" CompressOwnerLineSpacing="False" IsTransverseTable="False" IsEvaluateTable="False" WinHeaderRowsCount="1" Id="table1" PrintVisibility="True">
+        <Rows>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="患者姓名：" />
+                  <TextElement ElementType="InputText" StyleIndex="4" Id="25e48335-d73b-4e3b-8e1a-26f67817837d" Key="STATIC.0026" Name="姓名" BackgroundText="姓名" PDADisplayName="姓名" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementValueBinding BindDataName="STATIC.0026" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <ElementVisibleCondition />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="性别：" />
+                  <TextElement ElementType="InputText" StyleIndex="4" Id="86c48437-c076-4c10-9668-e3c765e5a955" Key="STATIC.0027" Name="性别" BackgroundText="性别" PDADisplayName="性别" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementValueBinding BindDataName="STATIC.0027" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <ElementVisibleCondition />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="年龄：" />
+                  <TextElement ElementType="InputText" StyleIndex="4" Id="951e25c5-abff-4080-af92-3764284bc233" Key="STATIC.0028" Name="年龄" BackgroundText="年龄" PDADisplayName="年龄" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementValueBinding BindDataName="STATIC.0028" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <ElementVisibleCondition />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="住院号：" />
+                  <TextElement ElementType="InputText" StyleIndex="4" Id="c3b4ad44-69d1-45a0-80b9-48c8bf090a8d" Key="STATIC.0021" Name="住院号" BackgroundText="住院号" PDADisplayName="住院号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementValueBinding BindDataName="STATIC.0021" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <ElementVisibleCondition />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="4" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="尊敬的患者/委托代理人/近亲属:" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="    由于患者病情特殊的原因，患者在我院住院治疗需要24小时不间断留人陪护、现将有关事项告知如下：" WhiteSpaceLength="4" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="（一）家属陪护的必要性" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="    医院是救死扶伤的地方，医院的义务是对患者实施诊断、治疗和护理，医院不能约束患者人身自由，也不承担患者的监护人职责，由于患者的特殊性，或者在住院期间患者出现了特殊情况。可能存在医疗机构难以避免和防范的风险，需要患者家属配合进行专人陪护，以最大限度地减少对患者的伤害，以利于患者疾病的康复。" WhiteSpaceLength="4" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="    存在以下情况的患者，其家属都有义务设立专人陪护。" WhiteSpaceLength="4" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="1.患者年老体弱，生活不能自理或者不能完全自理，生活起居需要他人经常帮助，尤其是夜间上厕所，极不方便。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="2患者年幼未成年，对事物不具有完全辨认能力，在生活自理，配合医院的诊断、治疗和护理方面存在障碍。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="3患者由于病情危重或者特殊，需要卧床休息和治疗，生活起居需要他人的经常帮助。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="4.患者有智力发育障碍，或者患者因年岁已高，出现了智力障碍。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="5.患者存在精神疾病，精神疾病患者往往不配合医院的诊断、治疗和护理。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="6患者在住院期间突发精神异常，这种情况可能影响患者配合医院的诊断、治疗和护理。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="7患者治疗期间情绪低落，有放弃治疗的念头，或者出现了自杀倾向，有可能危及患者的生命安全。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="8.患者因情绪不稳定，行为冲动，有自伤、自杀、伤人、毁物的倾向。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="9.其他需要家属陪护配合医院的诊断、治疗和护理的情形。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="(二)陪护要求" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="1人员要求:配合人员必须身体健康，没有传染疾病，无不良生活嗜好，体质好，有能力协肋医院的治疗、护理工作，有能力帮肋患者生活起居事务。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="2.时间要求:24 小时不间断陪护，陪床人员吃住都在病房。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="(三)陪护人员的职责" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="1.负责患者的生活起居中的各项事务。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="2.服从医院和病房的管理。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="3.在病房中不得随地吐痰、乱扔垃圾，不在病区内吸烟，保持病房清洁;不窜病房，不得大声喧哗，保持病房安静，按时作息。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="4.陪护人员有事外出时，要告知值班人员，取得同意后方可离开病房。病人是精神病人，或者有自杀、自伤、伤人、毁物倾向的，陪床人员不得离开。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="5.陪床人员要与医护人员密切配合，在医护人员指导下照顾患者:" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="(1)瘫痪在床的病人，要协助护士给病人定时翻身，或者在护士指导下定期给病人翻身;(2)对于瘫痪在床或者活动不便的病人，要帮助其搞好个人清洁、洗漱、洁身;(3)对于患有精神病或者有自杀、伤人、毁物倾向患者，要严防其自杀和其他意外:(4)对于行动不便的患者要注意患者的需求，协肋其做好各项生活事务;(5)严防病人坠床摔伤;" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="6.陪护人员要节约用水用电，爱护医院内的设施和财物，如有损坏，按章赔偿。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="7.陪床人员如违反院规，不服从病房管理，或者影响病房人员关系，或者影响医院治安等，经说服教育无效者，可要求家属更换陪护人员。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="8.陪护人员应当履行的其他陪护义务。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="(四)陪护人员不尽陪护义务，导致患者出现或者造成不良后果，由患者家属承担责任，与医院无关。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="(五)为保障患者住院期间安全，降低走失风险，避免因意外走失导致人身伤害或医疗纠纷，以下患者需重点防范走失风险：" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="284e9779-77f2-42b6-9d49-7a05ea108f55" Key="SJY.1.1000.2282" Name="并发症防范措施" BackgroundText="精神障碍或认知功能异常患者" PDADisplayName="并发症防范措施" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="4" Name="并发症防范措施" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="精神障碍或认知功能异常患者" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="精神障碍或认知功能异常患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementVisibleCondition />
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.1049.1000.4884" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="精神障碍或认知功能异常患者" GroupName="并发症防范措施" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="精神障碍或认知功能异常患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="adcba28c-4988-4f09-9ef7-cf01a6ca5742" Key="SJY.1.1000.2282" Name="并发症防范措施" BackgroundText="阿尔茨海默病（老年痴呆）患者" PDADisplayName="并发症防范措施" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="4" Name="并发症防范措施" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="阿尔茨海默病（老年痴呆）患者" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="阿尔茨海默病（老年痴呆）患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementVisibleCondition />
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.1049.1000.4884" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="阿尔茨海默病（老年痴呆）患者" GroupName="并发症防范措施" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="阿尔茨海默病（老年痴呆）患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="82b4a1c5-f45c-4bd9-be22-57c62a68887e" Key="SJY.1.1000.2282" Name="并发症防范措施" BackgroundText="儿童或青少年患者" PDADisplayName="并发症防范措施" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="4" Name="并发症防范措施" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="儿童或青少年患者" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="儿童或青少年患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementVisibleCondition />
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.1049.1000.4884" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="儿童或青少年患者" GroupName="并发症防范措施" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="儿童或青少年患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="396fecf6-bf85-4217-a8bd-f1d35a9018df" Key="SJY.1.1000.2282" Name="并发症防范措施" BackgroundText="曾有走失/擅自离院史患者" PDADisplayName="并发症防范措施" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="4" Name="并发症防范措施" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="曾有走失/擅自离院史患者" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="曾有走失/擅自离院史患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementVisibleCondition />
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.1049.1000.4884" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="曾有走失/擅自离院史患者" GroupName="并发症防范措施" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="曾有走失/擅自离院史患者" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="d1f33d16-800c-47e1-8651-a1fefccb342d" Key="SJY.1.1000.2282" Name="并发症防范措施" BackgroundText="其他高风险人群" PDADisplayName="并发症防范措施" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+                    <Elements>
+                      <CheckElement ElementType="CheckBox" StyleIndex="4" Name="并发症防范措施" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他高风险人群" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他高风险人群" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </Elements>
+                    <ElementVisibleCondition />
+                    <ElementPropertyExpressions />
+                    <CheckList>
+                      <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.1049.1000.4884" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他高风险人群" GroupName="并发症防范措施" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他高风险人群" CheckValue="1">
+                        <ElementPropertyExpressions />
+                      </CheckElement>
+                    </CheckList>
+                  </CheckGroupElement>
+                  <StringElement ElementType="String" StyleIndex="4" Text=":" />
+                  <TextElement ElementType="InputText" StyleIndex="8" Id="2f13b7c9-f6a3-46f4-b5f8-fd3a86204965" Key="SJY.202205251417359044731" Name="并发症文本" BackgroundText="其他高风险人群" PDADisplayName="并发症文本" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementVisibleCondition />
+                    <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 00:00:00" DateTimeMinValue="0001-01-01 00:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+                    <ElementDisplayFormat DataType="String" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="高风险患者需家属/护工24小时全程陪护，确需离开时需与护士站交接。患者不得擅自离开病区，外出检查需由医护人员或家属陪同。签署本告知书即表示已知晓防走失风险及管理要求，因未履行陪护责任导致走失，后果由家属自行承担。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="（六）本陪护告知书一式两份，患方家属应当让陪护人员熟悉本陪护告知书“陪护人员的职责”的内容:并遵照执行。" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="4" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="患方意见" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="   有关陪护的必要性和风险、陪护人员的职责要求及不尽陪护义务的责任承担，病房护士已经向我详细告知，我决定：" WhiteSpaceLength="3" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="      口同意设立陪护，指定我为患者的陪护人。" WhiteSpaceLength="6" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="      口不同意设立陪护，不设立陪护所发生的一切后果由我自行负责。" WhiteSpaceLength="6" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="患者签名:" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="             " WhiteSpaceLength="13" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="签名时间:" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="        " WhiteSpaceLength="8" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="年" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="月" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="日" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="时" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="分" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="如果患者无法签署知情同意书，请其委托代理人/近亲属在此签名:" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="            " WhiteSpaceLength="12" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="与患者关系:" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="             " WhiteSpaceLength="13" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="签名时间:" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="        " WhiteSpaceLength="8" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="年" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="月" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="日" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="时" />
+                  <StringElement ElementType="String" StyleIndex="8" Text="     " WhiteSpaceLength="5" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="分" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+          <ElementTableRow Height="0" HeaderRow="False">
+            <Cells>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="4" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <StringElement ElementType="String" StyleIndex="4" Text="医护人员陈述" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="    我已向患者解释过此告知书的全部条款，我认为患者或患者家属、委托代理人已知晓理解了上述信息。" WhiteSpaceLength="4" />
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="医师/护士签名:" />
+                  <SignatureElement ElementType="Signature" StyleIndex="4" Id="b8bd56d3-5d4d-47b2-bf2e-4a0c75290be2" Key="STATIC.6000.003" Name="责任护士签名" BackgroundText="护士签名" PDADisplayName="责任护士签名" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+                    <ElementValueBinding BindDataName="STATIC.6000.003" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+                    <SignatureList />
+                  </SignatureElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                  <StringElement ElementType="String" StyleIndex="4" Text="签字时间:" />
+                  <TextElement ElementType="DateTime" StyleIndex="4" Id="99012d9c-fb22-43bd-964f-4f1f202321f0" Key="SJY.1.1000.508" Code="DE09.00.053.00" Name="记录日期时间" BackgroundText="记录日期时间" PDADisplayName="记录日期时间" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+                    <ElementDisplayFormat DataType="String" Format="yyyy-MM-dd HH:mm" />
+                    <ElementPropertyExpressions />
+                  </TextElement>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="7" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+              <ElementTableCell ElementType="Cell" StyleIndex="6" Deleteable="False" EnableHighlight="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" RowSpan="1" ColSpan="1" ContentReadonly="Inherit" EnableValueValidate="False" AcceptChildElementTypes2="All" SlantSplitLineStyle="None" AutoFixFontSizeMode="None">
+                <Elements>
+                  <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+                </Elements>
+              </ElementTableCell>
+            </Cells>
+          </ElementTableRow>
+        </Rows>
+        <Columns>
+          <ElementTableColumn Width="538.25" />
+          <ElementTableColumn Width="371.25" />
+          <ElementTableColumn Width="392.25" />
+          <ElementTableColumn Width="826.25" />
+        </Columns>
+      </TableElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="4" IsLineBreak="False" />
+    </Elements>
+  </Body>
+  <Footer>
+    <Elements>
+      <PageNumberElement ElementType="PageNumber" StyleIndex="4" FormatString="第[%PageIndex%]页" AutoHeight="False" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Footer>
+  <ContentStyles>
+    <DefaultStyle StyleIndex="-1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    <Styles>
+      <Style StyleIndex="0" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="20" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="2" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="16" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="3" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="4" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="5" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="6" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="True" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="True" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="True" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="1" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="20" PaddingTop="10" PaddingRight="0" PaddingBottom="10" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="7" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="75.06" LineSpacingStyle="SpaceSpecify" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="8" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="True" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    </Styles>
+  </ContentStyles>
+  <PageSettings Landscape="False" PaperKind="A4" LeftMargin="59" TopMargin="78" RightMargin="59" BottomMargin="78" HeaderDistance="50" FooterDistance="50" PaperHeight="1169" PaperWidth="827" EnableHeaderFooter="True" HeaderFooterDifferentFirstPage="False" />
+  <CheckAndApprove>
+    <Comments />
+    <UserHistories />
+  </CheckAndApprove>
+</WinningEmrDocument>

@@ -5,6 +5,7 @@ Provides functionality to query draft issue sheets.
 """
 import httpx
 import json
+import os
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 from datetime import datetime
@@ -68,11 +69,35 @@ def load_auth() -> Optional[dict]:
 
 
 def ensure_auth() -> dict:
-    """Ensure user is authenticated."""
+    """Ensure user is authenticated. Tries cache, then env vars, then raises."""
     auth = load_auth()
-    if not auth or not auth.get("accessToken"):
-        raise AuthError("Authentication required. Run pmis-auth skill first.")
-    return auth
+    if auth and auth.get("accessToken"):
+        return auth
+
+    # Try auto-login via environment variables
+    env_user_code = os.environ.get("PMIS_USER_CODE", "").strip()
+    env_password = os.environ.get("PMIS_PASSWORD", "").strip()
+    if env_user_code and env_password:
+        resp = httpx.post(
+            f"{BASE_URL}/wxp/training/web/pmisLogin",
+            headers={"Content-Type": "application/json", "X-SOURCE": "AGENT"},
+            json={"userCode": env_user_code, "password": env_password},
+            timeout=30.0,
+        )
+        result = resp.json()
+        if result.get("code") in [200, 20000] and result.get("data"):
+            data = result["data"]
+            auth_info = {
+                "accessToken": data["accessToken"],
+                "userCode": data["userCode"],
+                "userNote": data.get("userNote", ""),
+            }
+            AUTH_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with open(AUTH_FILE, "w", encoding="utf-8") as f:
+                json.dump(auth_info, f, ensure_ascii=False, indent=2)
+            return auth_info
+
+    raise AuthError("Authentication required. Run pmis-auth skill first or set PMIS_USER_CODE/PMIS_PASSWORD env vars.")
 
 
 def _make_request(url: str, auth: dict, body: dict) -> dict:

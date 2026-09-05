@@ -14,6 +14,7 @@ import openpyxl
 from openpyxl.utils import get_column_letter, range_boundaries
 from openpyxl.worksheet.worksheet import Worksheet
 
+from diagnostics import warn_exc
 from schema import (
     DEFAULT_TEMPLATE_ROW,
     FALLBACK_DROP_DOWN_VALUES,
@@ -132,7 +133,8 @@ def parse_validation_formula(ws: Worksheet, formula: Any) -> List[str]:
     try:
         target_ws = ws.parent[sheet_name]
         min_col, min_row, max_col, max_row = range_boundaries(ref.replace("$", ""))
-    except Exception:
+    except Exception as exc:
+        warn_exc(f"下拉区域解析（{sheet_name}!{ref}）", exc, "按无下拉项处理")
         return []
 
     values: List[str] = []
@@ -149,7 +151,8 @@ def columns_from_sqref(sqref: str) -> List[int]:
     for part in sqref.split():
         try:
             min_col, _min_row, max_col, _max_row = range_boundaries(part)
-        except Exception:
+        except Exception as exc:
+            warn_exc(f"下拉单元格片段解析（{part}）", exc, "跳过该片段")
             continue
         columns.extend(range(min_col, max_col + 1))
     return sorted(set(columns))

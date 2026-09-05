@@ -8,6 +8,7 @@ import io
 import re
 from typing import Any, Dict, List, Optional
 
+from diagnostics import warn_exc
 from field_mapper import build_complete_record
 from optimizer import clean_description
 from schema import WorkbookSpec
@@ -146,8 +147,8 @@ def _parse_table(text: str) -> List[Dict[str, str]]:
                 if record:
                     records.append(record)
             return records
-    except Exception:
-        pass
+    except Exception as exc:
+        warn_exc("结构化块解析", exc, "回退到逐行解析")
 
     items: List[Dict[str, str]] = []
     for line in text.splitlines():

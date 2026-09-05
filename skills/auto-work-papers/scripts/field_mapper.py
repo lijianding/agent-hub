@@ -4,16 +4,18 @@ Field inference and record construction for implementation work papers.
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, datetime
 from difflib import SequenceMatcher
 from typing import Any, Dict, Iterable, List, Optional
 
 from schema import (
+    DATE_INPUT_FORMAT,
     DRAFT_TYPE_KEYWORDS,
     FALLBACK_DROP_DOWN_VALUES,
     IMPACT_KEYWORDS,
     MODULE_KEYWORDS,
     URGENCY_KEYWORDS,
+    URGENCY_OVERRIDE_KEYWORDS,
     WorkbookSpec,
     normalize_field_name,
 )
@@ -25,6 +27,37 @@ def _allowed(field: str, spec: Optional[WorkbookSpec] = None) -> List[str]:
         if values:
             return values
     return FALLBACK_DROP_DOWN_VALUES.get(field, [])
+
+
+def normalize_date(value: Any) -> str:
+    """把常见写法的日期统一成 `YYYY-MM-DD`，识别不了原样返回（空值返回空）。
+
+    支持：2026年9月3日、2026.08.04、2026/8/4、2026-8-4、20260804、date/datetime 对象，
+    以及带时分秒的写法（如 `2026-09-03 10:30:00`，截取日期部分）。
+    """
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        return value.strftime(DATE_INPUT_FORMAT)
+    if isinstance(value, date):
+        return value.strftime(DATE_INPUT_FORMAT)
+
+    text = str(value).strip()
+    if not text:
+        return ""
+
+    patterns = (
+        r"^(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?$",
+        r"^(\d{4})[.\-/年]\s*(\d{1,2})\s*[.\-/月]\s*(\d{1,2})\s*日?$",
+        r"^(\d{4})(\d{2})(\d{2})$",
+        # 带时分秒（末尾不锚定）：只取日期部分，时间信息对底稿无意义。
+        r"^(\d{4})[.\-/年]\s*(\d{1,2})\s*[.\-/月]\s*(\d{1,2})",
+    )
+    for pattern in patterns:
+        m = re.match(pattern, text)
+        if m:
+            return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return text
 
 
 def infer_module(text: str, spec: Optional[WorkbookSpec] = None, history_records: Optional[List[Dict[str, Any]]] = None) -> str:
@@ -90,17 +123,38 @@ def infer_impact(text: str, spec: Optional[WorkbookSpec] = None) -> str:
 
 def infer_urgency(text: str, spec: Optional[WorkbookSpec] = None) -> str:
     valid = _allowed("紧急度", spec)
+    result = ""
     for urgency, keywords in URGENCY_KEYWORDS.items():
         if urgency in valid and any(kw in text for kw in keywords):
-            return urgency
-    return "紧急" if "紧急" in valid else (valid[0] if valid else "")
+            result = urgency
+            break
+    if not result:
+        result = "紧急" if "紧急" in valid else (valid[0] if valid else "")
+
+    # 资金/医保/合规链路不降级：措辞里带"报表""统计"等排期信号也不算一般
+    if result == "一般" and "紧急" in valid:
+        if any(kw in (text or "") for kw in URGENCY_OVERRIDE_KEYWORDS):
+            result = "紧急"
+    return result
 
 
-def infer_priority(impact: str, urgency: str, spec: Optional[WorkbookSpec] = None) -> str:
+def infer_priority(impact: str, urgency: str, spec: Optional[WorkbookSpec] = None,
+                   draft_type: str = "") -> str:
+    """影响度+紧急度推导优先级，系统功能异常会额外抬升。
+
+    规则：
+      - 高 + 危急              -> A级
+      - 高 或 危急              -> B级
+      - 紧急(=非危急) + 系统BUG类  -> B级（系统实时功能坏了，优先处理；等同高/危急处理）
+      - 低 + 一般              -> D级
+      - 其余                   -> C级
+    """
     valid = _allowed("优先级别", spec)
     if impact == "高" and urgency == "危急" and "A级" in valid:
         return "A级"
     if (impact == "高" or urgency == "危急") and "B级" in valid:
+        return "B级"
+    if urgency == "紧急" and draft_type == "系统BUG类" and "B级" in valid:
         return "B级"
     if impact == "低" and urgency == "一般" and "D级" in valid:
         return "D级"
@@ -151,12 +205,13 @@ def auto_infer_fields(
     module = infer_module(text, spec, history_records)
     impact = infer_impact(text, spec)
     urgency = infer_urgency(text, spec)
+    draft_type = infer_draft_type(text, spec, history_records)
     return {
         "系统/模块": module,
-        "底稿类型": infer_draft_type(text, spec, history_records),
+        "底稿类型": draft_type,
         "影响度": impact,
         "紧急度": urgency,
-        "优先级别": infer_priority(impact, urgency, spec),
+        "优先级别": infer_priority(impact, urgency, spec, draft_type),
     }
 
 
@@ -177,6 +232,7 @@ def build_complete_record(
     change_date: str = "",
     actual_date: str = "",
     solution: str = "",
+    ai_suggestion: str = "",
     screenshot: str = "",
     spec: Optional[WorkbookSpec] = None,
     history_records: Optional[List[Dict[str, Any]]] = None,
@@ -186,15 +242,21 @@ def build_complete_record(
     impact = coerce_dropdown_value("影响度", impact, spec) or inferred.get("影响度", "")
     urgency = coerce_dropdown_value("紧急度", urgency, spec) or inferred.get("紧急度", "")
     draft_type = coerce_dropdown_value("底稿类型", draft_type, spec) or inferred.get("底稿类型", "")
-    priority = coerce_dropdown_value("优先级别", priority, spec) or infer_priority(impact, urgency, spec)
+    priority = coerce_dropdown_value("优先级别", priority, spec) or infer_priority(impact, urgency, spec, draft_type)
     draft_status = coerce_dropdown_value("底稿状态", draft_status, spec) or draft_status
-    proposed_date = proposed_date or date.today().strftime("%Y\\%m\\%d")
+    # 日期统一成 YYYY-MM-DD（兼容 2026年9月3日 / 2026.08.04 / 2026/8/4 等写法）
+    # 提出日期未显式提供时默认当天
+    proposed_date = normalize_date(proposed_date) or date.today().strftime(DATE_INPUT_FORMAT)
+    plan_date = normalize_date(plan_date)
+    change_date = normalize_date(change_date)
+    actual_date = normalize_date(actual_date)
 
     return {
         "序号": None,
         "tfs需求号": tfs_id,
         "系统/模块": module,
         "问题描述": title,
+        "AI建议": ai_suggestion,
         "影响度": impact,
         "紧急度": urgency,
         "优先级别": priority,
@@ -245,4 +307,3 @@ def _similar_history_value(text: str, records: List[Dict[str, Any]], field: str,
             best_score = score
             best_value = value
     return best_value if best_score >= 0.66 else ""
-

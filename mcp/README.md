@@ -1,70 +1,31 @@
 # Agent Hub MCP 配置
 
-本目录包含 WinCode 程序的 MCP 服务器配置和技能管理。
+> 本文件由 `scripts/build-agent-index.py` 根据 `registry/mcp.manifest.json` 自动生成，请勿手工维护服务清单。
 
-## 目录结构
+- MCP count: `10`
+- Source of truth: `registry/mcp.manifest.json`
 
-```
-/Users/mac/agent-hub/mcp/
-├── mcp-config.json          # MCP 服务器总配置
-├── wincode/                 # WinCode 内置 MCP 服务
-│   └── online-docs-reader/  # 在线文档读取服务
-├── gstack-main/             # GStack MCP 服务
-├── superpowers-main/        # Superpowers MCP 服务
-└── WeFlow-main/             # WeFlow MCP 服务
-```
+## MCP 服务器
 
-## MCP 服务器列表
+| 名称 | 传输方式 | 命令或 URL | 凭据来源 |
+| --- | --- | --- | --- |
+| `5xChat2SQL` | `stdio` | `python3 ${AGENT_HUB_HOME}/mcp/5xChat2SQL/mcp-wrapper/mcp_server.py` | `-` |
+| `context7` | `stdio` | `npx -y @upstash/context7-mcp@4.0.1` | `-` |
+| `filesystem` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/packages/server-filesystem/node_modules/@modelcontextprotocol/server-f...` | `-` |
+| `open-websearch` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/open-websearch/node_modules/open-websearch/build/index.js` | `-` |
+| `playwright` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/packages/playwright-mcp/node_modules/@playwright/mcp/cli.js --headless` | `-` |
+| `PMIS-MCP` | `stdio` | `python3 ${AGENT_HUB_HOME}/mcp/pmis/pmis_mcp_remote.py` | `disabled` |
+| `tfs2018` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/tfs2018/dist/index.js` | `TFS_PAT` |
+| `wiki-mcp` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/wiki-mcp/dist/index.js` | `CONFLUENCE_TOKEN` |
+| `wincode-api` | `stdio` | `node ${AGENT_HUB_HOME}/mcp/wincode-api/mcp-server.js` | `WINCODE_API_KEY` |
+| `winmatrix` | `streamable-http` | `https://winmatrix.winning.com.cn/winmatrix/mcp` | `-` |
 
-| 名称 | 类型 | 描述 | 路径 |
-|------|------|------|------|
-| filesystem | stdio | 文件系统访问 | npx @modelcontextprotocol/server-filesystem |
-| open-websearch | stdio | 网络搜索 | WinCode 内置插件 |
-| tfs2018 | stdio | TFS 工作项集成 | WinCode 内置插件 |
-| chrome-devtools | stdio | Chrome DevTools | WinCode 内置插件 |
-| fetch | stdio | HTTP 请求 | npx @modelcontextprotocol/server-fetch |
-| online-docs-reader | stdio | 在线文档读取 | agent-hub/mcp/wincode |
-| 事件单明细查询 | http | 远程 MCP | https://weberp.winning.com.cn |
-| 查询工作底稿信息 | http | 远程 MCP | https://weberp.winning.com.cn |
-
-## 技能配置
-
-默认技能路径: `/Users/mac/agent-hub/skills`
-
-可用技能数量: 90+ 个
-
-## 使用方式
-
-### 1. 直接引用配置
-
-在项目 `.claude/settings.json` 中引用此配置:
-
-```json
-{
-  "mcpServers": {
-    "online-docs-reader": {
-      "command": "node",
-      "args": ["/Users/mac/agent-hub/mcp/wincode/online-docs-reader/mcp-server.js"]
-    }
-  }
-}
-```
-
-### 2. 环境变量配置
-
-需要配置以下环境变量:
-
-- `TFS_PAT`: TFS 个人访问令牌
-- `MCP_HTTP_TOKEN`: HTTP MCP 认证令牌 (JWT)
-
-### 3. 技能加载
-
-技能通过符号链接加载到项目:
+## 维护流程
 
 ```bash
-ln -sf /Users/mac/agent-hub/skills/<skill-name> /path/to/project/.claude/skills/<skill-name>
+python3 scripts/validate-agent-hub.py
+python3 scripts/build-agent-index.py
+agent-hub-sync
 ```
 
-## 更新日期
-
-2026-05-24
+Manifest 中只允许引用环境变量保存凭据；filesystem 根目录、命令路径、重复服务和版本固定规则由验证脚本检查。

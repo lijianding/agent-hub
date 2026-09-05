@@ -1,31 +1,30 @@
 # KDocs CLI Integration
 
-Use this note when the user wants `auto-work-papers` to write reviewed records into 金山云文档.
+Use this note when `auto-work-papers` writes reviewed records into 金山云文档.
 
 ## Preferred Path
 
-1. Install `kdocs-cli` with `bash /Users/mac/Downloads/kdocs/scripts/setup.sh`.
-2. Authenticate with `kdocs-cli auth login` or `kdocs-cli auth set-token "<token>"`.
-3. In the web UI, choose `云端共享文档` -> `金山文档` -> `KDocs CLI（推荐）`.
-4. Fill `file_id` and one of `sheet_id`, `sheet_name`, or `sheet_idx`.
-5. Keep `preview_only` enabled for the first run, then send once the preview looks correct.
+1. Install `kdocs-cli`.
+2. Authenticate with `kdocs-cli auth login` or `kdocs-cli auth set-token`.
+3. Add the project document URL to `config/projects.json`.
+4. Run `scripts/cli.py memo/add/ingest` with `--project` or rely on `default_project`.
 
 ## Config Mapping
 
-- `file_id`: KDocs file id used by `sheet.*` APIs.
-- `sheet_id`: exact worksheet id, highest priority.
-- `sheet_name`: human-friendly fallback when `sheet_id` is unknown.
-- `sheet_idx`: zero-based worksheet index fallback.
-- `start_row`: zero-based row offset in KDocs API terms. Default `1` means writing from the second row, which fits a sheet whose first row already contains headers.
-- `start_col`: zero-based column offset. Default `0` means the first column.
+- `document_url`: KDocs shared link, such as `https://www.kdocs.cn/l/xxxx`.
+- `file_id`: optional direct KDocs file id.
+- `sheet_name`: worksheet name, default `工作底稿`.
+- `sheet_id`: optional exact worksheet id, highest priority when provided through CLI.
+- `sheet_idx`: optional zero-based worksheet index fallback.
 
 ## What the Bridge Does
 
 - Runs `kdocs-cli auth status` and requires authenticated keychain state.
-- Calls `sheet get-sheets-info` to resolve the target worksheet.
-- Calls `sheet update-range-data` with `opType=formula` for each cell.
-- Calls `sheet get-range-data` on the written range to verify the result.
+- Resolves `file_id` from the shared link when needed.
+- Reads worksheet headers, dropdown rules, date columns and existing records.
+- Writes rows one by one with values and data-row formatting.
+- Calls `sheet get-range-data` after each row to verify the result.
 
-## When To Fall Back
+## Notes
 
-Use the legacy OpenAPI HTTP mode only when the user specifically wants to provide `access_token` and endpoint templates manually, or when `kdocs-cli` is unavailable in the environment.
+Do not write tokens into configs or docs. Credentials should stay in the system keychain managed by `kdocs-cli`.

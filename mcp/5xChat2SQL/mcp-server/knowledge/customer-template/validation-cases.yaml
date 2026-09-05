@@ -1,0 +1,7 @@
+validation_cases:
+  - name: basic-connection
+    sql: "SELECT 1 AS connected"
+    expected: "connected = 1"
+  - name: object-definition
+    sql: "SELECT 1 AS definition_available"
+    expected: "definition_available = 1"

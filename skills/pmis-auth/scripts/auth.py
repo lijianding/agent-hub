@@ -5,6 +5,7 @@ Provides authentication functionality for PMIS system.
 """
 import httpx
 import json
+import os
 from pathlib import Path
 from datetime import datetime, timezone
 from typing import Optional
@@ -103,19 +104,32 @@ def pmis_login(user_code: str, password: str) -> dict:
 
 def ensure_authenticated() -> dict:
     """
-    Ensure user is authenticated. Load from cache or prompt for login.
-    
+    Ensure user is authenticated. Load from cache, env vars, or prompt for login.
+
+    Priority:
+    1. Cached auth file (~/.draft-manager/auth.json)
+    2. Environment variables (PMIS_USER_CODE + PMIS_PASSWORD)
+    3. Manual input (工号/密码)
+
     Returns:
         Authentication data dict
-        
+
     Raises:
         Exception: If authentication fails
     """
     auth = load_auth()
-    
+
     if auth and auth.get("accessToken"):
         return auth
-    
+
+    # Try environment variables
+    env_user_code = os.environ.get("PMIS_USER_CODE", "").strip()
+    env_password = os.environ.get("PMIS_PASSWORD", "").strip()
+
+    if env_user_code and env_password:
+        return pmis_login(env_user_code, env_password)
+
+    # Fallback to manual input
     print("\n" + "=" * 60)
     print("PMIS 系统认证")
     print("=" * 60)
@@ -123,27 +137,28 @@ def ensure_authenticated() -> dict:
     print("示例：10909/mypassword")
     print("")
     print("注意：密码不会被存储，仅用于本次认证。")
+    print("提示：可设置环境变量 PMIS_USER_CODE / PMIS_PASSWORD 跳过手动输入。")
     print("=" * 60)
-    
+
     try:
         user_input = input("请输入：").strip()
     except (EOFError, KeyboardInterrupt):
         print("\n已取消")
         raise Exception("Authentication cancelled")
-    
+
     if "/" not in user_input:
         raise Exception("格式错误，请使用 工号/密码 格式输入")
-    
+
     parts = user_input.split("/", 1)
     if len(parts) != 2:
         raise Exception("格式错误，请使用 工号/密码 格式输入")
-    
+
     user_code = parts[0].strip()
     password = parts[1].strip()
-    
+
     if not user_code or not password:
         raise Exception("工号和密码不能为空")
-    
+
     return pmis_login(user_code, password)
 
 

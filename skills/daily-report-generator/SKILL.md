@@ -12,11 +12,11 @@ description: 从工作日志、任务列表、腾讯文档、金山文档、TFS 
 1. **确定范围**：日期、人员、团队、项目、报告受众、数据来源和输出目录。日期缺失则使用今天。人员缺失则优先关注当前用户相关任务。
 2. **加载配置**：
    - 默认配置文件：`references/config.example.json`
-   - 配置项包括：汇报人信息、输出目录、腾讯文档地址、金山文档地址、事件单 MCP 元数据
+   - 配置项包括：汇报人信息、输出目录、腾讯文档列表、金山文档列表、事件单 MCP 元数据
    - 禁止在配置文件中存放 token、cookie、密码或私有端点密钥
 3. **采集数据**（仅从配置的数据源采集，不查询其他来源）：
-   - **腾讯文档**：使用配置的文档地址，通过 opendoc 解析表格数据，并用 `globalPadId` 调用 `/dop-api/get/sheet` 补齐分页块。读取表头信息，默认按"实际解决日期"字段筛选当日数据
-   - **金山文档/WPS**：使用配置的文档地址和 kdocs-cli 读取数据
+   - **腾讯文档**：遍历 `tencent_docs[]` 中 `enabled=true` 的文档，通过 opendoc 解析表格数据，并用 `globalPadId` 调用 `/dop-api/get/sheet` 补齐分页块。读取表头信息，默认按"实际解决日期"字段筛选当日数据
+   - **金山文档/WPS**：遍历 `kingsoft_docs[]` 中 `enabled=true` 的文档，使用配置的文档地址和 kdocs-cli 读取数据
    - **事件单 MCP / TFS MCP**：使用配置的 MCP 服务/工具/查询元数据
    - **手动输入**：解析粘贴的工作记录、会议笔记、Markdown 表格等
    - **命令行脚本**：使用 `scripts/source_fetcher.py` 或 `generate_daily_report.py --fetch-sources` 读取配置的数据源
@@ -46,7 +46,7 @@ description: 从工作日志、任务列表、腾讯文档、金山文档、TFS 
 
 ## 数据源处理规则
 
-- 只查询 skills 配置中指定的数据源（`tencent_docs`、`kingsoft_docs`、`ticket_mcp`），不查询其他信息
+- 只查询 skills 配置中启用的数据源（`tencent_docs[]`、`kingsoft_docs[]`、`ticket_mcp`），不查询其他信息；腾讯文档与金山文档不区分主要/备用，均按配置顺序读取
 - 不要编造任务事实、产出、ID、链接、负责人或完成结果
 - 如果某个数据源不可用、无法访问或权限受限，在报告中说明限制并继续使用可用数据
 - 不要在报告文件中写入密钥、token、cookie、内部端点详情或凭证
@@ -110,12 +110,14 @@ python3 scripts/generate_daily_report.py --config ./daily-report.config.json --f
 | `output.directory` | 日报输出目录 | `/Users/mac/WinCode/output` |
 | `output.path` | 日报输出路径（优先于 `output.directory`） | `/Users/mac/WinCode/output` |
 | `output.formats` | 输出文件格式 | `["md", "html"]` |
-| `tencent_docs.enabled` | 是否启用腾讯文档数据源 | `true` |
-| `tencent_docs.url` | 腾讯文档表格地址 | 工作日志表格 |
-| `tencent_docs.date_field` | 查询日期字段，默认按实际解决日期 | `actual_date` |
-| `tencent_docs.page_size` | 腾讯文档分页起始步长 | `60` |
-| `tencent_docs.max_rows` | 腾讯文档最大扫描行数 | `600` |
-| `kingsoft_docs.enabled` | 是否启用金山文档数据源 | `false` |
+| `tencent_docs[]` | 腾讯文档数据源列表，可配置多个 | 列表 |
+| `tencent_docs[].enabled` | 是否读取当前腾讯文档 | `true/false` |
+| `tencent_docs[].url` | 腾讯文档表格地址 | 工作日志表格 |
+| `tencent_docs[].date_field` | 查询日期字段，默认按实际解决日期 | `actual_date` |
+| `tencent_docs[].page_size` | 腾讯文档分页起始步长 | `60` |
+| `tencent_docs[].max_rows` | 腾讯文档最大扫描行数 | `600` |
+| `kingsoft_docs[]` | 金山文档数据源列表，可配置多个 | 列表 |
+| `kingsoft_docs[].enabled` | 是否读取当前金山文档 | `true/false` |
 | `ticket_mcp.enabled` | 是否启用事件单 MCP 数据源 | `false` |
 
 ## 数据查询规则
@@ -124,7 +126,7 @@ python3 scripts/generate_daily_report.py --config ./daily-report.config.json --f
 - **已完成判定**：底稿状态为"已完成"或"已关闭"
 - **明日计划**：根据"计划解决日期"（`plan_date`）生成，已完成任务不列入计划
 - **重点任务**：优先级别为 A 或 S，或影响度为"高"
-- **数据源**：只查询 skills 配置中指定的数据源（`tencent_docs`、`kingsoft_docs`、`ticket_mcp`）
+- **数据源**：只查询 skills 配置中启用的数据源（`tencent_docs[]`、`kingsoft_docs[]`、`ticket_mcp`），腾讯文档和金山文档同时读取，不区分主要/备用
 - **腾讯文档排查**：如果浏览器可见行数大于脚本读取结果，检查 `tab` 是否指向正确 sheet、行是否被筛选/隐藏、是否需要登录态、日期是否为公式或序列值；脚本不会读取配置 URL 之外的数据。
 
 ## 输出文件路径结构

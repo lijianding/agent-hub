@@ -1,0 +1,9 @@
+# 仅记录逻辑数据库角色，不填写地址、端口、账号或密码。
+databases:
+  - name: THIS4
+    role: HIS
+    source: customer-database
+  - name: CIS
+    role: CIS
+    source: customer-database
+connection_config: external-secret-or-environment

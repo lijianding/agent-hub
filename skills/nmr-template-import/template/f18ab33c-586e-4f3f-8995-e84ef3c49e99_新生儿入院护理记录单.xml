@@ -1,0 +1,1291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NmrDocTemplet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Bldm>f18ab33c-586e-4f3f-8995-e84ef3c49e99</Bldm>
+  <Bljhm>XjfasSbooaTIGOMby6+nGTOhqcWcIEOfJ5WJCCZaMV29RA+2vufCxg==</Bljhm>
+  <Sfyg>false</Sfyg>
+  <Sfxz>true</Sfxz>
+  <Sfsc>true</Sfsc>
+  <Name>新生儿入院护理记录单</Name>
+  <Fldm>6</Fldm>
+  <Flmc />
+  <Jlzt>1</Jlzt>
+  <Pxxh>0</Pxxh>
+  <Cjsj>2023032314:23:52</Cjsj>
+  <Sxcs>0</Sxcs>
+  <Sfbzbm>false</Sfbzbm>
+  <BLLX>0</BLLX>
+  <MXHS>0</MXHS>
+</NmrDocTemplet>
+/**************************************************/
+<WinningEmrDocument>
+  <DocumentInfo />
+  <Header>
+    <Elements>
+      <TextElement ElementType="InputText" StyleIndex="0" Id="42f59973-9d48-48b2-b8ac-5f7488dd48f8" Key="STATIC.0001" Name="当前医院名称" BackgroundText="当前医院名称" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0001" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="1" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="2" Text="新生儿入院护理评估记录单" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Header>
+  <Body>
+    <Elements>
+      <StringElement ElementType="String" StyleIndex="4" Text="姓名：" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="f1c9057c-dc9e-424a-96c2-cec81f76b77e" Key="STATIC.0026" Name="姓名" BackgroundText="姓名" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0026" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 性别：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="35811c42-49a4-49bc-a86b-c9ae951769e8" Key="STATIC.0027" Name="性别" BackgroundText="性别" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0027" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 年龄：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="38688de0-3531-457f-bd25-8d350affe722" Key="STATIC.0028" Name="年龄" BackgroundText="年龄" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0028" BindDataType="SystemData" AutoUpdate="True" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 科室：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="e6aebebd-2102-43ae-9f07-d49091ecb10d" Key="STATIC.0014" Name="科室" BackgroundText="科室" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0014" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 床号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="db2c9792-e908-4482-b9be-4eb3f83e94c7" Key="STATIC.0019" Name="床号" BackgroundText="床号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0019" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 住院号：" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="4" Id="707c9ac7-f732-4a32-bab3-80a19335c5bb" Key="STATIC.0021" Name="住院号" BackgroundText="住院号" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0021" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="一、一般资料" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="入院时间：" />
+      <TextElement ElementType="DateTime" StyleIndex="7" Id="c2840518-a16d-498e-8ed2-c87af355e827" Key="STATIC.0065" Name="入区时间" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="500" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0065" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDisplayFormat DataType="String" Format="yyyy-MM-dd HH:mm" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="入院诊断：" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="6ea56a3c-2a3c-46d9-a3e4-3ea255cd5e9f" Key="STATIC.0086" Name="入院诊断" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1000" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0086" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="入院方式：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="c5b58304-2c08-4b12-ad76-8b1a927ccbb3" Key="SJY.1.1000.39" Code="无" Name="入院方式" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="保暖箱" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="保暖箱" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.201.1000.1500" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="保暖箱" GroupName="入院方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="保暖箱" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="cbff897a-4391-45ac-a2bc-6c210775693d" Key="SJY.1.1000.1342" Name="入院方式1" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="平诊" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="平诊" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="急诊" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="急诊" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="本院转入" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="本院转入" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="院外转入" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="院外转入" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.812.1000.3793" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="平诊" GroupName="入院方式1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="平诊" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.812.1000.3794" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="急诊" GroupName="入院方式1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="急诊" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.812.1000.3795" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="本院转入" GroupName="入院方式1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="本院转入" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.812.1000.3796" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="院外转入" GroupName="入院方式1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="院外转入" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="医疗费用支付方式：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="307fb6b1-5d7c-48ae-b60d-168ad84eeac9" Key="SJY.1.1000.972" Name="支付方式" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="自费" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="自费" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="职工医保" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="职工医保" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="公费医疗" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="公费医疗" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="社保" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="社保" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.224.1000.968" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="自费" GroupName="支付方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="自费" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.224.1000.969" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="职工医保" GroupName="支付方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="职工医保" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.224.1000.974" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="公费医疗" GroupName="支付方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="公费医疗" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.224.1000.971" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="社保" GroupName="支付方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="社保" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.224.1000.973" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="支付方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="联系人：" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="65d11856-70ca-4a39-8600-033a3544e896" Key="STATIC.0040" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="300" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0040" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="  " WhiteSpaceLength="2" />
+      <StringElement ElementType="String" StyleIndex="5" Text="与患者关系：" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="1fabb65a-d8f0-47aa-939e-5b61f9e7d3b0" Key="STATIC.0037" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="250" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0037" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="   " WhiteSpaceLength="3" />
+      <StringElement ElementType="String" StyleIndex="5" Text="联系电话：" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="569d11b0-a448-4add-958c-e471cd483426" Key="STATIC.0036" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="500" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0036" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="联系地址：" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="70c4cccd-c7ee-44ae-a6f6-5e7939278efd" Key="STATIC.0035" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="1000" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0035" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="既往史：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="7f31cc2e-520f-4f2f-aefe-6440fd02ee7a" Key="SJY.1.1000.621" Name="既往史标志" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不清楚" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不清楚" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.487.1000.3871" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不清楚" GroupName="既往史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不清楚" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.487.1000.2606" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="既往史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.487.1000.2607" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="既往史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="45c5ba8c-67ae-48dc-9db8-1fdf6e8b6459" Name="既往史标志:visible" BackgroundText="既往史标志:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="9" Id="01caa06e-e4cf-45b2-9afd-99b6a60ed6b2" Key="SJY.1.1000.886" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="300" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([7f31cc2e-520f-4f2f-aefe-6440fd02ee7a]=='有','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <StringElement ElementType="String" StyleIndex="5" Text="过敏史：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="b6ea2417-a136-4e2f-8dec-99ecf03ab0e9" Key="SJY.1.1000.315" Code="DE02.10.023.00" Name="过敏史标志" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不清楚" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不清楚" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.222.1000.1512" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不清楚" GroupName="过敏史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不清楚" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.222.1000.963" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="过敏史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.222.1000.962" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="过敏史标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="b43e2e45-89bf-43d6-9a52-4cdd882aa700" Name="过敏史标志:visible" BackgroundText="过敏史标志:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="9" Id="9f8f2517-9e78-4071-91ae-4c94e0025c59" Key="SJY.1.1000.904" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="400" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([b6ea2417-a136-4e2f-8dec-99ecf03ab0e9]=='有','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="二、护理评估" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="生命体征：T：" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="6161d181-44c4-41bf-9604-f780b50cca88" Key="STATIC.5000.0101" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.5000.0101" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="42" MinValue="35" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###.#" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="℃   " />
+      <StringElement ElementType="String" StyleIndex="5" Text="P:" />
+      <StringElement ElementType="String" StyleIndex="4" Text=" " WhiteSpaceLength="1" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="08e9cf0d-a6fd-4d58-a8e7-2c9d44145c7e" Key="STATIC.5000.0201" Name="  " BackgroundText="  " Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="110" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.5000.0201" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="200" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="次/min   " />
+      <StringElement ElementType="String" StyleIndex="5" Text="R:" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="3957c538-9d2d-4dbb-8f08-ac3b9b3fbe13" Key="STATIC.5000.0301" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.5000.0301" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 次/min  " WhiteSpaceLength="1" />
+      <StringElement ElementType="String" StyleIndex="5" Text=" BP:" WhiteSpaceLength="1" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="13a9ccba-9d95-4cde-8fa4-c541daa1a8c5" Key="STATIC.5000.0401" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="250" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.5000.0401" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="   体重：" WhiteSpaceLength="3" />
+      <TextElement ElementType="InputText" StyleIndex="7" Id="77859705-e9b5-45c3-832c-be40bb4177e7" Key="STATIC.0083" Name=" " BackgroundText=" " Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.0083" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="String" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="g" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="意识状态：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="a8b66aeb-0be2-4602-80c6-8b2fa146c2ee" Key="SJY.1.1000.103" Code="无" Name="意识状态" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="清醒" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="清醒" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嗜睡" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嗜睡" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="意识模糊" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="意识模糊" CheckValue="14">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="昏睡" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="昏睡" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅昏迷" CheckValue="8">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="中昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="中昏迷" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="深昏迷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="深昏迷" CheckValue="16">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.343" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="清醒" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="清醒" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.342" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嗜睡" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嗜睡" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.1708" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="意识模糊" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="意识模糊" CheckValue="14">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.742" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="昏睡" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="昏睡" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.743" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅昏迷" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅昏迷" CheckValue="8">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.744" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="中昏迷" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="中昏迷" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.74.1000.1706" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="深昏迷" GroupName="意识状态" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="深昏迷" CheckValue="16">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="呼吸方式：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="9b49a414-bf79-4b3e-b90c-bbfc9dac32ed" Key="SJY.1.1000.414" Name="呼吸方式" Deleteable="False" EnableHighlight="False" VisibleExpressions="Male" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Id="ZYMX.ZY.1000.443.1000.2369" Name="自主呼吸" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="自主呼吸" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="自主呼吸" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Id="ZYMX.ZY.1000.443.1000.2370" Name="辅助呼吸" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="辅助呼吸" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="辅助呼吸" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.443.1000.2369" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="自主呼吸" GroupName="呼吸方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="自主呼吸" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.443.1000.2370" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="辅助呼吸" GroupName="呼吸方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="辅助呼吸" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="呼吸情况：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="13ad43a4-7f79-4319-8268-123d24c872d8" Key="SJY.2.1000.431" Code="无" Name="呼吸情况" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="规则" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="规则" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅促" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅促" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="急促" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="急促" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="鼻翼扇动" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="鼻翼扇动" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="微弱" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="微弱" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="呼吸受限" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="呼吸受限" CheckValue="8">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="暂停" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="暂停" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.1467" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="规则" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="规则" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.3176" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="浅促" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="浅促" CheckValue="7">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.1465" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="急促" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="急促" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.1468" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="鼻翼扇动" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="鼻翼扇动" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.1466" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="微弱" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="微弱" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.3177" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="呼吸受限" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="呼吸受限" CheckValue="8">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.1463" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="暂停" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="暂停" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.315.1000.3178" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="呼吸情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="小    便：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="350c1ab7-80c2-46e5-a841-1bf26083ec67" Key="SJY.1.1000.383" Code="无" Name="小便性状" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未解" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.282.1000.1211" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="小便性状" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.282.1000.1538" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未解" GroupName="小便性状" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未解" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.282.1000.1539" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" GroupName="小便性状" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="9b888d06-a67c-4ed9-8b73-b58520a9fe1b" Name="小便性状:visible" BackgroundText="小便性状:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <DropdownElement ElementType="DropDownList" StyleIndex="9" Id="a66e1230-215c-4348-ae78-ba518ff460fc" Key="SJY.1.1000.964" Name="异常尿" Deleteable="True" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="190" Alignment="0" DataType="0" UserEditable="True" ListValueSeparatorChar="、" DynamicSource="False" SelectMode="Multi" HaveOrNot="False" AllowAdd="False">
+            <Items>
+              <Item Text="尿频" Value="1" Code="ZYMX.ZY.1000.669.1000.3321" DisplayName="尿频" Selected="False" AllowEdit="False" />
+              <Item Text="尿急" Value="2" Code="ZYMX.ZY.1000.669.1000.3322" DisplayName="尿急" Selected="False" AllowEdit="False" />
+              <Item Text="尿痛" Value="3" Code="ZYMX.ZY.1000.669.1000.3323" DisplayName="尿痛" Selected="False" AllowEdit="False" />
+              <Item Text="少尿" Value="4" Code="ZYMX.ZY.1000.669.1000.3324" DisplayName="少尿" Selected="False" AllowEdit="False" />
+              <Item Text="无尿" Value="5" Code="ZYMX.ZY.1000.669.1000.3325" DisplayName="无尿" Selected="False" AllowEdit="False" />
+              <Item Text="尿潴留" Value="6" Code="ZYMX.ZY.1000.669.1000.3326" DisplayName="尿潴留" Selected="False" AllowEdit="False" />
+              <Item Text="血尿" Value="7" Code="ZYMX.ZY.1000.669.1000.3327" DisplayName="血尿" Selected="False" AllowEdit="False" />
+              <Item Text="蛋白尿" Value="8" Code="ZYMX.ZY.1000.669.1000.3328" DisplayName="蛋白尿" Selected="False" AllowEdit="False" />
+              <Item Text="留置导尿" Value="9" Code="ZYMX.ZY.1000.669.1000.3329" DisplayName="留置导尿" Selected="False" AllowEdit="False" />
+              <Item Text="其他" Value="10" Code="ZYMX.ZY.1000.669.1000.3330" DisplayName="其他" Selected="False" AllowEdit="False" />
+            </Items>
+            <ElementPropertyExpressions />
+          </DropdownElement>
+          <StringElement ElementType="String" StyleIndex="8" Text="  " WhiteSpaceLength="2" />
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([350c1ab7-80c2-46e5-a841-1bf26083ec67]=='异常','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" " WhiteSpaceLength="1" />
+      <StringElement ElementType="String" StyleIndex="5" Text="大    便：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="4de3c8c1-943a-462a-9107-501bed67996f" Key="SJY.1.1000.962" Name="大便" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未排便" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未排便" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.668.1000.3319" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="大便" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.668.1000.3318" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未排便" GroupName="大便" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未排便" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.668.1000.3320" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" GroupName="大便" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="0da6ddc4-5ecc-453b-9c1c-fe8b96c8849b" Name="大便:visible" BackgroundText="大便:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <DropdownElement ElementType="DropDownList" StyleIndex="9" Id="0ddf8646-031e-4a35-8d84-2fca0b9eabe7" Key="SJY.1.1000.450" Code="无" Name="异常便" Deleteable="True" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="180" Alignment="0" DataType="0" UserEditable="True" ListValueSeparatorChar="、" DynamicSource="False" SelectMode="Single" HaveOrNot="False" AllowAdd="False">
+            <Items>
+              <Item Text="稀水样便" Value="3" Code="ZYMX.ZY.1000.50.1000.1544" DisplayName="稀水样便" Selected="False" AllowEdit="False" />
+              <Item Text="软便" Value="4" Code="ZYMX.ZY.1000.50.1000.1545" DisplayName="软便" Selected="False" AllowEdit="False" />
+              <Item Text="糊状便" Value="5" Code="ZYMX.ZY.1000.50.1000.1546" DisplayName="糊状便" Selected="False" AllowEdit="False" />
+              <Item Text="蛋花汤样便" Value="6" Code="ZYMX.ZY.1000.50.1000.1547" DisplayName="蛋花汤样便" Selected="False" AllowEdit="False" />
+              <Item Text="水样便" Value="7" Code="ZYMX.ZY.1000.50.1000.1548" DisplayName="水样便" Selected="False" AllowEdit="False" />
+              <Item Text="陶土样便" Value="8" Code="ZYMX.ZY.1000.50.1000.1549" DisplayName="陶土样便" Selected="False" AllowEdit="False" />
+              <Item Text="果酱样便" Value="9" Code="ZYMX.ZY.1000.50.1000.1550" DisplayName="果酱样便" Selected="False" AllowEdit="False" />
+              <Item Text="柏油样便" Value="10" Code="ZYMX.ZY.1000.50.1000.1551" DisplayName="柏油样便" Selected="False" AllowEdit="False" />
+              <Item Text="其他" Value="11" Code="ZYMX.ZY.1000.50.1000.1552" DisplayName="其他" Selected="False" AllowEdit="False" />
+            </Items>
+            <ElementPropertyExpressions />
+          </DropdownElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([4de3c8c1-943a-462a-9107-501bed67996f]=='异常','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="喂养方式：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="75e6b844-5bd9-41f2-822d-ef4459cbc63d" Key="SJY.1.1000.513" Code="DE06.00.116.00" Name="喂养方式" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="母乳" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="母乳" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="配方奶" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="配方奶" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="幼儿饭" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="幼儿饭" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="早产儿奶" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="早产儿奶" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.356.1000.1709" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="母乳" GroupName="喂养方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="母乳" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.356.1000.1710" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="配方奶" GroupName="喂养方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="配方奶" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.356.1000.1711" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="幼儿饭" GroupName="喂养方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="幼儿饭" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.356.1000.1712" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="早产儿奶" GroupName="喂养方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="早产儿奶" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.356.1000.1713" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="喂养方式" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="哭    声：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="4a30cdfa-3979-4a58-9c39-aa30a7a1d740" Key="SJY.1.1000.405" Name="哭声" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="响亮" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="响亮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="尖叫" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="尖叫" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="微弱" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="微弱">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嘶哑" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嘶哑">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.483.1000.2583" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="响亮" GroupName="哭声" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="响亮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.483.1000.3314" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="尖叫" GroupName="哭声" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="尖叫" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.483.1000.2585" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="微弱" GroupName="哭声" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="微弱">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.483.1000.2584" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="嘶哑" GroupName="哭声" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="嘶哑">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.483.1000.2586" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="哭声" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="四    肢：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="002630e3-0c35-4d8d-a719-80c1edde73e1" Key="SJY.1.1000.910" Name="四肢情况" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="偏瘫" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="偏瘫" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="功能障碍" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="功能障碍" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.652.1000.3249" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="四肢情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.652.1000.3250" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="偏瘫" GroupName="四肢情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="偏瘫" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.652.1000.3251" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="功能障碍" GroupName="四肢情况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="功能障碍" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="皮    肤：" />
+      <StringElement ElementType="String" StyleIndex="4" Text="颜色：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="32662d04-4008-4bbe-abd0-0a89ae896a22" Key="SJY.1.1000.117" Code="无" Name="皮肤状况" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="苍白" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="苍白" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="潮红" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="潮红" CheckValue="11">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="黄染" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="黄染" CheckValue="10">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="紫绀" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="紫绀" CheckValue="14">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="皮疹" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="皮疹" CheckValue="17">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.81.1000.1025" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="苍白" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="苍白" CheckValue="9">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.81.1000.1024" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="潮红" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="潮红" CheckValue="11">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.81.1000.786" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="黄染" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="黄染" CheckValue="10">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.81.1000.1623" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="紫绀" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="紫绀" CheckValue="14">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.81.1000.370" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="皮疹" GroupName="皮肤状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="皮疹" CheckValue="17">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="          弹性：" WhiteSpaceLength="10" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="bd76d5c6-f6e8-4712-8bed-17ad7d8f62bb" Key="SJY.1.1000.699" Name="皮肤弹性" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="脱水" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="脱水" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="硬结" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="硬结" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="水肿" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="水肿" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.534.1000.2753" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="皮肤弹性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.534.1000.2754" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="脱水" GroupName="皮肤弹性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="脱水" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.534.1000.2755" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="硬结" GroupName="皮肤弹性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="硬结" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.534.1000.3252" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="水肿" GroupName="皮肤弹性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="水肿" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.534.1000.3253" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="皮肤弹性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="77061d42-0bbc-45fe-a6ed-66c3c8cb334f" Name="皮肤弹性:visible" BackgroundText="皮肤弹性:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="10" Id="f2b7400f-f28d-4d22-a1e7-ec866b45471f" Key="SJY.1.1000.1067" Name="皮肤状况-其他文本" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="400" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="findindex('其他',[bd76d5c6-f6e8-4712-8bed-17ad7d8f62bb])&gt;=0" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="          完整：" WhiteSpaceLength="10" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="6e372452-37bb-4fa8-bb39-8e044193db86" Key="SJY.1.1000.702" Name="皮肤完整性" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完整" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完整">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="破损" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="破损">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="压疮" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="压疮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="手术伤口" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="手术伤口">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.536.1000.2758" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完整" GroupName="皮肤完整性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完整">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.536.1000.2759" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="破损" GroupName="皮肤完整性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="破损">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.536.1000.2760" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="压疮" GroupName="皮肤完整性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="压疮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="手术伤口" GroupName="皮肤完整性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="手术伤口">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="皮肤完整性" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="e6402ce3-4c30-4b00-97d6-a59027901bcc" Name="皮肤完整性:visible" BackgroundText="皮肤完整性:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="10" Id="cd3bea8d-c8f2-482a-a020-146b8898e286" Key="SJY.1.1000.1516" Name="皮肤破损部位" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="400" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="findindex('其他',[6e372452-37bb-4fa8-bb39-8e044193db86])&gt;=0" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="          粘膜：" WhiteSpaceLength="10" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="6f14a467-90a4-473b-806e-939f1e95e4c2" Key="SJY.1.1000.148" Code="DE04.10.108.00" Name="口腔黏膜状况" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完整" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完整" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="破损" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="破损" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="疱疹" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="疱疹">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="鹅口疮" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="鹅口疮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="出血点" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="出血点">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="充血" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="充血">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="6">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.985" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完整" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完整" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.504" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="破损" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="破损" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.2714" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="疱疹" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="疱疹">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.2728" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="鹅口疮" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="鹅口疮">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.2724" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="出血点" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="出血点">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.3194" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="充血" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="充血">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.112.1000.986" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="口腔黏膜状况" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="6">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="10ef29f8-5d23-44a8-8fa0-24a2c20d4ff1" Name="口腔黏膜状况:visible" BackgroundText="口腔黏膜状况:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="10" Id="6a34b71a-3bc3-44c2-b36a-91bb9a0247ad" Key="SJY.1.1000.905" Name="口腔黏膜-其他文本" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="400" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="findindex('其他',[6f14a467-90a4-473b-806e-939f1e95e4c2])&gt;=0" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="囟    门：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="d9e85fb2-25ff-4d05-8fe6-3bf83d2e613e" Key="SJY.1.1000.1372" Name="囟门1" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已闭" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已闭" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未闭" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未闭" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.832.1000.3872" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已闭" GroupName="囟门1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已闭" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.832.1000.3873" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未闭" GroupName="囟门1" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未闭" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="a0246a81-6ef8-423e-90d3-74ca5c92a693" Key="SJY.1.1000.909" Name="囟门" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="平软" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="平软" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="凹陷" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="凹陷" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="饱满" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="饱满" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.651.1000.3246" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="平软" GroupName="囟门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="平软" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.651.1000.3247" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="凹陷" GroupName="囟门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="凹陷" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.651.1000.3248" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="饱满" GroupName="囟门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="饱满" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="预防接种：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="6e94bb80-05d0-415a-967d-bf687249d7b6" Key="SJY.1.1000.627" Name="预防接种标志" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.495.1000.2631" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="无" GroupName="预防接种标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="无">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.495.1000.2630" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="有" GroupName="预防接种标志" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="有">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="7a22b964-260c-4fd2-8a7d-a1fc7bfeb6ed" Name="预防接种标志:visible" BackgroundText="预防接种标志:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <StringElement ElementType="String" StyleIndex="8" Text="部位：" />
+          <TextElement ElementType="InputText" StyleIndex="9" Id="5fd4ef60-adbd-441c-8483-25f94f253f86" Key="SJY.1.1000.469" Code="无" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="200" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+          <StringElement ElementType="String" StyleIndex="8" Text="     接种处皮肤情况：" WhiteSpaceLength="5" />
+          <TextElement ElementType="InputText" StyleIndex="9" Id="3ab68f27-7aa8-4acd-a084-0659e4119520" Key="SJY.1.1000.206" Code="DE04.10.126.00" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="500" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([6e94bb80-05d0-415a-967d-bf687249d7b6]=='有','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="脐    带：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="f90008e1-96ec-4d54-a685-c039592a2d7b" Key="SJY.1.1000.916" Name="脐带" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已脱落" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已脱落" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未脱落" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未脱落" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.654.1000.3262" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="已脱落" GroupName="脐带" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="已脱落" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.654.1000.3263" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="未脱落" GroupName="脐带" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="未脱落" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="         " WhiteSpaceLength="9" />
+      <StringElement ElementType="String" StyleIndex="5" Text="脐部：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="e8c92aed-888f-4e63-b8bb-e202d6f3b5d3" Key="SJY.1.1000.917" Name="脐部" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="True">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="干燥" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="干燥" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="渗血" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="渗血" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="渗液" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="渗液" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="红肿" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="红肿" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="脐疝" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="脐疝" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.655.1000.3264" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="干燥" GroupName="脐部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="干燥" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.655.1000.3265" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="渗血" GroupName="脐部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="渗血" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.655.1000.3266" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="渗液" GroupName="脐部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="渗液" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.655.1000.3267" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="红肿" GroupName="脐部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="红肿" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.655.1000.3268" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="脐疝" GroupName="脐部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="脐疝" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="外生殖器：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="8910f5d2-416a-4a6d-8bbd-d1c405ac4fd2" Key="SJY.1.1000.300" Name="外生殖器" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.375.1000.2041" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="外生殖器" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.375.1000.2044" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="异常" GroupName="外生殖器" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="异常" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="             " WhiteSpaceLength="13" />
+      <StringElement ElementType="String" StyleIndex="5" Text="肛门：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="251784ad-beca-4c73-b563-0aa35bcad364" Key="SJY.1.1000.942" Name="肛门" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="闭锁" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="闭锁" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.658.1000.3281" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="肛门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.658.1000.3282" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="闭锁" GroupName="肛门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="闭锁" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.658.1000.3283" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="其他" GroupName="肛门" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="其他" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="4dd30ac1-1bb8-480a-942e-b30e022c5ad1" Name="肛门:visible" BackgroundText="肛门:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <TextElement ElementType="InputText" StyleIndex="9" Id="8e819aad-52e2-485d-a26f-f788a58eb91e" Key="SJY.1.1000.947" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="300" Alignment="0" DataType="0" UserEditable="True" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="String" />
+            <ElementPropertyExpressions />
+          </TextElement>
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([251784ad-beca-4c73-b563-0aa35bcad364]=='其他','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="腹    部：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="e3e43024-f2da-4dc5-9352-ffa8b4620c7a" Key="SJY.1.1000.656" Name="腹部" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="腹软" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="腹软" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="腹胀" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="腹胀" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.660.1000.3287" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="腹软" GroupName="腹部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="腹软" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.660.1000.3286" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="腹胀" GroupName="腹部" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="腹胀" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <GroupElement ElementType="DataGroup" StyleIndex="8" Id="5289c20c-5630-4265-a842-9c939597d7a9" Name="腹部:visible" BackgroundText="腹部:visible" Deleteable="True" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Unfold="False">
+        <Elements>
+          <StringElement ElementType="String" StyleIndex="8" Text="最大腹围：" />
+          <TextElement ElementType="Numerical" StyleIndex="9" Id="80e72385-9cd3-497b-b309-c3de6990441e" Key="SJY.1.1000.955" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="150" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="Number" Format="###" />
+            <ElementPropertyExpressions />
+          </TextElement>
+          <StringElement ElementType="String" StyleIndex="8" Text="cm 过脐腹围：" />
+          <TextElement ElementType="Numerical" StyleIndex="9" Id="af9e16f2-cdac-4cd1-b0c9-246ee6da2831" Key="SJY.1.1000.957" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="150" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+            <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+            <ElementDisplayFormat DataType="Number" Format="###" />
+            <ElementPropertyExpressions />
+          </TextElement>
+          <StringElement ElementType="String" StyleIndex="8" Text="cm" />
+        </Elements>
+        <ElementPropertyExpressions>
+          <ElementPropertyExpression PropertyExpressionType="Visible" Expression="if([e3e43024-f2da-4dc5-9352-ffa8b4620c7a]=='腹胀','true','false')" />
+        </ElementPropertyExpressions>
+      </GroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="患儿家属心理反应：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="0c9a5b76-fd71-4d79-b1dc-93569fd98fe8" Key="SJY.1.1000.911" Name="患儿家属情绪" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="开朗" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="开朗" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="紧张" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="紧张" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="焦虑" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="焦虑" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="恐惧" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="恐惧" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.670.1000.3331" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="正常" GroupName="患儿家属情绪" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="正常" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.670.1000.3332" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="开朗" GroupName="患儿家属情绪" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="开朗" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.670.1000.3333" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="紧张" GroupName="患儿家属情绪" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="紧张" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.670.1000.3334" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="焦虑" GroupName="患儿家属情绪" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="焦虑" CheckValue="4">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.670.1000.3335" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="恐惧" GroupName="患儿家属情绪" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="恐惧" CheckValue="5">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="患儿家属对疾病理解：" />
+      <CheckGroupElement ElementType="CheckBoxGroup" StyleIndex="4" Id="43a6a0e6-261d-4a33-ae47-cd7427ee4288" Key="SJY.1.1000.965" Name="对疾病理解" Deleteable="False" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" MultiSelect="False">
+        <Elements>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不理解" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="部分理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="部分理解" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="4" Deleteable="False" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完全理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完全理解" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </Elements>
+        <ElementPropertyExpressions />
+        <CheckList>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.671.1000.3336" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="不理解" GroupName="对疾病理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="不理解" CheckValue="1">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.671.1000.3337" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="部分理解" GroupName="对疾病理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="部分理解" CheckValue="2">
+            <ElementPropertyExpressions />
+          </CheckElement>
+          <CheckElement ElementType="CheckBox" StyleIndex="0" Code="ZYMX.ZY.1000.671.1000.3338" Deleteable="True" EnableHighlight="False" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="0" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" Caption="完全理解" GroupName="对疾病理解" CheckDisplayStyle="CheckBox" CheckAline="TextLeft" Checked="False" CheckText="完全理解" CheckValue="3">
+            <ElementPropertyExpressions />
+          </CheckElement>
+        </CheckList>
+      </CheckGroupElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="压疮风险评估：" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="c0dec64a-b6b7-4d3f-8955-3327ae3450eb" Key="STATIC.6000.103" Deleteable="False" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="$|89011500-D173-4F02-A650-38F26B34FBC6|PG.09.0.0.1" BindDataType="Document" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="Evaluate" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="分  " />
+      <StringElement ElementType="String" StyleIndex="5" Text="跌倒坠床评估：" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="5589ad44-af35-4278-8b03-4afeb1c74a07" Key="STATIC.6000.116" Deleteable="False" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="$|313F18BB-237B-4FA9-91C2-DC80216542B2|PG.09.0.0.1" BindDataType="Document" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="Evaluate" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text=" 分  " WhiteSpaceLength="1" />
+      <StringElement ElementType="String" StyleIndex="5" Text="误吸风险评估：" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="bc486f6c-21b6-4fde-beed-2cd95bec794f" Key="STATIC.6000.101" Deleteable="False" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="$|C84D4FA1-A97C-4130-84C1-2C412BB21696|PG.09.0.0.1" BindDataType="Document" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="Evaluate" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="分 " />
+      <StringElement ElementType="String" StyleIndex="5" Text=" 导管评估：" WhiteSpaceLength="1" />
+      <TextElement ElementType="Numerical" StyleIndex="7" Id="fd2b1aed-8dd0-4b7a-b4f1-039892792ca4" Key="STATIC.6000.101" Deleteable="False" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="True" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="100" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="$|06035A1A-5391-4B9C-96BA-8CDD2DFB250D|PG.09.0.0.1" BindDataType="Document" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="Evaluate" />
+        <ElementDataValidateStyle Required="False" ValueType="String" MaxLength="0" MinLength="0" MaxValue="0" MinValue="0" DateTimeMaxValue="0001-01-01 0:00:00" DateTimeMinValue="0001-01-01 0:00:00" DataValidateStyleValueType="Text" CheckMinValue="False" ContentVersion="0" MaxDecimalDigits="0" CheckDecimalDigits="False" CheckMaxValue="False" BinaryLength="False" />
+        <ElementDisplayFormat DataType="Number" Format="###" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <StringElement ElementType="String" StyleIndex="4" Text="分" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="5" Text="宣教内容：" />
+      <DropdownElement ElementType="DropDownList" StyleIndex="4" Id="e3d6d459-3b28-4b2d-8303-b98fe997174a" Key="SJY.1.1000.337" Code="DE06.00.124.00" Name="入院宣教（告知）内容" BackgroundText="入院宣教（告知）内容" Deleteable="True" EnableHighlight="False" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="True" ListValueSeparatorChar="、" DynamicSource="False" SelectMode="Multi" HaveOrNot="False" AllowAdd="False">
+        <Items>
+          <Item Text="作息" Value="2" Code="ZYMX.ZY.1000.242.1000.1070" DisplayName="作息" Selected="False" AllowEdit="False" />
+          <Item Text="住院须知" Value="1" Code="ZYMX.ZY.1000.242.1000.1071" DisplayName="住院须知" Selected="False" AllowEdit="False" />
+          <Item Text="物品管理" Value="3" Code="ZYMX.ZY.1000.242.1000.1072" DisplayName="物品管理" Selected="False" AllowEdit="False" />
+          <Item Text="探陪" Value="4" Code="ZYMX.ZY.1000.242.1000.1073" DisplayName="探陪" Selected="False" AllowEdit="False" />
+          <Item Text="其他" Value="7" Code="ZYMX.ZY.1000.242.1000.1074" DisplayName="其他" Selected="False" AllowEdit="False" />
+          <Item Text="介绍主管医生" Value="6" Code="ZYMX.ZY.1000.242.1000.1075" DisplayName="介绍主管医生" Selected="False" AllowEdit="False" />
+          <Item Text="介绍主管护士" Value="7" Code="ZYMX.ZY.1000.242.1000.1076" DisplayName="介绍主管护士" Selected="False" AllowEdit="False" />
+          <Item Text="订餐" Value="5" Code="ZYMX.ZY.1000.242.1000.1077" DisplayName="订餐" Selected="False" AllowEdit="False" />
+          <Item Text="各类告知书" Value="8" Code="ZYMX.ZY.1000.242.1000.1653" DisplayName="各类告知书" Selected="False" AllowEdit="False" />
+          <Item Text="住院环境" Value="9" Code="ZYMX.ZY.1000.242.1000.1654" DisplayName="住院环境" Selected="False" AllowEdit="False" />
+          <Item Text="作息时间" Value="10" Code="ZYMX.ZY.1000.242.1000.1655" DisplayName="作息时间" Selected="False" AllowEdit="False" />
+          <Item Text="饮食管理" Value="11" Code="ZYMX.ZY.1000.242.1000.1656" DisplayName="饮食管理" Selected="False" AllowEdit="False" />
+          <Item Text="陪护制度" Value="12" Code="ZYMX.ZY.1000.242.1000.1657" DisplayName="陪护制度" Selected="False" AllowEdit="False" />
+          <Item Text="介绍工作人员、联系方式" Value="13" Code="ZYMX.ZY.1000.242.1000.1658" DisplayName="介绍工作人员、联系方式" Selected="False" AllowEdit="False" />
+          <Item Text="各项辅助检查须知" Value="14" Code="ZYMX.ZY.1000.242.1000.1660" DisplayName="各项辅助检查须知" Selected="False" AllowEdit="False" />
+          <Item Text="康复评定及治疗须知" Value="15" Code="ZYMX.ZY.1000.242.1000.1661" DisplayName="康复评定及治疗须知" Selected="False" AllowEdit="False" />
+        </Items>
+        <ElementPropertyExpressions />
+      </DropdownElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="                                                " WhiteSpaceLength="48" />
+      <StringElement ElementType="String" StyleIndex="5" Text="评估时间：" />
+      <TextElement ElementType="DateTime" StyleIndex="4" Id="050ed538-4a1b-4fbf-826a-3cc5ca8c0581" Key="STATIC.5000.0701" Name="日期时间" BackgroundText="日期时间" Deleteable="True" EnableHighlight="True" VisibleExpressions="All" EnableValueValidate="False" Print="True" ReadOnly="False" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="0" Alignment="0" DataType="0" UserEditable="False" ExpressionMode="0" stringTyp="Single" IsDefaultCurrentTime="False">
+        <ElementValueBinding BindDataName="STATIC.5000.0701" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <ElementDisplayFormat DataType="String" Format="yyyy-MM-dd HH:mm" />
+        <ElementPropertyExpressions />
+      </TextElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+      <StringElement ElementType="String" StyleIndex="4" Text="                                               " WhiteSpaceLength="47" />
+      <StringElement ElementType="String" StyleIndex="5" Text=" 护士签名：" WhiteSpaceLength="1" />
+      <SignatureElement ElementType="Signature" StyleIndex="7" Id="c0cde04e-7688-42be-80ac-f30fb507c108" Key="STATIC.6000.001" BackgroundText="签名" Deleteable="False" EnableHighlight="True" EnableValueValidate="False" Print="True" ReadOnly="True" MustInput="False" GroupType="0" ParentGroupType="1" GroupNonNull="False" MinWidth="300" Alignment="0" DataType="0" SignatureType="None" IsHorizontal="False" IsShowGrade="False" IsShowPic="False" PicWidth="0" PicHeight="0" IsHealthEduSign="False">
+        <ElementValueBinding BindDataName="STATIC.6000.001" BindDataType="SystemData" AutoUpdate="False" Readonly="False" Handle="False" UpdateMode="First" />
+        <SignatureList />
+      </SignatureElement>
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="6" IsLineBreak="False" />
+    </Elements>
+  </Body>
+  <Footer>
+    <Elements>
+      <StringElement ElementType="String" StyleIndex="4" Text="                         " WhiteSpaceLength="25" />
+      <PageNumberElement ElementType="PageNumber" StyleIndex="4" FormatString="第[%PageIndex%]页" AutoHeight="False" />
+      <ParagraphFlagElement ElementType="ParagraphFlag" StyleIndex="3" IsLineBreak="False" />
+    </Elements>
+  </Footer>
+  <ContentStyles>
+    <DefaultStyle StyleIndex="-1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="12" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    <Styles>
+      <Style StyleIndex="0" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="20" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="1" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="2" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="16" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="3" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Center" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="Space1pt5" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="4" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="5" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="True" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="6" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="87.57" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="7" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="False" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="3.125" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="8" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="True" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="False" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="0" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="9" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="True" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="3.125" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+      <Style StyleIndex="10" BackgroundColorHtml="Transparent" ColorHtml="Black" FontName="宋体" FontSize="11" Italic="True" Underline="False" Strikeout="False" Bold="False" Superscript="False" Subscript="False" Spacing="0" BorderLeft="False" BorderLeftColor="Black" BorderLeftColorHtml="Black" BorderTop="False" BorderTopColor="Black" BorderTopColorHtml="Black" BorderRight="False" BorderRightColor="Black" BorderRightColorHtml="Black" BorderBottom="True" BorderBottomColor="Black" BorderBottomColorHtml="Black" BorderWidth="2.083333" BorderStyle="Solid" BorderSpacing="0" PaddingLeft="0" PaddingTop="0" PaddingRight="0" PaddingBottom="0" Align="Left" SpacingBeforeParagraph="0" SpacingAfterParagraph="0" LineSpacing="0" LineSpacingStyle="SpaceSingle" VerticalAlign="Top" FirstLineIndent="0" LeftIndent="0" GridLineType="None" CommentIndex="-1" CreatorIndex="-1" DeleterIndex="-1" CharacterCircleStylesEnum="None" />
+    </Styles>
+  </ContentStyles>
+  <PageSettings Landscape="False" PaperKind="A4" LeftMargin="59" TopMargin="78" RightMargin="59" BottomMargin="39" HeaderDistance="39" FooterDistance="39" PaperHeight="1169" PaperWidth="827" EnableHeaderFooter="True" HeaderFooterDifferentFirstPage="False" />
+  <CheckAndApprove>
+    <Comments />
+    <UserHistories />
+  </CheckAndApprove>
+</WinningEmrDocument>

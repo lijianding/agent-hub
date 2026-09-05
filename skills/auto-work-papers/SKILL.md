@@ -1,147 +1,399 @@
 ---
 name: auto-work-papers
-description: 自动化实施工作底稿录入与校验技能。用于从文字、会议纪要、微信收集记录、截图 OCR、录音转写、Word、Excel、PDF、CSV/TSV 等材料中提取问题项，按真实 `output/实施底稿.xlsx` 模板动态读取表头、下拉项、日期列、样式和历史记录，优化系统模块、问题描述、影响度、紧急度、优先级别、底稿类型和状态，并写入本地 Excel 或金山云文档。适用于新增/批量录入工作底稿、验证实施底稿、启动网页录入台、处理图片/语音/PDF/微信聊天记录收集材料、对接 KDocs 云表格。
+description: "把实施问题收集材料整理成标准工作底稿，自动补全模块、影响度、紧急度、优先级、底稿类型并写入金山文档或腾讯文档。触发场景：用户说'登记工作底稿'、'记到底稿'、'整理底稿到金山文档'等。"
+tags: [医疗信息化, 文档处理, 项目管理, automation, kdocs]
+keywords: [工作底稿, 底稿登记, 实施底稿, 问题收集, 上线底稿, 金山文档, 腾讯文档, 需求登记]
+allowed-tools: [Bash, Read, Write, Edit, Glob, Grep]
+output_format: markdown
+metadata:
+  author: 丁立建
+  version: '2.0.0'
 ---
 
-# Auto Work Papers
+# 自动化实施工作底稿登记
 
-## 用途说明
+## 技能概述
 
-此 skill 用于把实施过程中的零散问题收集材料整理成标准化“实施工作底稿”记录，并写入本地 Excel 或金山云文档。典型输入包括手工粘贴文本、会议纪要、微信聊天记录、截图、录音、Word、Excel、PDF、CSV/TSV。
+把实施过程中的零散问题收集材料整理成标准化「实施工作底稿」记录，并登记到项目配置中的云文档。典型输入包括手工粘贴文本、会议纪要、微信聊天记录、截图、录音、Word、Excel、PDF、CSV/TSV。
 
-核心原则：`output/实施底稿.xlsx` 是唯一格式真源。写入前必须通过脚本读取真实工作簿的工作表、表头、下拉选项、日期列、隐藏列、模板行样式、筛选范围和历史记录，不要硬编码列号或枚举值。
+**核心价值**：一条命令完成「材料 → 结构化底稿 → 云文档」的闭环，模块、影响度、紧急度、优先级、底稿类型全部按语义自动补全，写入后自动回读校验，不需要人工逐列填表。
 
-## Skill 路径
+## 触发条件
 
-默认安装路径：
+**关键词**：工作底稿、底稿登记、实施底稿、上线底稿、问题收集、需求登记、金山文档底稿
 
-```bash
-/Users/mac/.codex/skills/auto-work-papers
-```
+**触发示例**：
+- "把这条问题登记到工作底稿"
+- "整理这份会议纪要里的底稿，写到金山文档"
+- "看一下上线底稿页签里的内容，迁移到工作底稿"
+- "从这张截图里提取问题，登记成底稿"
 
-从该目录执行脚本：
+## 功能特性
 
-```bash
-cd /Users/mac/.codex/skills/auto-work-papers
-```
+- **多源材料接入**：文本、会议纪要、微信聊天记录、截图 OCR、录音转写、Word、Excel、PDF、CSV/TSV。
+- **语义自动补全**：系统模块、影响度、紧急度、优先级别、底稿类型由问题描述推断，规则集中在 `scripts/schema.py` 的关键词表。
+- **真实表结构适配**：读取云端表头、下拉项、日期列和样式后再写入，不臆造列。
+- **下拉值归一化**：写入前按目标表的真实下拉列表做语义匹配，杜绝"填了但不在下拉里"。
+- **写入回读校验**：写完后回读该行，确认单元格值正确落地。
+- **云文档与本地双通道**：默认写金山文档，腾讯文档可识别配置（写入走连接器），本地 Excel 作为备用模式。
+
+## 工作步骤
+
+### 步骤 1：确认目标文档
+
+- **目标**：确定写入哪个项目、哪个云文档、哪个页签。
+- **操作**：
+  1. 读取 `config/projects.json`，取 `default_project` 或用户指定的项目。
+  2. 按域名识别文档类型：`kdocs.cn`/`wps.cn`/`wps365.cn` → 金山文档；`docs.qq.com`/`doc.weixin.qq.com` → 腾讯文档。
+  3. 确认页签名；页签名不是默认「工作底稿」时必须显式传 `--sheet-name`。
+
+### 步骤 2：收集与解析材料
+
+- **目标**：把原始材料解析成结构化记录。
+- **操作**：
+  1. 文本/纪要走 `memo`，文件批量走 `ingest`，已有结构化数据走 `add`。
+  2. 截图走 `image`（OCR），录音走 `audio`（转写），微信记录走 `wx`。
+  3. 先 `--dry-run` 预览解析结果，确认无误再去掉该参数正式写入。
+
+### 步骤 3：字段补全与推断
+
+- **目标**：补齐必填字段，按语义推断分类维度。
+- **操作**：
+  1. 系统/模块识别失败时显式加 `--module`（取值须在下拉范围内）。
+  2. 影响度、紧急度、优先级、底稿类型由推断规则自动给出，详见「字段语义推断规则」。
+  3. 需要覆盖推断结果时，用 `add --data` 在 JSON 里显式给字段值。
+
+### 步骤 4：写入与回读校验
+
+- **目标**：确保数据真正落到云端且值正确。
+- **操作**：
+  1. 按行分批写入（单批不超过 100 个单元格操作）。
+  2. 写入后自动回读该行校验。
+  3. 报告落位行号与关键字段值，供用户核对。
 
 ## 前置条件
 
-基础能力必须安装：
+先确定 Python 解释器。托管 venv 已装好 `openpyxl` 和 `requests`，直接用它，不要全局安装：
 
 ```bash
-python3 -m pip install -r requirements.txt
+PY="$HOME/.workbuddy/binaries/python/envs/default/bin/python3"
+"$PY" -c "import openpyxl, requests; print('deps ok')"
 ```
 
-图片 OCR、语音识别、PDF 解析、微信聊天记录读取和金山云文档写入是可选增强能力。完整安装说明见 `README.md`。
-
-快速检查 OCR/语音依赖：
+若 venv 不存在或缺依赖，重建一次即可（安装必须落在隔离目录，禁止全局）：
 
 ```bash
-python3 scripts/cli.py deps
+"$HOME/.workbuddy/binaries/python/versions/3.13.12/bin/python3" -m venv "$HOME/.workbuddy/binaries/python/envs/default"
+"$HOME/.workbuddy/binaries/python/envs/default/bin/pip" install -r requirements.txt
 ```
 
-安装金山文档 CLI 并检查登录：
+注意：系统 `python3`（含托管 3.13.12 主解释器）默认没有 openpyxl，直接跑 `python3 scripts/cli.py` 会报 `ModuleNotFoundError: No module named 'openpyxl'`。
+
+金山文档登录态：
 
 ```bash
-bash /Users/mac/Downloads/kdocs/scripts/setup.sh
-/Users/mac/.local/bin/kdocs-cli auth status
+kdocs-cli auth status
 ```
 
-安装微信聊天记录 CLI 并检查：
+微信聊天记录读取：
 
 ```bash
-npm install -g @jackwener/wx-cli --prefix /Users/mac/.local
-/Users/mac/.local/bin/wx --version
-python3 scripts/cli.py wx --check
+"$PY" scripts/cli.py wx --check
 ```
+
+## 配置文件
+
+配置文件：`config/projects.json`。当前配置示例：
+
+```json
+{
+  "default_project": "任城区人民",
+  "default_assignee": "丁立建",
+  "projects": {
+    "任城区人民": {
+      "document_url": "https://www.kdocs.cn/l/csAuKPdzV9nr",
+      "provider": "kdocs",
+      "sheet_name": "上线底稿",
+      "default_assignee": "丁立建",
+      "default_document": "kdocs",
+      "documents": {
+        "kdocs": {
+          "document_url": "https://www.kdocs.cn/l/csAuKPdzV9nr",
+          "provider": "kdocs",
+          "sheet_name": "上线底稿"
+        }
+      }
+    }
+  }
+}
+```
+
+配置规则：
+
+- `default_project`：未指定项目时使用的项目名。
+- `default_assignee`：默认责任人；可写在全局、项目或具体文档节点，越靠近文档优先级越高，命令行 `--assignee` 最高。
+- `default_document`：同一项目多地址时默认使用的文档键。
+- `documents`：项目下的多个工作底稿地址，键名可自定义，如 `kdocs`、`tencent`、`prod`。
+- `provider`：可省略，程序会根据 `document_url` 自动识别。
+- `sheet_name`：工作表页签名，未指定时回退 `工作底稿`。
+- 提出日期不需要配置，登记时默认使用当天。
+
+## 字段规范说明
+
+当项目不存在、但用户要求创建新的金山工作底稿时，按以下字段规范直接创建金山表格，工作表名称默认 `工作底稿`。
+
+| 列 | 表头 | 数据类型 | 数字格式 | 下拉数据源 |
+|---|---|---|---|---|
+| A | 底稿编号 | 数字/文本 | `G/通用格式` | 无 |
+| B | TFS需求号 | 文本 | `G/通用格式` | 无 |
+| C | 系统/模块 | 文本 | `G/通用格式` | `HIS基础,门诊挂号,门诊收费,住院管理,药库,药房,WiNEX门诊,CIS住院,CIS住院病历,NIS护理管理,LIS,RIS,医技收费子系统,治疗管理,三方接口,HIS基础数据,医保接口,重症系统,手麻系统,PDA` |
+| D | 问题描述 | 文本 | `G/通用格式` | 无 |
+| E | AI建议 | 文本 | `G/通用格式` | 无 |
+| F | 影响度 | 文本 | `G/通用格式` | `高,中,低` |
+| G | 紧急度 | 文本 | `G/通用格式` | `危急,紧急,一般` |
+| H | 系统BUG类 | 文本 | `G/通用格式` | `A级,B级,C级,D级` |
+| I | 已完成 | 文本 | `G/通用格式` | `解释类,操作错误类,系统BUG类,新增需求类,参数配置类,报表单据类,基础数据,其他` |
+| J | 底稿状态 | 文本 | `G/通用格式` | `1.新收集,2.待院方确认,3.待内部确认,4.产品处理中,5.开发处理中,6.测试处理中,7.实施处理中,8.待变更升级,9.已处理,10.已关闭` |
+| K | 解决办法 | 文本 | `G/通用格式` | 无 |
+| L | 责任人 | 文本 | `G/通用格式` | 无 |
+| M | 提出科室 | 文本 | `G/通用格式` | 无 |
+| N | 提出人 | 文本 | `G/通用格式` | 无 |
+| O | 提出日期 | 日期 | `yyyy-mm-dd` | 无 |
+| P | 计划解决日期 | 日期 | `yyyy-mm-dd` | 无 |
+| Q | 变更计划日期（变更后日期） | 日期 | `yyyy-mm-dd` | 无 |
+| R | 实际解决日期 | 日期 | `yyyy-mm-dd` | 无 |
+| S | 错误截图 | 图片 | 图片/空 | 无 |
+
+样式规范：
+
+- 表头行：深蓝 `#2F5597`，宋体，白色，11pt，居中。
+- 数据行：白色 `#FFFFFF`，等线，黑色，12pt，左对齐，带边框。
+- 责任人默认读取 `config/projects.json` 的 `default_assignee`，当前默认 `丁立建`；命令行 `--assignee` 可覆盖。
+- 提出日期默认登记当天；输入内容或 JSON 显式提供 `提出日期` 时以输入为准。
+
+## 字段语义推断规则
+
+未显式提供时，「系统/模块」「影响度」「紧急度」「优先级别」「底稿类型」由「问题描述」语义自动推断。规则集中在 `scripts/schema.py` 的 `MODULE_KEYWORDS` / `IMPACT_KEYWORDS` / `URGENCY_KEYWORDS` / `DRAFT_TYPE_KEYWORDS`，**改关键词即改行为，无需动逻辑代码**。规则被 `tests/test_field_inference.py` 覆盖，改完先跑测试。
+
+**底稿类型**：按 `DRAFT_TYPE_KEYWORDS` 定义顺序匹配，先命中者胜出。
+
+| 优先级 | 类型 | 典型信号词 |
+|---|---|---|
+| 1 | 系统BUG类 | 报错、异常、崩溃、失败、无法、不显示、不生效、丢失、显示异常 |
+| 2 | 新增需求类 | 新增、增加、需要支持、希望、实现、能否、对接、联机、上传、垫付、需要设置、需要体现、自动更新、自动带出 |
+| 3 | 报表单据类 | 打印、单据、票据、凭条、清单、报表、统计、汇总 |
+| 4 | 参数配置类 | 参数、配置、开关、设置、模式、需确认、需要确认、预警 |
+| 5 | 基础数据 | 药品字典、拆零、调拨、物价、药品目录、收费项目、历史数据、历史入库、信息维护 |
+| 6 | 解释类 | 解释、说明、培训、指导、含义 |
+| 7 | 操作错误类 | 操作、步骤、流程、如何使用、怎么用 |
+
+三个反直觉的设计，改动前先理解：
+
+- 参数配置类**刻意不用裸「字典」**。否则「药品字典…拆零调拨」这类基础数据问题会被误判成配置问题。药品字典走基础数据，「字典配置/字典维护」才走参数配置类。
+- 「需确认/模式」归入参数配置类，且报表单据类排在参数配置类之前，这样「药房药库统计报表需要确认」归报表单据类而不是参数配置类。
+- 新增需求类收「自动更新/自动带出/自动获取」这类自动化动词。像「住院登记后根据医保读卡信息自动更新费别」没有「需要/希望」等显式需求词，靠动词识别。
+
+**影响度**：命中「高」关键词即高，命中「低」即低，其余为中（兜底）。
+
+- 高：崩溃、无法使用、计费、阻塞、瘫痪、数据错、死机、医嘱、监护、生命体征、无法录入、不显示，以及资金/医保链路（**医保、结算、退费、发票、垫付、报销、费用、收费**）、追溯码、挂号
+- 低：优化、建议、美观、调整、改进、缩小、方便
+
+注意：**刻意不收裸「患者」**。医院场景的问题描述几乎都带「患者」二字，收进去会让所有含患者的描述都判高（连"三无患者流程设置"都成高影响）。患者安全类由「医嘱/监护/生命体征/计费」等更具体的词覆盖。
+
+**紧急度**：命中「危急」关键词即危急；命中「一般」关键词（统计/报表/盘点/历史/维护/查询/不急/优化/建议）即一般；其余为紧急（兜底）。
+
+**紧急度升级保护**：即使文本命中「一般」信号词（如"…并且报表体现"），只要同时含资金/医保/合规链路词（医保、结算、退费、发票、垫付、报销、费用、收费、追溯码、挂号、医嘱、计费，以及金额、减免、退款、欠费、押金、预交金、对账、缴款、到账），仍判为紧急，不降级——这些业务就算措辞温和也不能排期。
+
+**优先级别**：由影响度 + 紧急度推导，系统功能异常（系统BUG类）会额外抬升：
+
+- 高 + 危急 → A级
+- 高 或 危急 → B级
+- **紧急（非危急）+ 系统BUG类 → B级**（系统实时功能坏了优先处理）
+- 低 + 一般 → D级
+- 其余 → C级
+
+**底稿状态**：未显式提供时默认 `1.新收集`。
+
+**提出日期**：未显式提供时默认当天，**所有日期统一 `YYYY-MM-DD`（- 分隔）**，与「字段规范说明」表格一致。兼容常见写法（`2026年9月3日`、`2026.08.04`、`2026/8/4`、`20260804`、带时分秒的 `2026-09-03 10:30:00`）自动归一。
+
+**如何覆盖自动推断**（推断只是兜底，显式值优先）：
+
+- `--module` 覆盖系统/模块。
+- 影响度、底稿类型、紧急度、优先级、底稿状态、提出日期等没有独立命令行参数，用 `add --data` 在 JSON 里显式给字段值。
+- 长期口径调整直接改 `scripts/schema.py` 的关键词表，改完跑 `tests/test_field_inference.py`。
 
 ## 使用方法
 
-启动网页录入台，适合上传文件、预览、人工确认、本地或云端导入：
+以下命令默认已按「前置条件」设置好 `PY`，并在 skill 根目录执行。
+
+登记到默认项目：
 
 ```bash
-python3 web/server.py
+"$PY" scripts/cli.py memo --text "重症系统：床位卡病危显示错误" --yes
 ```
 
-打开：
-
-```text
-http://127.0.0.1:8765
-```
-
-从文字段落生成底稿：
+登记到指定项目：
 
 ```bash
-python3 scripts/cli.py memo --text "手麻系统：麻醉记录主刀医师无法录入多条" --dry-run
-python3 scripts/cli.py memo --text "手麻系统：麻醉记录主刀医师无法录入多条" --yes
+"$PY" scripts/cli.py memo --project "任城区人民" --text "重症系统：床位卡病危显示错误" --yes
+```
+
+临时指定云文档地址：
+
+```bash
+"$PY" scripts/cli.py memo --doc-url "https://www.kdocs.cn/l/xxxx" --text "重症系统：床位卡病危显示错误" --yes
+```
+
+临时指定云文档地址 + 指定工作表页签（页签名不是默认的「工作底稿」时必须加）：
+
+```bash
+"$PY" scripts/cli.py memo --doc-url "https://www.kdocs.cn/l/xxxx" --sheet-name "上线底稿" --text "重症系统：床位卡病危显示错误" --yes
+```
+
+若页签名匹配不稳定（同名、含特殊字符），直接用 sheetId 兜底，优先级最高：
+
+```bash
+kdocs-cli sheet get-sheets-info '{"url":"https://www.kdocs.cn/l/xxxx"}'   # 查 sheetId
+"$PY" scripts/cli.py memo --doc-url "https://www.kdocs.cn/l/xxxx" --kdocs-sheet-id 8 --text "..." --yes
 ```
 
 从文件批量识别：
 
 ```bash
-python3 scripts/cli.py ingest --input /absolute/path/工作底稿收集.txt --input /absolute/path/截图.png --dry-run
-```
-
-从本地微信聊天记录识别底稿：
-
-```bash
-python3 scripts/cli.py wx --check
-python3 scripts/cli.py wx --chat "实施工作群" --since 2026-05-01 --history-limit 300 --preview-sources --dry-run
+"$PY" scripts/cli.py ingest --input /absolute/path/工作底稿收集.txt --yes
 ```
 
 从结构化 JSON 写入：
 
 ```bash
-python3 scripts/cli.py add --data '[{"系统/模块":"手麻系统","问题描述":"麻醉记录主刀医师无法录入多条"}]' --dry-run
+"$PY" scripts/cli.py add --data '[{"系统/模块":"重症系统","问题描述":"气囊压力改为数值"}]' --yes
 ```
 
-验证工作底稿：
+本地 Excel 仅作为备用模式：
 
 ```bash
-python3 scripts/cli.py validate
-python3 scripts/cli.py validate --excel /absolute/path/实施底稿.xlsx
+"$PY" scripts/cli.py memo --local-excel --excel /absolute/path/实施底稿.xlsx --text "重症系统：床位卡病危显示错误" --yes
 ```
 
-目标工作簿不在 skill 目录时，所有写入命令都应显式传入：
+## 输出示例
 
-```bash
---excel /absolute/path/实施底稿.xlsx
-```
-
-## 金山云文档写入
-
-优先使用 `kdocs-cli` 方式，不在页面或日志中暴露 token。网页录入台中选择：
+登记成功后 CLI 回读校验并报告落位行号：
 
 ```text
-云端共享文档 -> 金山文档 -> KDocs CLI（推荐）
+已写入 上线底稿 第 4 行，回读校验通过
+  底稿编号         3
+  系统/模块        住院管理
+  问题描述         住院登记后根据医保读卡信息自动更新费别（职工、居民、异地）
+  影响度           高
+  紧急度           紧急
+  优先级别         B级
+  底稿类型         新增需求类
+  底稿状态         1.新收集
+  责任人           丁立建
+  提出日期         2026-09-03
 ```
-
-需要填写：
-
-- `file_id`：金山云表格文件 ID。
-- `sheet_id`、`sheet_name` 或 `sheet_idx`：任选一种定位工作表，优先级依次降低。
-- `start_row`：0 基行号，默认 `1` 表示从第二行开始写入，适合第一行为表头的表格。
-- `start_col`：0 基列号，默认 `0` 表示从第一列开始写入。
-
-桥接脚本会执行：登录检查、读取工作表信息、调用 `sheet.update-range-data` 写入、再调用 `sheet.get-range-data` 回读校验。
 
 ## 资源说明
 
-- `README.md`：面向使用者的中文说明，包含前置安装条件和常用命令。
-- `requirements.txt`：基础 Python 依赖。
+- `README.md`：面向使用者的配置和操作说明。
+- `config/projects.json`：项目到云文档地址的映射。
 - `scripts/cli.py`：统一命令入口。
-- `scripts/wx_work_paper.py`：本地微信聊天记录桥接、降噪、候选会话筛选和底稿候选拆分。
+- `scripts/project_config.py`：项目配置读取与文档类型识别。
 - `scripts/kdocs_bridge.py`：金山文档 `kdocs-cli` 桥接写入与回读校验。
-- `scripts/workbook_format.py`：读取真实 Excel 模板结构。
-- `scripts/excel_handler.py`：保留样式、编号、下拉和筛选范围写入 Excel。
+- `scripts/field_mapper.py`：字段推断、日期归一、下拉值归一化。
+- `scripts/schema.py`：字段规范与语义推断关键词表（改规则改这里）。
+- `scripts/optimizer.py`、`scripts/validator.py`：描述优化与写入前校验。
+- `scripts/workbook_format.py`：读取本地 Excel 模板结构。
+- `scripts/excel_handler.py`：本地 Excel 备用写入。
 - `scripts/multimedia.py`：图片 OCR 和录音转写。
-- `web/server.py`：本地网页录入台。
+- `scripts/wx_work_paper.py`：本地微信聊天记录桥接。
+- `scripts/diagnostics.py`：可选能力降级告警（失败会打到 stderr，不静默）。
+- `tests/test_field_inference.py`：字段推断规则单元测试。
 - `assets/需求说明规范.md`：问题描述和分类优化规则。
-- `output/实施底稿.xlsx`：默认模板和默认写入目标。
-- `references/kdocs-cli-integration.md`：KDocs CLI 对接细节。
-- `vendor/wx-cli/`：已下载的 `jackwener/wx-cli` 仓库，用于本地微信聊天记录读取能力封装。
 
-## 注意事项
+运行测试：
 
-默认先使用 `--dry-run` 或网页“仅生成请求预览”，确认记录无误后再真实写入。不要把 token 写入文件、命令输出或对话；金山文档凭据应由 `kdocs-cli` 保存到系统 keychain。微信聊天记录能力依赖 `wx init` 完成初始化；若微信更新、重签名或 daemon 报错，先执行 `sudo wx init --force`。
+```bash
+cd /Users/mac/agent-hub/skills/auto-work-papers
+"$PY" -m unittest discover -s tests -v
+```
+
+## 重要提醒
+
+- 本 skill 只有命令行能力，已移除旧的 Web 录入端，不要寻找或使用 `web/server.py`。
+- 默认写入项目配置中的云文档；只有显式传 `--local-excel` 才写本地 Excel。
+- 不要把 token 或任何云文档凭据写入配置、日志或聊天记录。
+- 写入金山文档时，脚本会读取云端表头、下拉、日期列和样式，逐行写入并回读校验。
+- 写云文档前先确认目标页签名。页签名不匹配会直接报 `未找到工作表: XXX`，不会静默写错表；遇到该报错时用 `kdocs-cli sheet get-sheets-info` 查真实页签名或 sheetId。
+- 内容的「系统/模块」未必能自动识别，解析失败会报 `必填字段 '系统/模块' 为空`，此时显式加 `--module`（取值须在该表的下拉范围内）。
+- 金山表格 `update-range-data` 单批上限 100 个单元格操作，大批量导入必须分批写入。
+- 迁移历史数据时只补空值，不要覆盖人工填写的历史结论（如人工判定的 A 级优先级）。
+
+## 截图嵌入工作流
+
+当 `错误截图` 字段包含本地图片路径（.jpg/.jpeg/.png/.gif/.bmp/.webp）时，按以下步骤将截图关联到金山文档单元格。
+
+**截图列检测**：按优先级搜索 `错误截图` → `AI建议` → `截图` → `图片`，取第一个匹配的列。
+
+### 多层上传策略
+
+CLI 完成文本写入后，skill 自动按以下顺序尝试嵌入截图：
+
+**第 1 层 — kdocs-cli 浮动图片插入**
+- CLI (`kdocs_bridge.py`) 调用 `kdocs-cli drive upload-attachment` 上传图片获取 `object_id`
+- 再调用 `kdocs-cli sheet create-float-images` 将图片以浮动图片形式锚定到对应单元格位置
+- **已知限制**：kdocs `.ksheet` 类型文档的附件上传 API 返回 400100 错误，此层对 ksheet 无效
+
+**第 2 层 — 单元格文本回退（可靠）**
+- 当浮动图片插入失败时，自动将图片文件名的 base name 写入截图列单元格
+- 使用 `kdocs-cli sheet update-range-data` 写入，不依赖附件 API
+- 用户可在文档中看到文件名标记，手动补充图片
+
+**第 3 层 — MCP 连接器回退**
+- 若上述两层均失败，可尝试 WorkBuddy MCP kdocs 连接器：
+  - `mcp__kdocs__upload_attachment` → 获取 object_id
+  - `mcp__kdocs__sheet.create_float_images` → 嵌入浮动图片
+- 需要 kdocs 连接器处于已连接状态且 token 有效
+
+### FAILED_ALIASES 列名映射
+
+下表展示不同工作底稿可能使用的列名与统一字段名之间的映射：
+
+| 常见列名 | 统一字段名 | 备注 |
+|---------|-----------|------|
+| 优先级 | 优先级别 | v0.2.0 修复：之前未映射导致写入缺失 |
+| 已完成 | 底稿类型 | |
+| AI建议 | 错误截图 | 当不存在独立截图列时回退使用 |
+
+### 浮动图片定位
+
+- X 坐标：`列索引 × 72px`（基于默认列宽 72px）
+- Y 坐标：`(行号 + 1) × 24px`（+1 补偿表头行高度差异）
+- 图片尺寸：180 × 120px（适配标准单元格区域）
+
+## 常见问题
+
+**Q：为什么 OCR / 录音转写没有结果？**
+
+A：这些是可选能力，依赖没装时自动降级。现在降级原因会打到 stderr（`[auto-work-papers][warn] ...`）。要完整堆栈就设 `AUTO_WORK_PAPERS_DEBUG=1`。引擎未安装属正常探测路径，不告警。
+
+**Q：写入报 `rangeData length XXX exceeds limit 100`？**
+
+A：单批单元格操作超限，按行分批写入（19 列时每批不超过 5 行）。
+
+**Q：日期写入 `2026-09-03` 但文档里显示成 `2026年9月3日`？**
+
+A：金山单元格存的是 Excel 序列号，显示由**列数字格式**决定，改写入值无效。需要对日期列下发 `numfmt: yyyy-mm-dd;@` 的格式 op，见 `scripts/kdocs_bridge.py` 的 `_data_cell_xf()`。
+
+**Q：页签参数 `--sheet-name` 没生效？**
+
+A：用 `--kdocs-sheet-id` 直接指定 sheetId 兜底。页签名同名或含特殊字符时匹配不稳定。
+
+## 版本历史
+
+| 版本 | 日期 | 变更 |
+|------|------|------|
+| 2.0.0 | 2026-09-05 | 按 WinAi Skills 规范重构文档结构与 frontmatter；可选能力失败告警化（`scripts/diagnostics.py`）；新增字段推断单元测试；紧急度升级保护补充资金链路词；底稿类型补充自动化动词；日期归一支持带时分秒写法 |
+| 1.5.0 | 2026-09-04 | 优先级矩阵新增「紧急 + 系统BUG类 → B级」；日期统一 `YYYY-MM-DD` 并设置列数字格式 |
+| 1.4.0 | 2026-09-04 | 底稿类型与影响度关键词收敛（移除裸「字典」「患者」）；页签参数优先级修复；项目配置切换为任城区人民（默认页签「上线底稿」） |
+| 1.0.0 | 2026-05-27 | 基础能力：多源材料解析、云文档写入与回读校验 |

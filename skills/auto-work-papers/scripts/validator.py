@@ -8,7 +8,13 @@ from datetime import date
 from typing import Any, Dict, List, Optional
 
 from field_mapper import coerce_dropdown_value, infer_priority
-from schema import FALLBACK_DROP_DOWN_VALUES, REQUIRED_FIELDS, WorkbookSpec, normalize_record_keys
+from schema import (
+    DATE_INPUT_FORMAT,
+    FALLBACK_DROP_DOWN_VALUES,
+    REQUIRED_FIELDS,
+    WorkbookSpec,
+    normalize_record_keys,
+)
 
 
 @dataclass
@@ -58,10 +64,11 @@ def auto_fix_record(record: Dict[str, Any], spec: Optional[WorkbookSpec] = None)
         fixed["底稿状态"] = "1.新收集" if "1.新收集" in options else (options[0] if options else "")
 
     if not fixed.get("提出日期"):
-        fixed["提出日期"] = date.today().strftime("%Y\\%m\\%d")
+        fixed["提出日期"] = date.today().strftime(DATE_INPUT_FORMAT)
 
     if not fixed.get("优先级别"):
-        fixed["优先级别"] = infer_priority(fixed.get("影响度", ""), fixed.get("紧急度", ""), spec)
+        fixed["优先级别"] = infer_priority(fixed.get("影响度", ""), fixed.get("紧急度", ""),
+                                           spec, fixed.get("底稿类型", ""))
 
     return fixed
 
